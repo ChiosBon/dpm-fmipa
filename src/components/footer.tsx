@@ -72,7 +72,7 @@ export function Footer() {
 
   return (
     <footer className="mt-space-xxl bg-surface text-on-surface-variant md:mt-space-xxxl">
-      <div className="mx-auto w-full max-w-container px-space-lg pt-space-xxl md:px-space-xl md:pt-[72px] lg:pt-[80px]">
+      <div className="mx-auto w-full max-w-container px-space-lg pt-space-xxl pb-space-xl md:px-space-xl md:pt-[72px] md:pb-space-xxl lg:pt-[80px]">
         <div className="grid grid-cols-1 gap-space-xl md:grid-cols-2 lg:grid-cols-12 lg:gap-space-lg">
           <div className="flex flex-col gap-space-lg lg:col-span-4">
             <Link
@@ -203,15 +203,6 @@ export function Footer() {
             </svg>
           </a>
         </div>
-      </div>
-
-      <div
-        aria-hidden="true"
-        className="pointer-events-none mt-space-xxl overflow-hidden select-none px-space-base text-center md:mt-space-xxxl"
-      >
-        <p className="clearday-wordmark -mb-[0.18em] font-heading text-[clamp(2.75rem,15.5vw,13.5rem)] leading-[0.88] font-medium tracking-[-0.05em] whitespace-nowrap">
-          {DATA_SITUS.nama}
-        </p>
       </div>
     </footer>
   );

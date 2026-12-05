@@ -227,24 +227,6 @@
   a:focus-visible .clearday-footer-link-label::after {
     transform: scaleX(1);
   }
-
-  .clearday-wordmark {
-    color: var(--color-sky);
-  }
-
-  @supports ((-webkit-background-clip: text) or (background-clip: text)) {
-    .clearday-wordmark {
-      background-image: linear-gradient(
-        180deg,
-        var(--color-sky-top) 0%,
-        var(--color-sky) 58%,
-        var(--color-sky-low) 100%
-      );
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-    }
-  }
 }
 
 @keyframes menu-sheet-in {
