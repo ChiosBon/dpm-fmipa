@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Hero } from "@/components/beranda/hero";
+import { PimpinanParlemen } from "@/components/beranda/pimpinan-parlemen";
 
 export const metadata: Metadata = {
   title: "DPM FMIPA | Dewan Perwakilan Mahasiswa FMIPA",
@@ -8,5 +9,10 @@ export const metadata: Metadata = {
 };
 
 export default function HomePage() {
-  return <Hero />;
+  return (
+    <>
+      <Hero />
+      <PimpinanParlemen />
+    </>
+  );
 }
