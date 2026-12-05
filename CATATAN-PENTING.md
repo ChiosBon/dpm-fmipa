@@ -43,6 +43,7 @@ Catatan: setelah mengubah `.env.local`, server `npm run dev` harus dihentikan la
 - [ ] Nama tiap komisi (sekarang hanya `"Komisi I"` sampai `"Komisi IV"`)
 - [ ] Baris hak cipta di footer (sekarang `"© 2026 DPM FMIPA"`)
 - [ ] Nama domain dan warna identitas final
+- [ ] Isi halaman Tentang ada di `src/content/tentang.ts` (semua teks sementara)
 
 ## 5. Bahan yang Perlu Dikumpulkan
 
