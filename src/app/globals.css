@@ -202,6 +202,42 @@
     );
   }
 
+  .clearday-ring-sky {
+    background: conic-gradient(
+      from 0deg,
+      rgba(255, 255, 255, 0.24),
+      rgba(255, 255, 255, 0.96)
+    );
+    -webkit-mask: radial-gradient(
+      farthest-side,
+      transparent 66%,
+      #000 67.5%
+    );
+    mask: radial-gradient(
+      farthest-side,
+      transparent 66%,
+      #000 67.5%
+    );
+  }
+
+  /* Keep text zone within sky-top..sky (>= 4.99:1 contrast) and reserve sky-low for the lower arc. */
+  .clearday-sky-panel {
+    background: linear-gradient(
+      180deg,
+      var(--color-sky-top) 0%,
+      var(--color-sky) 72%,
+      var(--color-sky-low) 100%
+    );
+  }
+
+  .clearday-spin {
+    animation: clearday-spin 12s linear infinite;
+  }
+
+  .hero-reveal {
+    animation: hero-reveal-in 560ms var(--ease-clearday) both;
+  }
+
   .menu-sheet-enter {
     animation: menu-sheet-in 240ms var(--ease-clearday) both;
   }
@@ -229,6 +265,23 @@
   }
 }
 
+@keyframes clearday-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes hero-reveal-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 @keyframes menu-sheet-in {
   from {
     opacity: 0;
@@ -241,6 +294,14 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .clearday-spin,
+  .hero-reveal,
+  .menu-sheet-enter {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
   *,
   *::before,
   *::after {
