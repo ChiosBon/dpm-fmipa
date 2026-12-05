@@ -187,7 +187,35 @@
   }
 }
 
+/* Pisahkan aturan :has() di luar @layer agar LightningCSS tidak menggabungkannya ke dalam :is(). */
+html:has(dialog[open]) {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+body:has(dialog[open]) {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
 @layer components {
+  .clearday-select {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    background-image: none;
+    align-items: center;
+    white-space: nowrap;
+  }
+
+  .clearday-select::picker-icon {
+    display: none;
+  }
+
+  .clearday-select::-ms-expand {
+    display: none;
+  }
+
   .clearday-ring {
     background: conic-gradient(from 0deg, var(--color-tint), var(--color-primary));
     -webkit-mask: radial-gradient(

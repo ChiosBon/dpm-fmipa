@@ -8,4 +8,7 @@ where nama like '%(Dummy)';
 delete from public.pengumuman
 where slug like 'dummy-%';
 
+delete from public.produk_hukum
+where judul like '%(Dummy)';
+
 commit;

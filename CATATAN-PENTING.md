@@ -27,11 +27,13 @@ Catatan: setelah mengubah `.env.local`, server `npm run dev` harus dihentikan la
 ## 3. Data Dummy (harus bersih sebelum diluncurkan)
 
 - Data contoh ada di `supabase/seed/data_dummy.sql` (23 anggota dengan nama berakhiran `"(Dummy)"` dan 12 pengumuman dengan slug berawalan `"dummy-"`).
+- Data contoh produk hukum ada di `supabase/seed/data_dummy_produk_hukum.sql` (10 baris berjudul berakhiran `"(Dummy)"`, dihapus lewat `supabase/seed/hapus_dummy.sql`).
 - Hapus data contoh tersebut menggunakan `supabase/seed/hapus_dummy.sql` di Supabase SQL Editor.
 
 - [ ] Data asli sudah dimasukkan lewat panel admin
 - [ ] Data dummy sudah dihapus
 - [ ] Cek Beranda dan semua halaman agar tidak ada tulisan `"(Dummy)"` yang tersisa
+- [ ] Hapus 4 PDF contoh dari bucket dokumen-hukum lewat dasbor Supabase (Storage), karena hapus_dummy.sql tidak menghapus berkas
 
 ## 4. Teks dan Aset Sementara yang Harus Diganti
 
@@ -79,6 +81,7 @@ Catatan: setelah mengubah `.env.local`, server `npm run dev` harus dihentikan la
 - [ ] Login admin dan proteksi semua rute `/admin`, panel admin 3 modul (Pengumuman dulu), serta upload file dengan batas: gambar JPG, PNG, WebP maksimal 2 MB; PDF maksimal 10 MB.
 - [ ] Unduhan PDF Produk Hukum memakai opsi download dari Supabase Storage (atribut `download` biasa tidak bekerja lintas domain). Di HP tampilan PDF tertanam kadang kurang mulus, sehingga tombol unduh menjadi cadangan.
 - [ ] Poles tampilan: terapkan referensi desain tambahan (animasi, tata letak) area demi area, satu commit per area. Kumpulkan bahan di folder `referensi/`
+- [ ] Daftar Produk Hukum dibatasi 100 dokumen tanpa pembagian halaman. Tambahkan pembagian halaman kalau dokumen asli melebihi itu.
 
 ## 8. Daftar Periksa Pengujian (tahap 7)
 
@@ -90,6 +93,7 @@ Catatan: setelah mengubah `.env.local`, server `npm run dev` harus dihentikan la
 - [ ] Lencana `"Issue"` dari Next.js di mode dev tidak muncul
 - [ ] Rapikan cuplikan pengumuman di `src/lib/teks.ts`: hilangkan titik ganda sebelum `"..."` (contoh `"FMIPA...."`)
 - [ ] Cari semua komentar `TODO` di kode, pastikan tidak ada yang terlewat
+- [ ] Uji tampilan PDF tertanam (tombol Baca) di Chrome, Firefox, Safari, dan di HP sungguhan; tombol Unduh harus mengunduh berkas, bukan membukanya
 
 ## 9. Deploy (tahap 8)
 
@@ -105,6 +109,7 @@ Catatan: setelah mengubah `.env.local`, server `npm run dev` harus dihentikan la
 - Tautan Google Form lewat variabel lingkungan.
 - Satu akun admin, tanpa pendaftaran umum.
 - Halaman Anggota Parlemen: komisi dalam akordeon, ada filter chip per komisi (perubahan dari rencana awal yang hanya memberi filter di Produk Hukum).
+- Produk Hukum: cari dan filter lewat alamat halaman (q, jenis, tahun), PDF dibaca di jendela dialog bawaan, unduhan memakai parameter download dari Supabase Storage.
 
 ## 11. Catatan Teknis
 
