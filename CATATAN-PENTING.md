@@ -1,0 +1,116 @@
+# Catatan Penting Proyek Website DPM FMIPA
+
+Pengingat untuk pemilik proyek, dibaca sebelum deploy.
+
+> **PERINGATAN:** File ini **TIDAK BOLEH** berisi kunci, password, atau token apa pun. Hanya tulis nama variabelnya saja.
+
+---
+
+## 1. Keamanan (jangan dilanggar)
+
+- Kunci `service_role` atau secret Supabase tidak boleh masuk ke kode atau dibagikan ke siapa pun.
+- Password database Supabase disimpan secara pribadi, tidak pernah ditulis di repo atau di chat.
+- File `.env.local` tidak ikut ke GitHub (diabaikan lewat `.gitignore` baris `.env*`). Yang ikut ke repo hanya `.env.example`.
+- Hak akses tabel: `anon` hanya punya `SELECT`, sedangkan `authenticated` punya `SELECT`, `INSERT`, `UPDATE`, dan `DELETE`. Aturan ini dicatat di `supabase/migrations/0002_hak_akses_tabel.sql`.
+- Pendaftaran pengguna umum di Supabase Auth sudah dimatikan. Saklar **"Enable email provider"** harus tetap hidup supaya login admin bisa berjalan.
+
+## 2. Variabel Lingkungan
+
+Semua variabel di bawah harus diisi lagi di Vercel saat deploy, karena `.env.local` tidak ikut ke GitHub:
+
+- `NEXT_PUBLIC_SUPABASE_URL`
+- `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`
+- `NEXT_PUBLIC_GOOGLE_FORM_URL` (kalau kosong, tombol MIPA Mendengar menampilkan `"Formulir akan segera tersedia."`)
+
+Catatan: setelah mengubah `.env.local`, server `npm run dev` harus dihentikan lalu dijalankan ulang.
+
+## 3. Data Dummy (harus bersih sebelum diluncurkan)
+
+- Data contoh ada di `supabase/seed/data_dummy.sql` (23 anggota dengan nama berakhiran `"(Dummy)"` dan 12 pengumuman dengan slug berawalan `"dummy-"`).
+- Hapus data contoh tersebut menggunakan `supabase/seed/hapus_dummy.sql` di Supabase SQL Editor.
+
+- [ ] Data asli sudah dimasukkan lewat panel admin
+- [ ] Data dummy sudah dihapus
+- [ ] Cek Beranda dan semua halaman agar tidak ada tulisan `"(Dummy)"` yang tersisa
+
+## 4. Teks dan Aset Sementara yang Harus Diganti
+
+- [ ] Logo asli (sekarang tanda cincin Clearday sementara di header, hero, dan footer; cari komentar `TODO`)
+- [ ] Deskripsi singkat DPM di Hero (teks sementara)
+- [ ] Alamat sekretariat, akun media sosial, dan tautan peta di `src/lib/situs.ts` (`petaEmbedUrl` kosong, peta baru tampil setelah diisi)
+- [ ] Tautan Google Form asli
+- [ ] Isi halaman Tentang (profil, sejarah, visi misi, tugas dan fungsi)
+- [ ] Nama tiap komisi (sekarang hanya `"Komisi I"` sampai `"Komisi IV"`)
+- [ ] Baris hak cipta di footer (sekarang `"© 2026 DPM FMIPA"`)
+- [ ] Nama domain dan warna identitas final
+
+## 5. Bahan yang Perlu Dikumpulkan
+
+- [ ] Logo
+- [ ] Gambar hero (opsional)
+- [ ] Teks asli
+- [ ] Data dan foto anggota
+- [ ] Nama tiap komisi
+- [ ] PDF produk hukum
+- [ ] Alamat dan titik peta
+- [ ] Akun media sosial
+- [ ] Tautan Google Form
+- [ ] Nama domain
+- [ ] Warna identitas
+- [ ] Email admin
+
+## 6. Database dan Supabase
+
+- Urutan migrasi: jalankan `supabase/migrations/0001_skema_awal.sql` (hanya aman sekali pada database kosong), lalu `supabase/migrations/0002_hak_akses_tabel.sql` (aman dijalankan ulang). Jangan jalankan ulang `0001_skema_awal.sql` pada database yang sudah berisi.
+- Region proyek Supabase: Sydney (`ap-southeast-2`), tidak bisa diubah. Saat deploy, atur lokasi server Vercel yang dekat dengan database.
+- Paket Free Supabase bisa otomatis "tidur" kalau lama tidak dipakai. Cek kebijakan terbaru sebelum peluncuran.
+- Akun admin dibuat manual di dasbor Supabase (menu **Authentication**, **Users**). Pertimbangkan panjang minimum password 8 karakter.
+- Query pengecekan hak akses sudah pernah dijalankan dan hasilnya sesuai (`anon` hanya `SELECT`).
+
+## 7. Yang Belum Dikerjakan (urutan roadmap)
+
+- [ ] Halaman publik: Tentang, Anggota Parlemen, Produk Hukum, Pengumuman (daftar dan halaman detail `/pengumuman/[slug]`), dan MIPA Mendengar.
+  - Catatan: kartu pengumuman di Beranda sementara menuju 404 karena halaman detail belum ada.
+- [ ] Cache: pengambilan data belum memakai `"use cache"`. Dipasang saat panel admin dibuat, bersama revalidasi supaya halaman publik ikut berubah setelah data diubah.
+- [ ] Editor teks untuk isi pengumuman: isi disimpan sebagai HTML dan **wajib** dibersihkan (sanitasi) di server sebelum disimpan. Pilih paket editor yang cocok dengan Next.js 16 saat mengerjakan panel admin.
+- [ ] Login admin dan proteksi semua rute `/admin`, panel admin 3 modul (Pengumuman dulu), serta upload file dengan batas: gambar JPG, PNG, WebP maksimal 2 MB; PDF maksimal 10 MB.
+- [ ] Unduhan PDF Produk Hukum memakai opsi download dari Supabase Storage (atribut `download` biasa tidak bekerja lintas domain). Di HP tampilan PDF tertanam kadang kurang mulus, sehingga tombol unduh menjadi cadangan.
+
+## 8. Daftar Periksa Pengujian (tahap 7)
+
+- [ ] Uji dengan data asli: nama panjang, judul panjang, foto dengan rasio aneh
+- [ ] Uji di HP sungguhan, bukan hanya jendela browser yang dikecilkan
+- [ ] Kecepatan dan animasi tetap ringan di HP
+- [ ] SEO: judul dan deskripsi unik tiap halaman, favicon, sitemap, robots, Open Graph untuk pengumuman
+- [ ] Keamanan dan aturan akses: coba ubah data tanpa login, harus ditolak
+- [ ] Lencana `"Issue"` dari Next.js di mode dev tidak muncul
+- [ ] Rapikan cuplikan pengumuman di `src/lib/teks.ts`: hilangkan titik ganda sebelum `"..."` (contoh `"FMIPA...."`)
+- [ ] Cari semua komentar `TODO` di kode, pastikan tidak ada yang terlewat
+
+## 9. Deploy (tahap 8)
+
+- [ ] Isi semua variabel lingkungan di Vercel (lihat bagian 2)
+- [ ] Hubungkan repo GitHub (repo private tetap bisa dibaca Vercel)
+- [ ] Atur domain dan pastikan HTTPS aktif
+- [ ] Uji ulang setelah deploy: Beranda, semua halaman, dan login admin
+
+## 10. Keputusan Final yang Sudah Diambil
+
+- Desain: Clearday penuh, agent bebas berkreasi dengan isi `DESIGN.md`. Hero tanpa foto (gradasi biru dan cincin). Footer tanpa kata besar dan tanpa tautan `"Kembali ke atas"`.
+- Pengumuman langsung tampil (tanpa status draf), isi memakai editor teks. Beranda menampilkan 3 pengumuman terbaru, halaman daftar menampilkan 9 per halaman.
+- Tautan Google Form lewat variabel lingkungan.
+- Satu akun admin, tanpa pendaftaran umum.
+
+## 11. Catatan Teknis
+
+- Next.js 16.5.0, React 19, Tailwind CSS v4, Node v26, `cacheComponents` aktif.
+- Di Tailwind v4, jangan membuat token spacing bernama `xs`, `sm`, `md`, `lg`, `xl` di `@theme` karena menimpa `max-w-xs` dan kawan-kawannya. Token proyek memakai prefix `space-`.
+- Peringatan Git `"LF will be replaced by CRLF"` di Windows aman diabaikan.
+- Di terminal gunakan `git --no-pager show --stat HEAD` supaya hasil tidak terpotong.
+- Skill `antislop-pixel` ikut terpasang tapi tidak dipakai.
+
+---
+
+## Aturan Pemeliharaan
+
+Setiap kali suatu tugas selesai dikerjakan, ubah kotak centangnya dari `- [ ]` menjadi `- [x]`. Jika ada hal penting baru selama pengerjaan, tambahkan langsung ke bagian yang sesuai di file ini.
