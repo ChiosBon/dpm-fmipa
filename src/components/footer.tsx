@@ -181,27 +181,8 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-space-xxl flex flex-col items-center justify-between gap-space-sm border-t border-hairline pt-space-lg text-caption text-on-surface-variant sm:flex-row">
+        <div className="mt-space-xxl border-t border-hairline pt-space-lg text-center text-caption text-on-surface-variant sm:text-left">
           <p>© 2026 {DATA_SITUS.nama}</p>
-          <a
-            href="#konten"
-            className="inline-flex min-h-11 items-center gap-1.5 rounded-xs text-caption font-medium text-on-surface-variant transition-colors duration-150 ease-clearday hover:text-on-surface active:text-primary-pressed"
-          >
-            <span className="clearday-footer-link-label">Kembali ke atas</span>
-            <svg
-              width="16"
-              height="16"
-              viewBox="0 0 16 16"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.5"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M8 12.5V3.5M4.5 7L8 3.5L11.5 7" />
-            </svg>
-          </a>
         </div>
       </div>
     </footer>
