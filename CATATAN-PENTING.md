@@ -44,6 +44,8 @@ Catatan: setelah mengubah `.env.local`, server `npm run dev` harus dihentikan la
 - [ ] Baris hak cipta di footer (sekarang `"© 2026 DPM FMIPA"`)
 - [ ] Nama domain dan warna identitas final
 - [ ] Isi halaman Tentang ada di `src/content/tentang.ts` (semua teks sementara)
+- [ ] Nama tiap komisi ada di `src/content/komisi.ts` (sementara Komisi I sampai IV)
+- [ ] Ganti poin Tugas dan Fungsi di `src/content/tentang.ts` dengan isi AD/ART DPM FMIPA yang resmi
 
 ## 5. Bahan yang Perlu Dikumpulkan
 
@@ -76,6 +78,7 @@ Catatan: setelah mengubah `.env.local`, server `npm run dev` harus dihentikan la
 - [ ] Editor teks untuk isi pengumuman: isi disimpan sebagai HTML dan **wajib** dibersihkan (sanitasi) di server sebelum disimpan. Pilih paket editor yang cocok dengan Next.js 16 saat mengerjakan panel admin.
 - [ ] Login admin dan proteksi semua rute `/admin`, panel admin 3 modul (Pengumuman dulu), serta upload file dengan batas: gambar JPG, PNG, WebP maksimal 2 MB; PDF maksimal 10 MB.
 - [ ] Unduhan PDF Produk Hukum memakai opsi download dari Supabase Storage (atribut `download` biasa tidak bekerja lintas domain). Di HP tampilan PDF tertanam kadang kurang mulus, sehingga tombol unduh menjadi cadangan.
+- [ ] Poles tampilan: terapkan referensi desain tambahan (animasi, tata letak) area demi area, satu commit per area. Kumpulkan bahan di folder `referensi/`
 
 ## 8. Daftar Periksa Pengujian (tahap 7)
 
@@ -101,6 +104,7 @@ Catatan: setelah mengubah `.env.local`, server `npm run dev` harus dihentikan la
 - Pengumuman langsung tampil (tanpa status draf), isi memakai editor teks. Beranda menampilkan 3 pengumuman terbaru, halaman daftar menampilkan 9 per halaman.
 - Tautan Google Form lewat variabel lingkungan.
 - Satu akun admin, tanpa pendaftaran umum.
+- Halaman Anggota Parlemen: komisi dalam akordeon, ada filter chip per komisi (perubahan dari rencana awal yang hanya memberi filter di Produk Hukum).
 
 ## 11. Catatan Teknis
 
