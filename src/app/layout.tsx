@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Figtree, Inter } from "next/font/google";
+import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
 import "./globals.css";
 
@@ -32,6 +33,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <main id="konten" tabIndex={-1} className="flex-1 pt-[76px] md:pt-[94px]">
           {children}
         </main>
+        <Footer />
       </body>
     </html>
   );

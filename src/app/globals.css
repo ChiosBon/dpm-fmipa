@@ -205,6 +205,46 @@
   .menu-sheet-enter {
     animation: menu-sheet-in 240ms var(--ease-clearday) both;
   }
+
+  .clearday-footer-link-label {
+    position: relative;
+  }
+
+  .clearday-footer-link-label::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: -2px;
+    left: 0;
+    height: 1px;
+    background-color: currentColor;
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 160ms var(--ease-clearday);
+  }
+
+  a:hover .clearday-footer-link-label::after,
+  a:focus-visible .clearday-footer-link-label::after {
+    transform: scaleX(1);
+  }
+
+  .clearday-wordmark {
+    color: var(--color-sky);
+  }
+
+  @supports ((-webkit-background-clip: text) or (background-clip: text)) {
+    .clearday-wordmark {
+      background-image: linear-gradient(
+        180deg,
+        var(--color-sky-top) 0%,
+        var(--color-sky) 58%,
+        var(--color-sky-low) 100%
+      );
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+  }
 }
 
 @keyframes menu-sheet-in {
