@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Hero } from "@/components/beranda/hero";
 import { InformasiTerbaru } from "@/components/beranda/informasi-terbaru";
+import { MipaMendengar } from "@/components/beranda/mipa-mendengar";
 import { PimpinanParlemen } from "@/components/beranda/pimpinan-parlemen";
 
 export const metadata: Metadata = {
@@ -15,6 +16,7 @@ export default function HomePage() {
       <Hero />
       <PimpinanParlemen />
       <InformasiTerbaru />
+      <MipaMendengar />
     </>
   );
 }

@@ -42,3 +42,20 @@ export const DATA_SITUS: DataSitus = {
   // TODO: Isi alamat src dari Google Maps (buka lokasi > Bagikan > Sematkan peta > salin nilai src iframe).
   petaEmbedUrl: "",
 };
+
+export function ambilTautanFormAspirasi(): string | null {
+  const mentah = process.env.NEXT_PUBLIC_GOOGLE_FORM_URL?.trim();
+  if (!mentah) {
+    return null;
+  }
+
+  try {
+    const url = new URL(mentah);
+    if (url.protocol !== "https:") {
+      return null;
+    }
+    return url.toString();
+  } catch {
+    return null;
+  }
+}
