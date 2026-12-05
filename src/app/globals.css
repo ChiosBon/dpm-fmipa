@@ -54,7 +54,7 @@
   --radius-xl: 28px;
   --radius-pill: 999px;
 
-  /* Prefix scale steps with space- so they do not override Tailwind max-w-xs..xl containers. */
+  /* Prefix spacing tokens with space- so they never collide with Tailwind max-w-* or inline-block utilities. */
   --spacing-space-xs: 4px;
   --spacing-space-sm: 8px;
   --spacing-space-md: 12px;
@@ -63,14 +63,14 @@
   --spacing-space-xl: 32px;
   --spacing-space-xxl: 48px;
   --spacing-space-xxxl: 64px;
-  --spacing-block: 96px;
-  --spacing-section: 96px;
-  --spacing-arc: 96px;
-  --spacing-gutter: 24px;
-  --spacing-rim: 8px;
-  --spacing-margin: 120px;
+  --spacing-space-block: 96px;
+  --spacing-space-section: 96px;
+  --spacing-space-arc: 96px;
+  --spacing-space-gutter: 24px;
+  --spacing-space-rim: 8px;
+  --spacing-space-margin: 120px;
+  --spacing-space-header: 80px;
   --spacing-container: 1200px;
-  --spacing-header: 80px;
 
   /* Fluid typography uses rem so text scales cleanly under browser zoom. */
   --text-display: clamp(2.25rem, 2.286vw + 1.693rem, 3.75rem);
@@ -184,6 +184,37 @@
   :focus-visible {
     outline: 2px solid var(--color-primary);
     outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .clearday-ring {
+    background: conic-gradient(from 0deg, var(--color-tint), var(--color-primary));
+    -webkit-mask: radial-gradient(
+      farthest-side,
+      transparent calc(100% - 4px),
+      #000 calc(100% - 3.5px)
+    );
+    mask: radial-gradient(
+      farthest-side,
+      transparent calc(100% - 4px),
+      #000 calc(100% - 3.5px)
+    );
+  }
+
+  .menu-sheet-enter {
+    animation: menu-sheet-in 240ms var(--ease-clearday) both;
+  }
+}
+
+@keyframes menu-sheet-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 

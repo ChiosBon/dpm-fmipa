@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Figtree, Inter } from "next/font/google";
+import { Header } from "@/components/header";
 import "./globals.css";
 
 const figtree = Figtree({
@@ -26,8 +27,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="id"
       className={`${figtree.variable} ${inter.variable} h-full antialiased`}
     >
-      <body className="min-h-full bg-surface font-sans text-on-surface">
-        {children}
+      <body className="flex min-h-full flex-col bg-surface font-sans text-on-surface">
+        <Header />
+        <main id="konten" tabIndex={-1} className="flex-1 pt-[76px] md:pt-[94px]">
+          {children}
+        </main>
       </body>
     </html>
   );

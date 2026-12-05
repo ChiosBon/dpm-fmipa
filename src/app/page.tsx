@@ -7,7 +7,7 @@ export default function Home() {
   const [tested, setTested] = useState(false);
 
   return (
-    <main className="mx-auto flex min-h-dvh w-full max-w-container flex-col items-center justify-center gap-space-lg px-space-lg py-space-xxxl text-center">
+    <div className="mx-auto flex min-h-[calc(100dvh-76px)] w-full max-w-container flex-col items-center justify-center gap-space-lg px-space-lg py-space-xxxl text-center md:min-h-[calc(100dvh-94px)]">
       <h1 className="font-heading text-display text-on-surface">
         DPM <span className="whitespace-nowrap text-primary">FMIPA</span>
       </h1>
@@ -28,6 +28,6 @@ export default function Home() {
       >
         {tested ? "Fondasi font dan token Clearday terpasang." : ""}
       </p>
-    </main>
+    </div>
   );
 }
