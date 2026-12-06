@@ -36,6 +36,6 @@ export function buatCuplikan(html: string, panjangMaks: number): string {
     }
   }
 
-  const hasil = potongan.replace(/[\s,;:]+$/, "");
+  const hasil = potongan.replace(/[\s.,;:]+$/, "");
   return `${hasil || potongan.trim()}...`;
 }

@@ -7,6 +7,7 @@ const KOLOM_PENGUMUMAN =
 export interface HasilPengumumanHalaman {
   item: Pengumuman[];
   total: number;
+  halaman: number;
 }
 
 export async function ambilPengumumanTerbaru(
@@ -44,9 +45,7 @@ export async function ambilPengumumanHalaman(
       ? Math.floor(perHalaman)
       : 9;
   const nomorHalaman =
-    Number.isFinite(halaman) && Math.floor(halaman) >= 1
-      ? Math.floor(halaman)
-      : 1;
+    Number.isInteger(halaman) && halaman >= 1 ? halaman : 1;
 
   const supabase = buatKlienSupabasePublik();
   const awal = (nomorHalaman - 1) * batas;
@@ -85,6 +84,7 @@ export async function ambilPengumumanHalaman(
     return {
       item: (ulang.data ?? []) as Pengumuman[],
       total: ulang.count ?? 0,
+      halaman: 1,
     };
   }
 
@@ -97,6 +97,7 @@ export async function ambilPengumumanHalaman(
   return {
     item: (data ?? []) as Pengumuman[],
     total: count ?? 0,
+    halaman: nomorHalaman,
   };
 }
 

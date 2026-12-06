@@ -75,7 +75,6 @@ Catatan: setelah mengubah `.env.local`, server `npm run dev` harus dihentikan la
 ## 7. Yang Belum Dikerjakan (urutan roadmap)
 
 - [ ] Halaman publik: Tentang, Anggota Parlemen, Produk Hukum, Pengumuman (daftar dan halaman detail `/pengumuman/[slug]`), dan MIPA Mendengar.
-  - Catatan: kartu pengumuman di Beranda sementara menuju 404 karena halaman detail belum ada.
 - [ ] Cache: pengambilan data belum memakai `"use cache"`. Dipasang saat panel admin dibuat, bersama revalidasi supaya halaman publik ikut berubah setelah data diubah.
 - [ ] Editor teks untuk isi pengumuman: isi disimpan sebagai HTML dan **wajib** dibersihkan (sanitasi) di server sebelum disimpan. Pilih paket editor yang cocok dengan Next.js 16 saat mengerjakan panel admin.
 - [ ] Login admin dan proteksi semua rute `/admin`, panel admin 3 modul (Pengumuman dulu), serta upload file dengan batas: gambar JPG, PNG, WebP maksimal 2 MB; PDF maksimal 10 MB.
@@ -91,9 +90,11 @@ Catatan: setelah mengubah `.env.local`, server `npm run dev` harus dihentikan la
 - [ ] SEO: judul dan deskripsi unik tiap halaman, favicon, sitemap, robots, Open Graph untuk pengumuman
 - [ ] Keamanan dan aturan akses: coba ubah data tanpa login, harus ditolak
 - [ ] Lencana `"Issue"` dari Next.js di mode dev tidak muncul
-- [ ] Rapikan cuplikan pengumuman di `src/lib/teks.ts`: hilangkan titik ganda sebelum `"..."` (contoh `"FMIPA...."`)
+- [x] Rapikan cuplikan pengumuman di `src/lib/teks.ts`: hilangkan titik ganda sebelum `"..."` (contoh `"FMIPA...."`)
 - [ ] Cari semua komentar `TODO` di kode, pastikan tidak ada yang terlewat
 - [ ] Uji tampilan PDF tertanam (tombol Baca) di Chrome, Firefox, Safari, dan di HP sungguhan; tombol Unduh harus mengunduh berkas, bukan membukanya
+- [ ] Uji pengumuman dengan gambar asli (rasio dan ukuran berbeda) setelah panel admin bisa mengunggah gambar
+- [ ] Uji pratinjau tautan (Open Graph) di WhatsApp atau alat pratinjau setelah situs tayang
 
 ## 9. Deploy (tahap 8)
 
@@ -110,6 +111,7 @@ Catatan: setelah mengubah `.env.local`, server `npm run dev` harus dihentikan la
 - Satu akun admin, tanpa pendaftaran umum.
 - Halaman Anggota Parlemen: komisi dalam akordeon, ada filter chip per komisi (perubahan dari rencana awal yang hanya memberi filter di Produk Hukum).
 - Produk Hukum: cari dan filter lewat alamat halaman (q, jenis, tahun), PDF dibaca di jendela dialog bawaan, unduhan memakai parameter download dari Supabase Storage.
+- Pengumuman: pembagian halaman lewat parameter alamat (9 per halaman). Isi pengumuman disimpan sebagai HTML dan dibersihkan lagi saat ditampilkan lewat `src/lib/html-aman.ts`. Tag yang diizinkan hanya `p`, `br`, `strong`, `b`, `em`, `i`, `u`, `ul`, `ol`, `li`, `a`, `h2`, `h3`, `h4`, `blockquote`, jadi editor teks di admin nanti harus dibatasi ke tag yang sama.
 
 ## 11. Catatan Teknis
 

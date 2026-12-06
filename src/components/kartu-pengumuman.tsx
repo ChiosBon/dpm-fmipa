@@ -16,7 +16,6 @@ export function KartuPengumuman({ pengumuman }: KartuPengumumanProps) {
 
   return (
     <article className="h-full min-w-0">
-      {/* TODO: Halaman detail /pengumuman/[slug] dibuat pada tahap halaman Pengumuman. */}
       <Link
         href={`/pengumuman/${pengumuman.slug}`}
         className="group block h-full rounded-xl bg-surface-tray p-2 transition-colors duration-150 ease-clearday active:bg-tint focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"

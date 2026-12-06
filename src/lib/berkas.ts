@@ -1,4 +1,6 @@
 const AWALAN_PATH_DOKUMEN_HUKUM = "/storage/v1/object/public/dokumen-hukum/";
+const AWALAN_PATH_GAMBAR_PENGUMUMAN =
+  "/storage/v1/object/public/gambar-pengumuman/";
 const PANJANG_MAKS_NAMA_BERKAS = 80;
 const AKHIRAN_PDF = ".pdf";
 
@@ -19,8 +21,9 @@ function ambilHostSupabase(): string | null {
   }
 }
 
-export function validasiUrlDokumenHukum(
+function validasiUrlStoragePublik(
   alamat: string | null | undefined,
+  awalanPath: string,
 ): string | null {
   const kandidat = alamat?.trim();
   if (!kandidat) {
@@ -44,8 +47,8 @@ export function validasiUrlDokumenHukum(
       return null;
     }
     if (
-      !url.pathname.startsWith(AWALAN_PATH_DOKUMEN_HUKUM) ||
-      url.pathname.length <= AWALAN_PATH_DOKUMEN_HUKUM.length
+      !url.pathname.startsWith(awalanPath) ||
+      url.pathname.length <= awalanPath.length
     ) {
       return null;
     }
@@ -53,6 +56,18 @@ export function validasiUrlDokumenHukum(
   } catch {
     return null;
   }
+}
+
+export function validasiUrlDokumenHukum(
+  alamat: string | null | undefined,
+): string | null {
+  return validasiUrlStoragePublik(alamat, AWALAN_PATH_DOKUMEN_HUKUM);
+}
+
+export function validasiUrlGambarPengumuman(
+  alamat: string | null | undefined,
+): string | null {
+  return validasiUrlStoragePublik(alamat, AWALAN_PATH_GAMBAR_PENGUMUMAN);
 }
 
 export function buatNamaBerkasPdf(judul: string): string {
