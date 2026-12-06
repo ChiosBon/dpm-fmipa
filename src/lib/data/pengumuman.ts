@@ -1,5 +1,8 @@
+import { cacheLife, cacheTag } from "next/cache";
 import { buatKlienSupabasePublik } from "@/lib/supabase/publik";
 import type { Pengumuman } from "@/lib/tipe";
+
+export const TAG_CACHE_PENGUMUMAN = "pengumuman";
 
 const KOLOM_PENGUMUMAN =
   "id, judul, slug, isi, gambar_url, tanggal, dibuat_pada, diperbarui_pada";
@@ -13,6 +16,10 @@ export interface HasilPengumumanHalaman {
 export async function ambilPengumumanTerbaru(
   jumlah: number,
 ): Promise<Pengumuman[]> {
+  "use cache";
+  cacheLife("hours");
+  cacheTag(TAG_CACHE_PENGUMUMAN);
+
   if (!Number.isFinite(jumlah) || jumlah < 1) {
     return [];
   }
@@ -40,6 +47,10 @@ export async function ambilPengumumanHalaman(
   halaman: number,
   perHalaman: number,
 ): Promise<HasilPengumumanHalaman> {
+  "use cache";
+  cacheLife("hours");
+  cacheTag(TAG_CACHE_PENGUMUMAN);
+
   const batas =
     Number.isFinite(perHalaman) && perHalaman >= 1
       ? Math.floor(perHalaman)
@@ -104,6 +115,10 @@ export async function ambilPengumumanHalaman(
 export async function ambilPengumumanBySlug(
   slug: string,
 ): Promise<Pengumuman | null> {
+  "use cache";
+  cacheLife("hours");
+  cacheTag(TAG_CACHE_PENGUMUMAN);
+
   const slugBersih = slug.trim();
   if (!slugBersih) {
     return null;

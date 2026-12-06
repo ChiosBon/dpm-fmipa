@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, unstable_rethrow } from "next/navigation";
 import { connection } from "next/server";
-import { cache, Suspense } from "react";
+import { Suspense } from "react";
 import { GambarPengumuman } from "@/components/gambar-pengumuman";
 import { validasiUrlGambarPengumuman } from "@/lib/berkas";
 import { ambilPengumumanBySlug } from "@/lib/data/pengumuman";
@@ -26,10 +26,6 @@ function validasiSlug(mentah: string): string | null {
   return bersih;
 }
 
-const ambilDetailPengumuman = cache(async (slug: string) => {
-  return ambilPengumumanBySlug(slug);
-});
-
 export async function generateMetadata({
   params,
 }: {
@@ -48,7 +44,7 @@ export async function generateMetadata({
 
   let pengumuman: Pengumuman | null;
   try {
-    pengumuman = await ambilDetailPengumuman(slugValid);
+    pengumuman = await ambilPengumumanBySlug(slugValid);
   } catch (error) {
     unstable_rethrow(error);
     return {
@@ -200,7 +196,7 @@ async function KontenDetailPengumuman({
 
   let pengumuman: Pengumuman | null;
   try {
-    pengumuman = await ambilDetailPengumuman(slugValid);
+    pengumuman = await ambilPengumumanBySlug(slugValid);
   } catch (error) {
     unstable_rethrow(error);
     return <PesanGagalDetail />;

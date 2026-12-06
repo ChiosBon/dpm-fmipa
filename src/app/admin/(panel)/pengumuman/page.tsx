@@ -160,30 +160,71 @@ function PesanPencarianKosongAdmin() {
   );
 }
 
-function PesanSuksesPengumumanAdmin({
+type PesanStatusAdmin = "dibuat" | "diperbarui" | "dihapus" | "tidak-ditemukan";
+type PeringatanStatusAdmin = "berkas-lama" | "berkas-hapus";
+
+function parsePesanStatus(mentah: string): PesanStatusAdmin | null {
+  switch (mentah) {
+    case "dibuat":
+    case "diperbarui":
+    case "dihapus":
+    case "tidak-ditemukan":
+      return mentah;
+    default:
+      return null;
+  }
+}
+
+function parsePeringatanStatus(
+  pesan: PesanStatusAdmin | null,
+  mentah: string,
+): PeringatanStatusAdmin | null {
+  if (pesan === "diperbarui" && mentah === "berkas-lama") {
+    return "berkas-lama";
+  }
+  if (pesan === "dihapus" && mentah === "berkas-hapus") {
+    return "berkas-hapus";
+  }
+  return null;
+}
+
+function PesanStatusPengumumanAdmin({
   pesan,
-  peringatanBerkasLama,
+  peringatan,
 }: {
-  pesan: "dibuat" | "diperbarui";
-  peringatanBerkasLama: boolean;
+  pesan: PesanStatusAdmin;
+  peringatan: PeringatanStatusAdmin | null;
 }) {
   const teksUtama =
     pesan === "dibuat"
       ? "Pengumuman berhasil dibuat."
-      : "Pengumuman berhasil diperbarui.";
+      : pesan === "diperbarui"
+        ? "Pengumuman berhasil diperbarui."
+        : pesan === "dihapus"
+          ? "Pengumuman berhasil dihapus."
+          : "Pengumuman tidak ditemukan. Mungkin sudah dihapus.";
+
+  const teksPeringatan =
+    peringatan === "berkas-lama"
+      ? "Catatan: berkas gambar lama belum sempat terhapus dari penyimpanan."
+      : peringatan === "berkas-hapus"
+        ? "Pengumuman terhapus, tetapi gambarnya mungkin masih tersisa di penyimpanan. Periksa bucket gambar-pengumuman bila perlu."
+        : null;
+
+  const kelasKotak =
+    pesan === "tidak-ditemukan"
+      ? "mb-space-lg rounded-md border border-hairline-strong bg-surface-tray px-space-base py-space-md text-label text-on-surface"
+      : "mb-space-lg rounded-md border border-success/25 bg-success-container px-space-base py-space-md text-label text-success";
+
+  const kelasPeringatan =
+    pesan === "tidak-ditemukan"
+      ? "mt-space-xs text-caption text-on-surface-variant"
+      : "mt-space-xs text-caption text-success";
 
   return (
-    <div
-      role="status"
-      aria-live="polite"
-      className="mb-space-lg rounded-md border border-success/25 bg-success-container px-space-base py-space-md text-label text-success"
-    >
+    <div role="status" aria-live="polite" className={kelasKotak}>
       <p>{teksUtama}</p>
-      {peringatanBerkasLama ? (
-        <p className="mt-space-xs text-caption text-success">
-          Catatan: berkas gambar lama belum sempat terhapus dari penyimpanan.
-        </p>
-      ) : null}
+      {teksPeringatan ? <p className={kelasPeringatan}>{teksPeringatan}</p> : null}
     </div>
   );
 }
@@ -198,14 +239,11 @@ async function KontenPengumumanAdmin({
   await pastikanAdmin();
 
   const params = await searchParams;
-  const pesanMentah = ambilSatuParam(params.pesan).trim();
-  const pesanSukses =
-    pesanMentah === "dibuat" || pesanMentah === "diperbarui"
-      ? pesanMentah
-      : null;
-  const peringatanBerkasLama =
-    pesanSukses === "diperbarui" &&
-    ambilSatuParam(params.peringatan).trim() === "berkas-lama";
+  const pesanStatus = parsePesanStatus(ambilSatuParam(params.pesan).trim());
+  const peringatanStatus = parsePeringatanStatus(
+    pesanStatus,
+    ambilSatuParam(params.peringatan).trim(),
+  );
 
   const qInput = ambilSatuParam(params.q)
     .trim()
@@ -224,10 +262,10 @@ async function KontenPengumumanAdmin({
     unstable_rethrow(error);
     return (
       <>
-        {pesanSukses ? (
-          <PesanSuksesPengumumanAdmin
-            pesan={pesanSukses}
-            peringatanBerkasLama={peringatanBerkasLama}
+        {pesanStatus ? (
+          <PesanStatusPengumumanAdmin
+            pesan={pesanStatus}
+            peringatan={peringatanStatus}
           />
         ) : null}
         <FormCariPengumumanAdmin q={qInput} adaPencarian={adaPencarian} />
@@ -244,10 +282,10 @@ async function KontenPengumumanAdmin({
 
   return (
     <>
-      {pesanSukses ? (
-        <PesanSuksesPengumumanAdmin
-          pesan={pesanSukses}
-          peringatanBerkasLama={peringatanBerkasLama}
+      {pesanStatus ? (
+        <PesanStatusPengumumanAdmin
+          pesan={pesanStatus}
+          peringatan={peringatanStatus}
         />
       ) : null}
 

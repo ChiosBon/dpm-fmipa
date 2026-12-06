@@ -1,12 +1,14 @@
 "use server";
 
 import { randomUUID } from "node:crypto";
+import { updateTag } from "next/cache";
 import { redirect, unstable_rethrow } from "next/navigation";
 import { pastikanAdmin } from "@/lib/auth";
 import {
   ekstrakPathGambarPengumuman,
   validasiUrlGambarPengumuman,
 } from "@/lib/berkas";
+import { TAG_CACHE_PENGUMUMAN } from "@/lib/data/pengumuman";
 import {
   BATAS_UKURAN_GAMBAR_BYTES,
   BUCKET_GAMBAR_PENGUMUMAN,
@@ -20,7 +22,12 @@ import { buatKlienSupabaseServer } from "@/lib/supabase/server";
 import { skemaPengumuman, skemaUuid } from "@/lib/validasi/pengumuman";
 
 const PESAN_GALAT_UMUM = "Tidak dapat menyimpan saat ini. Coba lagi nanti.";
+const PESAN_GALAT_HAPUS = "Tidak dapat menghapus saat ini. Coba lagi nanti.";
 const MAKS_ULANG_SLUG = 5;
+
+export interface StatusHapusPengumuman {
+  errorUmum?: string;
+}
 
 export interface NilaiFormPengumuman {
   judul: string;
@@ -268,6 +275,7 @@ export async function buatPengumuman(
     };
   }
 
+  updateTag(TAG_CACHE_PENGUMUMAN);
   redirect("/admin/pengumuman?pesan=dibuat");
 }
 
@@ -420,9 +428,92 @@ export async function perbaruiPengumuman(
     };
   }
 
+  updateTag(TAG_CACHE_PENGUMUMAN);
   redirect(
     gagalHapusBerkasLama
       ? "/admin/pengumuman?pesan=diperbarui&peringatan=berkas-lama"
       : "/admin/pengumuman?pesan=diperbarui",
+  );
+}
+
+export async function hapusPengumuman(
+  idPengumuman: string,
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  _sebelumnya: StatusHapusPengumuman,
+): Promise<StatusHapusPengumuman> {
+  await pastikanAdmin();
+
+  const hasilId = skemaUuid.safeParse(idPengumuman);
+  if (!hasilId.success) {
+    return { errorUmum: PESAN_GALAT_HAPUS };
+  }
+
+  let tidakDitemukan = false;
+  let gagalHapusBerkas = false;
+
+  try {
+    const supabase = await buatKlienSupabaseServer();
+
+    const { data: dataLama, error: errorAmbil } = await supabase
+      .from("pengumuman")
+      .select("id, gambar_url")
+      .eq("id", hasilId.data)
+      .maybeSingle();
+
+    if (errorAmbil) {
+      throw new Error(`Gagal memeriksa pengumuman: ${errorAmbil.message}`, {
+        cause: errorAmbil,
+      });
+    }
+
+    if (!dataLama) {
+      tidakDitemukan = true;
+    } else {
+      // Minta baris terhapus dikembalikan karena RLS yang menolak delete hanya menghasilkan 0 baris tanpa error.
+      const { data: terhapus, error: errorHapus } = await supabase
+        .from("pengumuman")
+        .delete()
+        .eq("id", hasilId.data)
+        .select("id");
+
+      if (errorHapus) {
+        throw new Error(`Gagal menghapus pengumuman: ${errorHapus.message}`, {
+          cause: errorHapus,
+        });
+      }
+
+      if (!terhapus || terhapus.length === 0) {
+        return { errorUmum: PESAN_GALAT_HAPUS };
+      }
+
+      const gambarUrlLama =
+        typeof dataLama.gambar_url === "string" ? dataLama.gambar_url : null;
+      if (gambarUrlLama) {
+        const pathLama = ekstrakPathGambarPengumuman(gambarUrlLama);
+        if (pathLama) {
+          const terhapusBerkas = await hapusBerkasStorageAman(
+            supabase,
+            pathLama,
+          );
+          if (!terhapusBerkas) {
+            gagalHapusBerkas = true;
+          }
+        }
+      }
+    }
+  } catch (error) {
+    unstable_rethrow(error);
+    return { errorUmum: PESAN_GALAT_HAPUS };
+  }
+
+  if (tidakDitemukan) {
+    redirect("/admin/pengumuman?pesan=tidak-ditemukan");
+  }
+
+  updateTag(TAG_CACHE_PENGUMUMAN);
+  redirect(
+    gagalHapusBerkas
+      ? "/admin/pengumuman?pesan=dihapus&peringatan=berkas-hapus"
+      : "/admin/pengumuman?pesan=dihapus",
   );
 }

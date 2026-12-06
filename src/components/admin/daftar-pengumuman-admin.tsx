@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { hapusPengumuman } from "@/app/admin/(panel)/pengumuman/actions";
+import { TombolHapusPengumuman } from "@/components/admin/tombol-hapus-pengumuman";
 import type { PengumumanAdminItem } from "@/lib/data/admin-pengumuman";
 import { formatTanggal } from "@/lib/tanggal";
 
@@ -12,6 +14,7 @@ export function DaftarPengumumanAdmin({ item }: DaftarPengumumanAdminProps) {
       {item.map((pengumuman) => {
         const tanggal = formatTanggal(pengumuman.tanggal);
         const adaGambar = Boolean(pengumuman.gambar_url?.trim());
+        const aksiHapus = hapusPengumuman.bind(null, pengumuman.id);
 
         return (
           <li key={pengumuman.id} className="min-w-0">
@@ -56,6 +59,12 @@ export function DaftarPengumumanAdmin({ item }: DaftarPengumumanAdminProps) {
                   <span>Ubah</span>
                   <span className="sr-only">: {pengumuman.judul}</span>
                 </Link>
+
+                <TombolHapusPengumuman
+                  id={pengumuman.id}
+                  judul={pengumuman.judul}
+                  aksi={aksiHapus}
+                />
 
                 <a
                   href={`/pengumuman/${encodeURIComponent(pengumuman.slug)}`}
