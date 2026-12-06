@@ -13,6 +13,8 @@ Pengingat untuk pemilik proyek, dibaca sebelum deploy.
 - File `.env.local` tidak ikut ke GitHub (diabaikan lewat `.gitignore` baris `.env*`). Yang ikut ke repo hanya `.env.example`.
 - Hak akses tabel: `anon` hanya punya `SELECT`, sedangkan `authenticated` punya `SELECT`, `INSERT`, `UPDATE`, dan `DELETE`. Aturan ini dicatat di `supabase/migrations/0002_hak_akses_tabel.sql`.
 - Pendaftaran pengguna umum di Supabase Auth sudah dimatikan. Saklar **"Enable email provider"** harus tetap hidup supaya login admin bisa berjalan.
+- Semua halaman dan Server Action admin WAJIB memanggil `pastikanAdmin()` (`src/lib/auth.ts`), yang memakai `getUser()`, bukan `getSession()`. Proxy (`src/proxy.ts`) hanya lapisan pertama.
+- Jangan pernah menyalakan kembali pendaftaran umum.
 
 ## 2. Variabel Lingkungan
 
@@ -72,13 +74,15 @@ Catatan: setelah mengubah `.env.local`, server `npm run dev` harus dihentikan la
 - Paket Free Supabase bisa otomatis "tidur" kalau lama tidak dipakai. Cek kebijakan terbaru sebelum peluncuran.
 - Akun admin dibuat manual di dasbor Supabase (menu **Authentication**, **Users**). Pertimbangkan panjang minimum password 8 karakter.
 - Query pengecekan hak akses sudah pernah dijalankan dan hasilnya sesuai (`anon` hanya `SELECT`).
+- [ ] Akun admin sudah dibuat di dasbor Supabase (Authentication, Users) dengan Auto Confirm; email dan password disimpan pribadi, tidak pernah ditulis di repo atau chat
 
 ## 7. Yang Belum Dikerjakan (urutan roadmap)
 
 - [x] Halaman publik: Tentang, Anggota Parlemen, Produk Hukum, Pengumuman (daftar dan halaman detail `/pengumuman/[slug]`), dan MIPA Mendengar (semua sudah selesai).
 - [ ] Cache: pengambilan data belum memakai `"use cache"`. Dipasang saat panel admin dibuat, bersama revalidasi supaya halaman publik ikut berubah setelah data diubah.
 - [ ] Editor teks untuk isi pengumuman: isi disimpan sebagai HTML dan **wajib** dibersihkan (sanitasi) di server sebelum disimpan. Pilih paket editor yang cocok dengan Next.js 16 saat mengerjakan panel admin.
-- [ ] Login admin dan proteksi semua rute `/admin`, panel admin 3 modul (Pengumuman dulu), serta upload file dengan batas: gambar JPG, PNG, WebP maksimal 2 MB; PDF maksimal 10 MB.
+- [x] Login admin dan proteksi rute `/admin` (catatan: alur login sukses, tampilan `/admin`, dan tombol Keluar perlu diuji manual oleh pemilik).
+- [ ] Panel admin 3 modul (Pengumuman dulu), serta upload file dengan batas: gambar JPG, PNG, WebP maksimal 2 MB; PDF maksimal 10 MB.
 - [ ] Unduhan PDF Produk Hukum memakai opsi download dari Supabase Storage (atribut `download` biasa tidak bekerja lintas domain). Di HP tampilan PDF tertanam kadang kurang mulus, sehingga tombol unduh menjadi cadangan.
 - [ ] Poles tampilan: terapkan referensi desain tambahan (animasi, tata letak) area demi area, satu commit per area. Kumpulkan bahan di folder `referensi/`
 - [ ] Daftar Produk Hukum dibatasi 100 dokumen tanpa pembagian halaman. Tambahkan pembagian halaman kalau dokumen asli melebihi itu.
@@ -98,6 +102,9 @@ Catatan: setelah mengubah `.env.local`, server `npm run dev` harus dihentikan la
 - [ ] Uji pratinjau tautan (Open Graph) di WhatsApp atau alat pratinjau setelah situs tayang
 - [ ] Halaman detail pengumuman yang tidak ditemukan menampilkan 404 yang rapi tetapi berstatus HTTP 200 (perilaku Next.js 16 dengan cacheComponents; sudah noindex). Pertimbangkan pengecekan slug di proxy.ts bila status 404 murni dibutuhkan
 - [ ] Isi metadataBase dengan alamat domain asli setelah domain ditentukan, supaya canonical, Open Graph, dan sitemap berisi alamat penuh
+- [ ] Uji keamanan admin: tanpa login semua rute `/admin` harus mengarah ke login, dan data tidak bisa diubah lewat API publik dengan kunci anon
+- [ ] Robots: larang `/admin` di `robots.txt` dan jangan masukkan rute admin ke sitemap
+- [ ] Uji login admin di HP sungguhan
 
 ## 9. Deploy (tahap 8)
 
@@ -116,6 +123,7 @@ Catatan: setelah mengubah `.env.local`, server `npm run dev` harus dihentikan la
 - Produk Hukum: cari dan filter lewat alamat halaman (q, jenis, tahun), PDF dibaca di jendela dialog bawaan, unduhan memakai parameter download dari Supabase Storage.
 - Pengumuman: pembagian halaman lewat parameter alamat (9 per halaman). Isi pengumuman disimpan sebagai HTML dan dibersihkan lagi saat ditampilkan lewat `src/lib/html-aman.ts`. Tag yang diizinkan hanya `p`, `br`, `strong`, `b`, `em`, `i`, `u`, `ul`, `ol`, `li`, `a`, `h2`, `h3`, `h4`, `blockquote`, jadi editor teks di admin nanti harus dibatasi ke tag yang sama.
 - MIPA Mendengar: halaman statis dengan satu tombol ke Google Form (tab baru), tanpa form sendiri dan tanpa penjelasan alur.
+- Admin: login email dan password lewat Server Action dengan Zod, rute `/admin` dilindungi proxy dan pemeriksaan ulang di server, tampilan admin terpisah dari situs publik lewat grup rute.
 
 ## 11. Catatan Teknis
 
@@ -124,6 +132,7 @@ Catatan: setelah mengubah `.env.local`, server `npm run dev` harus dihentikan la
 - Peringatan Git `"LF will be replaced by CRLF"` di Windows aman diabaikan.
 - Di terminal gunakan `git --no-pager show --stat HEAD` supaya hasil tidak terpotong.
 - Skill `antislop-pixel` ikut terpasang tapi tidak dipakai.
+- Halaman publik berada di grup rute `src/app/(publik)`; admin di `src/app/admin`. Next.js 16 memakai `proxy.ts` sebagai pengganti middleware.
 
 ---
 
