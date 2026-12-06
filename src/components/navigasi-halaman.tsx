@@ -5,6 +5,7 @@ interface NavigasiHalamanProps {
   totalHalaman: number;
   dasarPath: string;
   namaParam?: string;
+  paramTambahan?: Record<string, string | undefined>;
 }
 
 type ItemHalaman = number | "elipsis-kiri" | "elipsis-kanan";
@@ -42,6 +43,7 @@ export function NavigasiHalaman({
   totalHalaman,
   dasarPath,
   namaParam = "halaman",
+  paramTambahan,
 }: NavigasiHalamanProps) {
   if (totalHalaman <= 1) {
     return null;
@@ -51,10 +53,22 @@ export function NavigasiHalaman({
   const daftarItem = buatDaftarHalaman(aktif, totalHalaman);
 
   function buatHref(nomor: number): string {
-    if (nomor <= 1) {
-      return dasarPath;
+    const query = new URLSearchParams();
+
+    if (paramTambahan) {
+      for (const [kunci, nilai] of Object.entries(paramTambahan)) {
+        if (kunci !== namaParam && nilai) {
+          query.set(kunci, nilai);
+        }
+      }
     }
-    return `${dasarPath}?${namaParam}=${nomor}`;
+
+    if (nomor > 1) {
+      query.set(namaParam, String(nomor));
+    }
+
+    const teksQuery = query.toString();
+    return teksQuery ? `${dasarPath}?${teksQuery}` : dasarPath;
   }
 
   const adaSebelumnya = aktif > 1;

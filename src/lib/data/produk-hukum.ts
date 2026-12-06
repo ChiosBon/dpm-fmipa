@@ -1,12 +1,14 @@
 import { adalahJenisProdukHukum } from "@/lib/label";
+import { bersihkanKataKunci, PANJANG_MAKS_PENCARIAN } from "@/lib/pencarian";
 import { buatKlienSupabasePublik } from "@/lib/supabase/publik";
 import type { JenisProdukHukum, ProdukHukum } from "@/lib/tipe";
+
+export { bersihkanKataKunci, PANJANG_MAKS_PENCARIAN };
 
 const KOLOM_PRODUK_HUKUM =
   "id, judul, nomor, jenis, tahun, file_url, dibuat_pada";
 
 export const BATAS_PRODUK_HUKUM = 100;
-export const PANJANG_MAKS_PENCARIAN = 100;
 const TAHUN_MIN = 1900;
 const TAHUN_MAKS = 2100;
 
@@ -19,20 +21,6 @@ export interface FilterProdukHukum {
 export interface HasilProdukHukum {
   item: ProdukHukum[];
   total: number;
-}
-
-export function bersihkanKataKunci(mentah?: string | null): string {
-  if (!mentah) {
-    return "";
-  }
-
-  // Buang karakter sintaks PostgREST dan wildcard LIKE sebelum masuk filter .or().
-  return mentah
-    .replace(/[\x00-\x1f\x7f,()%_*\\"']/g, " ")
-    .replace(/\s+/g, " ")
-    .trim()
-    .slice(0, PANJANG_MAKS_PENCARIAN)
-    .trim();
 }
 
 export function validasiJenisProdukHukum(

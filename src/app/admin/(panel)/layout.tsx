@@ -1,6 +1,7 @@
 import { connection } from "next/server";
 import { Suspense, type ReactNode } from "react";
 import { keluarAdmin } from "@/app/admin/(panel)/actions";
+import { NavigasiAdmin } from "@/components/admin/navigasi-admin";
 import { pastikanAdmin } from "@/lib/auth";
 
 function KerangkaPanelAdmin() {
@@ -16,6 +17,12 @@ function KerangkaPanelAdmin() {
           <div className="flex items-center gap-space-sm">
             <div className="h-11 w-24 rounded-pill bg-surface-tray motion-safe:animate-pulse" />
             <div className="h-11 w-20 rounded-pill bg-surface-tray motion-safe:animate-pulse" />
+          </div>
+        </div>
+        <div className="border-t border-hairline">
+          <div className="mx-auto flex w-full max-w-container items-center gap-space-sm px-space-base py-space-sm sm:px-space-lg md:px-space-xl">
+            <div className="h-11 w-28 rounded-pill bg-surface-tray motion-safe:animate-pulse" />
+            <div className="h-11 w-32 rounded-pill bg-surface-tray motion-safe:animate-pulse" />
           </div>
         </div>
       </div>
@@ -70,6 +77,8 @@ async function PengawalPanelAdmin({ children }: { children: ReactNode }) {
             </form>
           </div>
         </div>
+
+        <NavigasiAdmin />
       </header>
 
       <main

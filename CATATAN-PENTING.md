@@ -86,6 +86,7 @@ Catatan: setelah mengubah `.env.local`, server `npm run dev` harus dihentikan la
 - [ ] Unduhan PDF Produk Hukum memakai opsi download dari Supabase Storage (atribut `download` biasa tidak bekerja lintas domain). Di HP tampilan PDF tertanam kadang kurang mulus, sehingga tombol unduh menjadi cadangan.
 - [ ] Poles tampilan: terapkan referensi desain tambahan (animasi, tata letak) area demi area, satu commit per area. Kumpulkan bahan di folder `referensi/`
 - [ ] Daftar Produk Hukum dibatasi 100 dokumen tanpa pembagian halaman. Tambahkan pembagian halaman kalau dokumen asli melebihi itu.
+- Panel admin: [x] kerangka dan daftar pengumuman; [ ] tambah dan ubah pengumuman (dengan editor Tiptap dan unggah gambar); [ ] hapus pengumuman dan penyegaran halaman publik; [ ] modul Anggota; [ ] modul Produk Hukum.
 
 ## 8. Daftar Periksa Pengujian (tahap 7)
 
@@ -105,6 +106,7 @@ Catatan: setelah mengubah `.env.local`, server `npm run dev` harus dihentikan la
 - [ ] Uji keamanan admin: tanpa login semua rute `/admin` harus mengarah ke login, dan data tidak bisa diubah lewat API publik dengan kunci anon
 - [ ] Robots: larang `/admin` di `robots.txt` dan jangan masukkan rute admin ke sitemap
 - [ ] Uji login admin di HP sungguhan
+- [ ] Uji daftar admin di HP sungguhan
 
 ## 9. Deploy (tahap 8)
 
