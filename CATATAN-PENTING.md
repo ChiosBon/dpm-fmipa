@@ -86,7 +86,7 @@ Catatan: setelah mengubah `.env.local`, server `npm run dev` harus dihentikan la
 - [ ] Unduhan PDF Produk Hukum memakai opsi download dari Supabase Storage (atribut `download` biasa tidak bekerja lintas domain). Di HP tampilan PDF tertanam kadang kurang mulus, sehingga tombol unduh menjadi cadangan.
 - [ ] Poles tampilan: terapkan referensi desain tambahan (animasi, tata letak) area demi area, satu commit per area. Kumpulkan bahan di folder `referensi/`
 - [ ] Daftar Produk Hukum dibatasi 100 dokumen tanpa pembagian halaman. Tambahkan pembagian halaman kalau dokumen asli melebihi itu.
-- Panel admin: [x] kerangka dan daftar pengumuman; [ ] tambah dan ubah pengumuman (dengan editor Tiptap dan unggah gambar); [ ] hapus pengumuman dan penyegaran halaman publik; [ ] modul Anggota; [ ] modul Produk Hukum.
+- Panel admin: [x] kerangka dan daftar pengumuman; [x] tambah dan ubah pengumuman (editor Tiptap dan unggah gambar); [ ] hapus pengumuman dan penyegaran halaman publik; [ ] modul Anggota; [ ] modul Produk Hukum.
 
 ## 8. Daftar Periksa Pengujian (tahap 7)
 
@@ -107,6 +107,9 @@ Catatan: setelah mengubah `.env.local`, server `npm run dev` harus dihentikan la
 - [ ] Robots: larang `/admin` di `robots.txt` dan jangan masukkan rute admin ke sitemap
 - [ ] Uji login admin di HP sungguhan
 - [ ] Uji daftar admin di HP sungguhan
+- [ ] Uji sungguhan di admin: tambah pengumuman dengan gambar JPG, PNG, WebP; coba berkas lebih dari 2 MB dan berkas yang bukan gambar (harus ditolak); ganti dan hapus gambar di form ubah dan pastikan berkas lama hilang dari bucket gambar-pengumuman
+- [ ] Uji editor Tiptap di HP sungguhan (toolbar, ketik, tautan)
+- [ ] Bersihkan berkas gambar yatim di bucket gambar-pengumuman bila ada (gagal-simpan atau penghapusan berkas yang tidak sempat)
 
 ## 9. Deploy (tahap 8)
 
@@ -126,6 +129,7 @@ Catatan: setelah mengubah `.env.local`, server `npm run dev` harus dihentikan la
 - Pengumuman: pembagian halaman lewat parameter alamat (9 per halaman). Isi pengumuman disimpan sebagai HTML dan dibersihkan lagi saat ditampilkan lewat `src/lib/html-aman.ts`. Tag yang diizinkan hanya `p`, `br`, `strong`, `b`, `em`, `i`, `u`, `ul`, `ol`, `li`, `a`, `h2`, `h3`, `h4`, `blockquote`, jadi editor teks di admin nanti harus dibatasi ke tag yang sama.
 - MIPA Mendengar: halaman statis dengan satu tombol ke Google Form (tab baru), tanpa form sendiri dan tanpa penjelasan alur.
 - Admin: login email dan password lewat Server Action dengan Zod, rute `/admin` dilindungi proxy dan pemeriksaan ulang di server, tampilan admin terpisah dari situs publik lewat grup rute.
+- Pengumuman di admin: slug dibuat otomatis dan tidak berubah saat diedit; tanggal bawaan hari ini menurut Asia/Jakarta; gambar JPG, PNG, WebP maksimal 2 MB diperiksa lewat isi berkas; isi dari editor Tiptap dibersihkan lewat `bersihkanHtml` sebelum disimpan.
 
 ## 11. Catatan Teknis
 
@@ -135,6 +139,7 @@ Catatan: setelah mengubah `.env.local`, server `npm run dev` harus dihentikan la
 - Di terminal gunakan `git --no-pager show --stat HEAD` supaya hasil tidak terpotong.
 - Skill `antislop-pixel` ikut terpasang tapi tidak dipakai.
 - Halaman publik berada di grup rute `src/app/(publik)`; admin di `src/app/admin`. Next.js 16 memakai `proxy.ts` sebagai pengganti middleware.
+- Tiptap memakai hanya paket gratis MIT dari `@tiptap/`. JANGAN memasang paket `@tiptap-pro` atau membuat akun Tiptap. Editor dimuat hanya di halaman admin (`immediatelyRender: false`). Batas ukuran Server Action dinaikkan untuk unggahan gambar (lihat `next.config.ts`).
 
 ---
 

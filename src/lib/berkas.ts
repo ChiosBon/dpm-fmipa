@@ -70,6 +70,27 @@ export function validasiUrlGambarPengumuman(
   return validasiUrlStoragePublik(alamat, AWALAN_PATH_GAMBAR_PENGUMUMAN);
 }
 
+export function ekstrakPathGambarPengumuman(
+  alamat: string | null | undefined,
+): string | null {
+  const urlValid = validasiUrlGambarPengumuman(alamat);
+  if (!urlValid) {
+    return null;
+  }
+
+  try {
+    const url = new URL(urlValid);
+    const sisaPath = url.pathname.slice(AWALAN_PATH_GAMBAR_PENGUMUMAN.length);
+    const decoded = decodeURIComponent(sisaPath);
+    if (!decoded || decoded.startsWith("/") || decoded.includes("..")) {
+      return null;
+    }
+    return decoded;
+  } catch {
+    return null;
+  }
+}
+
 export function buatNamaBerkasPdf(judul: string): string {
   const batasDasar = PANJANG_MAKS_NAMA_BERKAS - AKHIRAN_PDF.length;
   const dasar = judul

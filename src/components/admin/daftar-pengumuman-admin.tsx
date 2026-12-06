@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { PengumumanAdminItem } from "@/lib/data/admin-pengumuman";
 import { formatTanggal } from "@/lib/tanggal";
 
@@ -47,12 +48,20 @@ export function DaftarPengumumanAdmin({ item }: DaftarPengumumanAdminProps) {
                 </p>
               </div>
 
-              <div className="shrink-0">
+              <div className="flex shrink-0 flex-wrap items-center gap-space-sm">
+                <Link
+                  href={`/admin/pengumuman/${encodeURIComponent(pengumuman.id)}/ubah`}
+                  className="inline-flex min-h-11 items-center justify-center rounded-pill border border-hairline-strong bg-surface-card px-4 text-label text-on-surface transition-colors duration-150 ease-clearday hover:bg-surface-tray active:border-on-surface motion-reduce:transition-none"
+                >
+                  <span>Ubah</span>
+                  <span className="sr-only">: {pengumuman.judul}</span>
+                </Link>
+
                 <a
                   href={`/pengumuman/${encodeURIComponent(pengumuman.slug)}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-11 items-center gap-1.5 rounded-xs text-button text-primary transition-colors duration-150 ease-clearday hover:text-primary-hover hover:underline hover:underline-offset-4 active:text-primary-pressed motion-reduce:transition-none"
+                  className="inline-flex min-h-11 items-center gap-1.5 rounded-xs px-space-xs text-button text-primary transition-colors duration-150 ease-clearday hover:text-primary-hover hover:underline hover:underline-offset-4 active:text-primary-pressed motion-reduce:transition-none"
                 >
                   <span>Lihat di situs</span>
                   <span className="sr-only">

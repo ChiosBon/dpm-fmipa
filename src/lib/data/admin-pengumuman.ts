@@ -99,3 +99,26 @@ export async function ambilDaftarPengumumanAdmin(
     halaman: nomorHalaman,
   };
 }
+
+const KOLOM_PENGUMUMAN_ADMIN_DETAIL =
+  "id, judul, slug, isi, gambar_url, tanggal, dibuat_pada, diperbarui_pada";
+
+export async function ambilPengumumanAdminById(
+  id: string,
+): Promise<Pengumuman | null> {
+  const supabase = await buatKlienSupabaseServer();
+
+  const { data, error } = await supabase
+    .from("pengumuman")
+    .select(KOLOM_PENGUMUMAN_ADMIN_DETAIL)
+    .eq("id", id)
+    .maybeSingle();
+
+  if (error) {
+    throw new Error(`Gagal mengambil detail pengumuman admin: ${error.message}`, {
+      cause: error,
+    });
+  }
+
+  return (data as Pengumuman | null) ?? null;
+}

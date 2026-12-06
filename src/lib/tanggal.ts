@@ -49,3 +49,19 @@ export function formatTanggal(tanggal: string): TanggalTerformat {
     dateTime: `${tahunTeks}-${bulanTeks}-${hariTeks}`,
   };
 }
+
+const FORMATTER_TANGGAL_WIB = new Intl.DateTimeFormat("en-CA", {
+  timeZone: "Asia/Jakarta",
+  year: "numeric",
+  month: "2-digit",
+  day: "2-digit",
+});
+
+export function tanggalHariIniWib(sekarang: Date = new Date()): string {
+  const bagian = FORMATTER_TANGGAL_WIB.formatToParts(sekarang);
+  const tahun = bagian.find((item) => item.type === "year")?.value ?? "";
+  const bulan = bagian.find((item) => item.type === "month")?.value ?? "";
+  const hari = bagian.find((item) => item.type === "day")?.value ?? "";
+
+  return `${tahun}-${bulan}-${hari}`;
+}

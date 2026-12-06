@@ -160,6 +160,34 @@ function PesanPencarianKosongAdmin() {
   );
 }
 
+function PesanSuksesPengumumanAdmin({
+  pesan,
+  peringatanBerkasLama,
+}: {
+  pesan: "dibuat" | "diperbarui";
+  peringatanBerkasLama: boolean;
+}) {
+  const teksUtama =
+    pesan === "dibuat"
+      ? "Pengumuman berhasil dibuat."
+      : "Pengumuman berhasil diperbarui.";
+
+  return (
+    <div
+      role="status"
+      aria-live="polite"
+      className="mb-space-lg rounded-md border border-success/25 bg-success-container px-space-base py-space-md text-label text-success"
+    >
+      <p>{teksUtama}</p>
+      {peringatanBerkasLama ? (
+        <p className="mt-space-xs text-caption text-success">
+          Catatan: berkas gambar lama belum sempat terhapus dari penyimpanan.
+        </p>
+      ) : null}
+    </div>
+  );
+}
+
 async function KontenPengumumanAdmin({
   searchParams,
 }: {
@@ -170,6 +198,15 @@ async function KontenPengumumanAdmin({
   await pastikanAdmin();
 
   const params = await searchParams;
+  const pesanMentah = ambilSatuParam(params.pesan).trim();
+  const pesanSukses =
+    pesanMentah === "dibuat" || pesanMentah === "diperbarui"
+      ? pesanMentah
+      : null;
+  const peringatanBerkasLama =
+    pesanSukses === "diperbarui" &&
+    ambilSatuParam(params.peringatan).trim() === "berkas-lama";
+
   const qInput = ambilSatuParam(params.q)
     .trim()
     .slice(0, PANJANG_MAKS_PENCARIAN);
@@ -187,6 +224,12 @@ async function KontenPengumumanAdmin({
     unstable_rethrow(error);
     return (
       <>
+        {pesanSukses ? (
+          <PesanSuksesPengumumanAdmin
+            pesan={pesanSukses}
+            peringatanBerkasLama={peringatanBerkasLama}
+          />
+        ) : null}
         <FormCariPengumumanAdmin q={qInput} adaPencarian={adaPencarian} />
         <PesanGagalPengumumanAdmin />
       </>
@@ -201,6 +244,13 @@ async function KontenPengumumanAdmin({
 
   return (
     <>
+      {pesanSukses ? (
+        <PesanSuksesPengumumanAdmin
+          pesan={pesanSukses}
+          peringatanBerkasLama={peringatanBerkasLama}
+        />
+      ) : null}
+
       <FormCariPengumumanAdmin q={qInput} adaPencarian={adaPencarian} />
 
       <p
@@ -247,13 +297,22 @@ export default function AdminPengumumanPage({
 }) {
   return (
     <div>
-      <div className="border-b border-hairline pb-space-lg">
-        <h1 className="font-heading text-headline text-on-surface">
-          Pengumuman
-        </h1>
-        <p className="mt-space-sm max-w-[60ch] text-body-lg text-on-surface-variant">
-          Daftar pengumuman yang terbit di situs publik DPM FMIPA.
-        </p>
+      <div className="flex flex-col gap-space-base border-b border-hairline pb-space-lg sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <h1 className="font-heading text-headline text-on-surface">
+            Pengumuman
+          </h1>
+          <p className="mt-space-sm max-w-[60ch] text-body-lg text-on-surface-variant">
+            Daftar pengumuman yang terbit di situs publik DPM FMIPA.
+          </p>
+        </div>
+
+        <Link
+          href="/admin/pengumuman/baru"
+          className="inline-flex h-12 w-full shrink-0 items-center justify-center rounded-pill bg-primary px-6 text-button text-on-primary shadow-button-glow transition-colors duration-150 ease-clearday hover:bg-primary-hover active:bg-primary-pressed motion-reduce:transition-none sm:w-auto"
+        >
+          Tambah pengumuman
+        </Link>
       </div>
 
       <div className="mt-space-xl">
