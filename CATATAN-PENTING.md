@@ -48,6 +48,7 @@ Catatan: setelah mengubah `.env.local`, server `npm run dev` harus dihentikan la
 - [ ] Isi halaman Tentang ada di `src/content/tentang.ts` (semua teks sementara)
 - [ ] Nama tiap komisi ada di `src/content/komisi.ts` (sementara Komisi I sampai IV)
 - [ ] Ganti poin Tugas dan Fungsi di `src/content/tentang.ts` dengan isi AD/ART DPM FMIPA yang resmi
+- [ ] Teks halaman MIPA Mendengar ada di `src/content/mipa-mendengar.ts` (sementara)
 
 ## 5. Bahan yang Perlu Dikumpulkan
 
@@ -74,7 +75,7 @@ Catatan: setelah mengubah `.env.local`, server `npm run dev` harus dihentikan la
 
 ## 7. Yang Belum Dikerjakan (urutan roadmap)
 
-- [ ] Halaman publik: Tentang, Anggota Parlemen, Produk Hukum, Pengumuman (daftar dan halaman detail `/pengumuman/[slug]`), dan MIPA Mendengar.
+- [x] Halaman publik: Tentang, Anggota Parlemen, Produk Hukum, Pengumuman (daftar dan halaman detail `/pengumuman/[slug]`), dan MIPA Mendengar (semua sudah selesai).
 - [ ] Cache: pengambilan data belum memakai `"use cache"`. Dipasang saat panel admin dibuat, bersama revalidasi supaya halaman publik ikut berubah setelah data diubah.
 - [ ] Editor teks untuk isi pengumuman: isi disimpan sebagai HTML dan **wajib** dibersihkan (sanitasi) di server sebelum disimpan. Pilih paket editor yang cocok dengan Next.js 16 saat mengerjakan panel admin.
 - [ ] Login admin dan proteksi semua rute `/admin`, panel admin 3 modul (Pengumuman dulu), serta upload file dengan batas: gambar JPG, PNG, WebP maksimal 2 MB; PDF maksimal 10 MB.
@@ -95,6 +96,8 @@ Catatan: setelah mengubah `.env.local`, server `npm run dev` harus dihentikan la
 - [ ] Uji tampilan PDF tertanam (tombol Baca) di Chrome, Firefox, Safari, dan di HP sungguhan; tombol Unduh harus mengunduh berkas, bukan membukanya
 - [ ] Uji pengumuman dengan gambar asli (rasio dan ukuran berbeda) setelah panel admin bisa mengunggah gambar
 - [ ] Uji pratinjau tautan (Open Graph) di WhatsApp atau alat pratinjau setelah situs tayang
+- [ ] Halaman detail pengumuman yang tidak ditemukan menampilkan 404 yang rapi tetapi berstatus HTTP 200 (perilaku Next.js 16 dengan cacheComponents; sudah noindex). Pertimbangkan pengecekan slug di proxy.ts bila status 404 murni dibutuhkan
+- [ ] Isi metadataBase dengan alamat domain asli setelah domain ditentukan, supaya canonical, Open Graph, dan sitemap berisi alamat penuh
 
 ## 9. Deploy (tahap 8)
 
@@ -112,6 +115,7 @@ Catatan: setelah mengubah `.env.local`, server `npm run dev` harus dihentikan la
 - Halaman Anggota Parlemen: komisi dalam akordeon, ada filter chip per komisi (perubahan dari rencana awal yang hanya memberi filter di Produk Hukum).
 - Produk Hukum: cari dan filter lewat alamat halaman (q, jenis, tahun), PDF dibaca di jendela dialog bawaan, unduhan memakai parameter download dari Supabase Storage.
 - Pengumuman: pembagian halaman lewat parameter alamat (9 per halaman). Isi pengumuman disimpan sebagai HTML dan dibersihkan lagi saat ditampilkan lewat `src/lib/html-aman.ts`. Tag yang diizinkan hanya `p`, `br`, `strong`, `b`, `em`, `i`, `u`, `ul`, `ol`, `li`, `a`, `h2`, `h3`, `h4`, `blockquote`, jadi editor teks di admin nanti harus dibatasi ke tag yang sama.
+- MIPA Mendengar: halaman statis dengan satu tombol ke Google Form (tab baru), tanpa form sendiri dan tanpa penjelasan alur.
 
 ## 11. Catatan Teknis
 

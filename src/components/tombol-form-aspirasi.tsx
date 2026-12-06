@@ -1,14 +1,17 @@
 import { ambilTautanFormAspirasi } from "@/lib/situs";
 
 export type VarianTombolAspirasi = "di-latar-biru" | "biasa";
+export type UkuranTombolAspirasi = "standar" | "besar";
 
 interface TombolFormAspirasiProps {
   varian?: VarianTombolAspirasi;
+  ukuran?: UkuranTombolAspirasi;
   tautan?: string | null;
 }
 
 export function TombolFormAspirasi({
   varian = "biasa",
+  ukuran = "standar",
   tautan,
 }: TombolFormAspirasiProps) {
   const tautanAktif =
@@ -41,18 +44,25 @@ export function TombolFormAspirasi({
       ? "bg-surface-card text-on-surface"
       : "bg-on-primary text-primary";
 
+  const kelasUkuranTombol =
+    ukuran === "besar"
+      ? "min-h-14 gap-3 py-2.5 pr-2.5 pl-5 text-[16px] leading-[1.2] font-medium sm:gap-4 sm:pl-7"
+      : "min-h-12 gap-4 py-2 pr-2 pl-6 text-button";
+
+  const kelasUkuranCakram = ukuran === "besar" ? "h-9 w-9" : "h-8 w-8";
+
   return (
     <a
       href={tautanAktif}
       target="_blank"
       rel="noopener noreferrer"
-      className={`group inline-flex min-h-12 w-full items-center justify-center gap-4 rounded-pill py-2 pr-2 pl-6 text-button whitespace-nowrap transition-colors duration-150 ease-clearday focus-visible:outline-2 focus-visible:outline-offset-2 sm:w-auto ${kelasTombol}`}
+      className={`group inline-flex w-full items-center justify-center rounded-pill whitespace-nowrap transition-colors duration-150 ease-clearday focus-visible:outline-2 focus-visible:outline-offset-2 motion-reduce:transition-none sm:w-auto ${kelasUkuranTombol} ${kelasTombol}`}
     >
       <span>Sampaikan Aspirasi</span>
       <span className="sr-only"> (buka di tab baru)</span>
       <span
         aria-hidden="true"
-        className={`inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-pill ${kelasCakram}`}
+        className={`inline-flex shrink-0 items-center justify-center rounded-pill ${kelasUkuranCakram} ${kelasCakram}`}
       >
         <svg
           width="16"
@@ -64,7 +74,7 @@ export function TombolFormAspirasi({
           strokeLinecap="round"
           strokeLinejoin="round"
           aria-hidden="true"
-          className="transition-transform duration-150 ease-clearday group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+          className="transition-transform duration-150 ease-clearday group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none"
         >
           <path d="M4.75 11.25L11.25 4.75M6 4.75H11.25V10" />
         </svg>
