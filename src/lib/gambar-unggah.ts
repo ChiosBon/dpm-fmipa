@@ -1,5 +1,10 @@
 export const BATAS_UKURAN_GAMBAR_BYTES = 2 * 1024 * 1024;
 export const BUCKET_GAMBAR_PENGUMUMAN = "gambar-pengumuman";
+export const BUCKET_FOTO_ANGGOTA = "foto-anggota";
+
+export type BucketGambarPublik =
+  | typeof BUCKET_GAMBAR_PENGUMUMAN
+  | typeof BUCKET_FOTO_ANGGOTA;
 
 export type TipeGambarDiizinkan = "jpeg" | "png" | "webp";
 

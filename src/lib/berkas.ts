@@ -1,6 +1,7 @@
 const AWALAN_PATH_DOKUMEN_HUKUM = "/storage/v1/object/public/dokumen-hukum/";
 const AWALAN_PATH_GAMBAR_PENGUMUMAN =
   "/storage/v1/object/public/gambar-pengumuman/";
+const AWALAN_PATH_FOTO_ANGGOTA = "/storage/v1/object/public/foto-anggota/";
 const PANJANG_MAKS_NAMA_BERKAS = 80;
 const AKHIRAN_PDF = ".pdf";
 
@@ -81,6 +82,33 @@ export function ekstrakPathGambarPengumuman(
   try {
     const url = new URL(urlValid);
     const sisaPath = url.pathname.slice(AWALAN_PATH_GAMBAR_PENGUMUMAN.length);
+    const decoded = decodeURIComponent(sisaPath);
+    if (!decoded || decoded.startsWith("/") || decoded.includes("..")) {
+      return null;
+    }
+    return decoded;
+  } catch {
+    return null;
+  }
+}
+
+export function validasiUrlFotoAnggota(
+  alamat: string | null | undefined,
+): string | null {
+  return validasiUrlStoragePublik(alamat, AWALAN_PATH_FOTO_ANGGOTA);
+}
+
+export function ekstrakPathFotoAnggota(
+  alamat: string | null | undefined,
+): string | null {
+  const urlValid = validasiUrlFotoAnggota(alamat);
+  if (!urlValid) {
+    return null;
+  }
+
+  try {
+    const url = new URL(urlValid);
+    const sisaPath = url.pathname.slice(AWALAN_PATH_FOTO_ANGGOTA.length);
     const decoded = decodeURIComponent(sisaPath);
     if (!decoded || decoded.startsWith("/") || decoded.includes("..")) {
       return null;

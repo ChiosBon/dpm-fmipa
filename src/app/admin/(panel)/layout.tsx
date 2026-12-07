@@ -23,6 +23,7 @@ function KerangkaPanelAdmin() {
           <div className="mx-auto flex w-full max-w-container items-center gap-space-sm px-space-base py-space-sm sm:px-space-lg md:px-space-xl">
             <div className="h-11 w-28 rounded-pill bg-surface-tray motion-safe:animate-pulse" />
             <div className="h-11 w-32 rounded-pill bg-surface-tray motion-safe:animate-pulse" />
+            <div className="h-11 w-24 rounded-pill bg-surface-tray motion-safe:animate-pulse" />
           </div>
         </div>
       </div>

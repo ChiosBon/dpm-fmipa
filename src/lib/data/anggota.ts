@@ -1,5 +1,9 @@
+import { cacheLife, cacheTag } from "next/cache";
 import { buatKlienSupabasePublik } from "@/lib/supabase/publik";
 import type { Anggota, JabatanPimpinan, NomorKomisi } from "@/lib/tipe";
+import { urutkanKelompok } from "@/lib/urutan";
+
+export const TAG_CACHE_ANGGOTA = "anggota";
 
 const KOLOM_ANGGOTA =
   "id, nama, jabatan, komisi, foto_url, urutan, dibuat_pada";
@@ -24,6 +28,10 @@ export interface StrukturAnggotaParlemen {
 }
 
 export async function ambilPimpinanBeranda(): Promise<Anggota[]> {
+  "use cache";
+  cacheLife("hours");
+  cacheTag(TAG_CACHE_ANGGOTA);
+
   const supabase = buatKlienSupabasePublik();
 
   const { data, error } = await supabase
@@ -31,7 +39,8 @@ export async function ambilPimpinanBeranda(): Promise<Anggota[]> {
     .select(KOLOM_ANGGOTA)
     .in("jabatan", ["ketua", "sekretaris", "bendahara", "ketua_komisi"])
     .order("urutan", { ascending: true })
-    .order("dibuat_pada", { ascending: true });
+    .order("dibuat_pada", { ascending: true })
+    .order("id", { ascending: true });
 
   if (error) {
     throw new Error(`Gagal mengambil data pimpinan beranda: ${error.message}`, {
@@ -62,13 +71,18 @@ export async function ambilPimpinanBeranda(): Promise<Anggota[]> {
 }
 
 export async function ambilAnggotaParlemen(): Promise<StrukturAnggotaParlemen> {
+  "use cache";
+  cacheLife("hours");
+  cacheTag(TAG_CACHE_ANGGOTA);
+
   const supabase = buatKlienSupabasePublik();
 
   const { data, error } = await supabase
     .from("anggota")
     .select(KOLOM_ANGGOTA)
     .order("urutan", { ascending: true })
-    .order("dibuat_pada", { ascending: true });
+    .order("dibuat_pada", { ascending: true })
+    .order("id", { ascending: true });
 
   if (error) {
     throw new Error(`Gagal mengambil data anggota parlemen: ${error.message}`, {
@@ -92,11 +106,11 @@ export async function ambilAnggotaParlemen(): Promise<StrukturAnggotaParlemen> {
         (item) => item.jabatan === "ketua_komisi" && item.komisi === nomor,
       ) ?? null;
 
-    const anggota = baris
-      .filter(
+    const anggota = urutkanKelompok(
+      baris.filter(
         (item) => item.jabatan === "anggota_komisi" && item.komisi === nomor,
-      )
-      .sort((a, b) => a.urutan - b.urutan);
+      ),
+    );
 
     return { nomor, ketua, anggota };
   });

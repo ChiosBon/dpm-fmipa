@@ -7,6 +7,7 @@ import { Suspense } from "react";
 const MENU_MODUL_ADMIN = [
   { label: "Ringkasan", href: "/admin" },
   { label: "Pengumuman", href: "/admin/pengumuman" },
+  { label: "Anggota", href: "/admin/anggota" },
 ] as const;
 
 function adalahRuteAktif(pathname: string, href: string): boolean {

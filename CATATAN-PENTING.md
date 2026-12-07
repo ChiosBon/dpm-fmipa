@@ -31,7 +31,7 @@ Catatan: setelah mengubah `.env.local`, server `npm run dev` harus dihentikan la
 - Data contoh ada di `supabase/seed/data_dummy.sql` (23 anggota dengan nama berakhiran `"(Dummy)"` dan 12 pengumuman dengan slug berawalan `"dummy-"`).
 - Data contoh produk hukum ada di `supabase/seed/data_dummy_produk_hukum.sql` (10 baris berjudul berakhiran `"(Dummy)"`, dihapus lewat `supabase/seed/hapus_dummy.sql`).
 - Hapus data contoh tersebut menggunakan `supabase/seed/hapus_dummy.sql` di Supabase SQL Editor.
-- Data pengumuman sekarang di-cache. Kalau data diubah langsung lewat SQL (misalnya `hapus_dummy.sql`), halaman publik baru berubah setelah cache berakhir (maksimal sekitar 1 jam) atau setelah ada satu pengumuman yang disimpan, diubah, atau dihapus lewat admin. Cara paling aman membersihkan pengumuman dummy: hapus lewat tombol Hapus di admin.
+- Data pengumuman dan anggota di-cache. Cara paling aman menghapus data dummy: tombol Hapus di admin (cache ikut disegarkan). Kalau memakai hapus_dummy.sql, halaman publik baru berubah setelah cache berakhir (maksimal sekitar 1 jam) atau setelah ada satu data disimpan, diubah, atau dihapus lewat admin.
 
 - [ ] Data asli sudah dimasukkan lewat panel admin
 - [ ] Data dummy sudah dihapus
@@ -87,7 +87,7 @@ Catatan: setelah mengubah `.env.local`, server `npm run dev` harus dihentikan la
 - [ ] Unduhan PDF Produk Hukum memakai opsi download dari Supabase Storage (atribut `download` biasa tidak bekerja lintas domain). Di HP tampilan PDF tertanam kadang kurang mulus, sehingga tombol unduh menjadi cadangan.
 - [ ] Poles tampilan: terapkan referensi desain tambahan (animasi, tata letak) area demi area, satu commit per area. Kumpulkan bahan di folder `referensi/`
 - [ ] Daftar Produk Hukum dibatasi 100 dokumen tanpa pembagian halaman. Tambahkan pembagian halaman kalau dokumen asli melebihi itu.
-- Panel admin: [x] kerangka dan daftar pengumuman; [x] tambah dan ubah pengumuman (editor Tiptap dan unggah gambar); [x] hapus pengumuman dan penyegaran halaman publik (modul Pengumuman di admin selesai); [ ] modul Anggota; [ ] modul Produk Hukum.
+- Panel admin: [x] kerangka dan daftar pengumuman; [x] tambah dan ubah pengumuman (editor Tiptap dan unggah gambar); [x] hapus pengumuman dan penyegaran halaman publik (modul Pengumuman di admin selesai); [x] modul Anggota di admin; [ ] modul Produk Hukum.
 
 ## 8. Daftar Periksa Pengujian (tahap 7)
 
@@ -114,6 +114,9 @@ Catatan: setelah mengubah `.env.local`, server `npm run dev` harus dihentikan la
 - [ ] Uji hapus sungguhan: hapus pengumuman berisi gambar, pastikan baris hilang dan berkas hilang dari bucket gambar-pengumuman
 - [ ] Uji penyegaran cache dalam mode produksi (`npm run build` lalu `npm run start`): ubah judul pengumuman di admin dan pastikan Beranda, daftar, dan detail langsung menampilkan perubahan
 - [ ] Setelah deploy di Vercel, ulangi uji penyegaran cache di situs sungguhan (efektivitas cache di Vercel belum terbukti)
+- [ ] Uji sungguhan modul Anggota: tambah ketua komisi, anggota dengan foto JPG PNG WebP, coba berkas lebih dari 2 MB dan berkas bukan gambar (harus ditolak), coba menambah Ketua kedua (harus ditolak), ubah jabatan dan komisi, geser naik dan turun, hapus anggota berfoto dan pastikan berkas hilang dari bucket foto-anggota
+- [ ] Uji tombol Naik dan Turun dengan keyboard dan di HP sungguhan
+- [ ] Opsional: tambah migrasi 0003 berisi indeks unik parsial agar database ikut menjaga satu Ketua, Sekretaris, Bendahara, dan satu ketua per komisi (sekarang hanya dijaga aplikasi)
 
 ## 9. Deploy (tahap 8)
 
@@ -135,6 +138,7 @@ Catatan: setelah mengubah `.env.local`, server `npm run dev` harus dihentikan la
 - Admin: login email dan password lewat Server Action dengan Zod, rute `/admin` dilindungi proxy dan pemeriksaan ulang di server, tampilan admin terpisah dari situs publik lewat grup rute.
 - Pengumuman di admin: slug dibuat otomatis dan tidak berubah saat diedit; tanggal bawaan hari ini menurut Asia/Jakarta; gambar JPG, PNG, WebP maksimal 2 MB diperiksa lewat isi berkas; isi dari editor Tiptap dibersihkan lewat `bersihkanHtml` sebelum disimpan.
 - Pengumuman: hapus lewat dialog konfirmasi; baris database dihapus dulu baru berkas gambar; cache data publik diberi tag `'pengumuman'` dan disegarkan otomatis setiap tambah, ubah, atau hapus. Data anggota dan produk hukum BELUM di-cache dan baru dicache setelah modul adminnya dibuat.
+- Anggota di admin: urutan hanya berlaku untuk anggota komisi dan diatur lewat tombol Naik dan Turun (tukar dengan tetangga lalu urutan dirapikan 1..n, tidak atomik); satu Ketua, Sekretaris, Bendahara, dan satu ketua per komisi dijaga aplikasi; foto JPG PNG WebP maksimal 2 MB dicek dari isi berkas; cache data anggota bertag 'anggota' dan disegarkan otomatis.
 
 ## 11. Catatan Teknis
 
@@ -146,6 +150,7 @@ Catatan: setelah mengubah `.env.local`, server `npm run dev` harus dihentikan la
 - Halaman publik berada di grup rute `src/app/(publik)`; admin di `src/app/admin`. Next.js 16 memakai `proxy.ts` sebagai pengganti middleware.
 - Tiptap memakai hanya paket gratis MIT dari `@tiptap/`. JANGAN memasang paket `@tiptap-pro` atau membuat akun Tiptap. Editor dimuat hanya di halaman admin (`immediatelyRender: false`). Batas ukuran Server Action dinaikkan untuk unggahan gambar (lihat `next.config.ts`).
 - Penyegaran cache memakai `updateTag("pengumuman")` dari `next/cache` di Server Action (Next.js 16), berpasangan dengan `"use cache"`, `cacheLife("hours")`, dan `cacheTag("pengumuman")` pada fungsi data publik. Jangan men-cache fungsi yang memakai cookie (klien server).
+- Fungsi urutan (src/lib/urutan.ts) murni dan sudah diuji; tie-break urutan, lalu dibuat_pada, lalu id.
 
 ---
 

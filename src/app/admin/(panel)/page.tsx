@@ -24,7 +24,7 @@ const DAFTAR_MODUL = [
     id: "anggota",
     nama: "Anggota",
     deskripsi: "Atur susunan pimpinan, komisi, dan foto anggota parlemen.",
-    href: null,
+    href: "/admin/anggota",
   },
   {
     id: "produk-hukum",
