@@ -1,4 +1,7 @@
+"use client";
+
 import Image from "next/image";
+import { useState } from "react";
 
 export type UkuranGambarPengumuman = "kartu" | "detail";
 
@@ -42,9 +45,10 @@ export function GambarPengumuman({
   prioritas = false,
 }: GambarPengumumanProps) {
   const urlBersih = gambarUrl?.trim() ?? "";
+  const [urlGagal, setUrlGagal] = useState<string | null>(null);
   const cfg = KONFIGURASI_GAMBAR[ukuran];
 
-  if (urlBersih) {
+  if (urlBersih && urlGagal !== urlBersih) {
     return (
       <div
         className={`relative aspect-video w-full overflow-hidden border border-hairline bg-surface-tray ${cfg.radius}`}
@@ -56,6 +60,7 @@ export function GambarPengumuman({
           height={cfg.height}
           sizes={cfg.sizes}
           priority={prioritas}
+          onError={() => setUrlGagal(urlBersih)}
           className="h-full w-full object-cover"
         />
       </div>

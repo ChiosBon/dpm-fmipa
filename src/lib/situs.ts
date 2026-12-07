@@ -69,6 +69,33 @@ export function normalisasiUrlSitus(mentah: string | undefined): string {
 
 export const URL_SITUS = normalisasiUrlSitus(process.env.NEXT_PUBLIC_SITE_URL);
 
+export function validasiUrlPetaEmbed(
+  mentah: string | null | undefined,
+): string | null {
+  const bersih = mentah?.trim();
+  if (!bersih) {
+    return null;
+  }
+
+  try {
+    const url = new URL(bersih);
+    if (url.protocol !== "https:") {
+      return null;
+    }
+    if (url.username || url.password) {
+      return null;
+    }
+    const hostValid =
+      url.hostname === "www.google.com" || url.hostname === "google.com";
+    if (!hostValid || !url.pathname.startsWith("/maps/embed")) {
+      return null;
+    }
+    return url.toString();
+  } catch {
+    return null;
+  }
+}
+
 export function ambilTautanFormAspirasi(): string | null {
   const mentah = process.env.NEXT_PUBLIC_GOOGLE_FORM_URL?.trim();
   if (!mentah) {

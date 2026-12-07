@@ -1,4 +1,7 @@
+"use client";
+
 import Image from "next/image";
+import { useState } from "react";
 
 export type UkuranFotoAnggota = "kecil" | "standar" | "besar";
 
@@ -49,9 +52,10 @@ export function FotoAnggota({
   ukuran = "standar",
 }: FotoAnggotaProps) {
   const urlBersih = fotoUrl?.trim() ?? "";
+  const [urlGagal, setUrlGagal] = useState<string | null>(null);
   const konfigurasi = DIMENSI_FOTO[ukuran];
 
-  if (urlBersih) {
+  if (urlBersih && urlGagal !== urlBersih) {
     return (
       <div className="relative aspect-[4/5] w-full overflow-hidden rounded-md border border-hairline bg-surface-tray">
         <Image
@@ -60,6 +64,7 @@ export function FotoAnggota({
           width={konfigurasi.width}
           height={konfigurasi.height}
           sizes={konfigurasi.sizes}
+          onError={() => setUrlGagal(urlBersih)}
           className="h-full w-full object-cover object-top"
         />
       </div>

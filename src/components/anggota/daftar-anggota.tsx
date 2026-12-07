@@ -3,6 +3,7 @@
 import { useRef, useState, type KeyboardEvent } from "react";
 import { FotoAnggota } from "@/components/foto-anggota";
 import { namaKomisi, URUTAN_NOMOR_KOMISI } from "@/content/komisi";
+import { validasiUrlFotoAnggota } from "@/lib/berkas";
 import type { StrukturAnggotaParlemen } from "@/lib/data/anggota";
 import { labelJabatan } from "@/lib/label";
 import type { Anggota, NomorKomisi } from "@/lib/tipe";
@@ -34,7 +35,7 @@ function KartuPimpinan({ anggota }: { anggota: Anggota }) {
     <div className="min-w-0 rounded-xl bg-surface-tray p-2">
       <article className="flex h-full flex-col rounded-lg border border-hairline bg-surface-card p-space-base sm:p-space-lg">
         <FotoAnggota
-          fotoUrl={anggota.foto_url}
+          fotoUrl={validasiUrlFotoAnggota(anggota.foto_url)}
           nama={anggota.nama}
           jabatan={jabatanTeks}
           ukuran="besar"
@@ -57,7 +58,7 @@ function KartuAnggotaKomisi({ anggota }: { anggota: Anggota }) {
   return (
     <article className="flex h-full min-w-0 flex-col rounded-md border border-hairline bg-surface p-2.5 sm:rounded-lg sm:p-3.5">
       <FotoAnggota
-        fotoUrl={anggota.foto_url}
+        fotoUrl={validasiUrlFotoAnggota(anggota.foto_url)}
         nama={anggota.nama}
         jabatan={jabatanTeks}
         ukuran="standar"

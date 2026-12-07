@@ -1,5 +1,9 @@
 import Link from "next/link";
-import { DATA_SITUS, type MediaSosialId } from "@/lib/situs";
+import {
+  DATA_SITUS,
+  validasiUrlPetaEmbed,
+  type MediaSosialId,
+} from "@/lib/situs";
 
 const TAUTAN_CEPAT = [
   { label: "Beranda", href: "/" },
@@ -68,7 +72,7 @@ function IkonMediaSosial({ id }: { id: MediaSosialId }) {
 }
 
 export function Footer() {
-  const petaUrl = DATA_SITUS.petaEmbedUrl.trim();
+  const petaUrl = validasiUrlPetaEmbed(DATA_SITUS.petaEmbedUrl);
 
   return (
     <footer className="mt-space-xxl bg-surface text-on-surface-variant md:mt-space-xxxl">
@@ -105,7 +109,7 @@ export function Footer() {
                       href={item.tautan}
                       target="_blank"
                       rel="noopener noreferrer"
-                      aria-label={item.label}
+                      aria-label={`${item.label} (buka di tab baru)`}
                       className="inline-flex h-11 w-11 items-center justify-center rounded-pill border border-hairline bg-surface-tray text-on-surface-variant transition-colors duration-150 ease-clearday hover:border-hairline-strong hover:bg-tint hover:text-primary active:bg-primary active:text-on-primary"
                     >
                       <IkonMediaSosial id={item.id} />
@@ -146,6 +150,7 @@ export function Footer() {
                   title="Peta lokasi Sekretariat DPM FMIPA"
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"
+                  sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
                   width={480}
                   height={196}
                   className="h-full w-full border-0"

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { GambarPengumuman } from "@/components/gambar-pengumuman";
+import { validasiUrlGambarPengumuman } from "@/lib/berkas";
 import { formatTanggal } from "@/lib/tanggal";
 import { buatCuplikan } from "@/lib/teks";
 import type { Pengumuman } from "@/lib/tipe";
@@ -22,7 +23,7 @@ export function KartuPengumuman({ pengumuman }: KartuPengumumanProps) {
       >
         <div className="flex h-full flex-col rounded-lg border border-hairline bg-surface-card p-space-base transition-colors duration-150 ease-clearday group-hover:border-hairline-strong sm:p-space-lg">
           <GambarPengumuman
-            gambarUrl={pengumuman.gambar_url}
+            gambarUrl={validasiUrlGambarPengumuman(pengumuman.gambar_url)}
             judul={pengumuman.judul}
             ukuran="kartu"
           />

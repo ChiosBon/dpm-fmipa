@@ -91,6 +91,7 @@ Catatan: setelah mengubah `.env.local`, server `npm run dev` harus dihentikan la
 - [ ] Daftar Produk Hukum dibatasi 100 dokumen tanpa pembagian halaman. Tambahkan pembagian halaman kalau dokumen asli melebihi itu.
 - Panel admin: [x] kerangka dan daftar pengumuman; [x] tambah dan ubah pengumuman (editor Tiptap dan unggah gambar); [x] hapus pengumuman dan penyegaran halaman publik (modul Pengumuman di admin selesai); [x] modul Anggota di admin; [x] modul Produk Hukum di admin; [x] panel admin 3 modul selesai.
 - [x] Audit Tahap 7 selesai (laporan di LAPORAN-AUDIT-TAHAP7.md); perbaikan di langkah berikutnya
+- [x] Perbaikan teknis Tahap 7 (header keamanan, robots, sitemap, metadataBase)
 
 ## 8. Daftar Periksa Pengujian (tahap 7)
 
@@ -123,6 +124,10 @@ Catatan: setelah mengubah `.env.local`, server `npm run dev` harus dihentikan la
 - [ ] Uji sungguhan Produk Hukum: tambah dengan PDF kecil, dengan PDF 5 sampai 10 MB (harus berhasil setelah deploy di Vercel juga), berkas lebih dari 10 MB (harus ditolak), berkas teks yang diberi nama .pdf (harus ditolak dan objeknya terhapus dari bucket), ubah dengan mengganti berkas lalu cek berkas lama hilang (kecuali masih dipakai baris lain), hapus baris dan cek berkas
 - [ ] Bersihkan berkas yatim di bucket dokumen-hukum secara berkala (berkas terunggah tetapi tidak jadi disimpan)
 - [ ] Uji unggah PDF besar di HP sungguhan dengan jaringan seluler
+- [ ] Isi NEXT_PUBLIC_SITE_URL di .env.local dan di Vercel dengan domain produksi (tanpa garis miring di akhir)
+- [ ] Setelah deploy, cek header dengan curl -I serta /robots.txt dan /sitemap.xml di domain produksi
+- [ ] Pastikan pendaftaran pengguna Supabase dimatikan (SEC-02)
+- [ ] Pertimbangkan CSP penuh dan pembatasan aturan tulis RLS ke identitas admin sebagai langkah terpisah
 
 ## 9. Deploy (tahap 8)
 
@@ -146,6 +151,7 @@ Catatan: setelah mengubah `.env.local`, server `npm run dev` harus dihentikan la
 - Pengumuman: hapus lewat dialog konfirmasi; baris database dihapus dulu baru berkas gambar; cache data publik diberi tag `'pengumuman'` dan disegarkan otomatis setiap tambah, ubah, atau hapus. Data anggota dan produk hukum BELUM di-cache dan baru dicache setelah modul adminnya dibuat.
 - Anggota di admin: urutan hanya berlaku untuk anggota komisi dan diatur lewat tombol Naik dan Turun (tukar dengan tetangga lalu urutan dirapikan 1..n, tidak atomik); satu Ketua, Sekretaris, Bendahara, dan satu ketua per komisi dijaga aplikasi; foto JPG PNG WebP maksimal 2 MB dicek dari isi berkas; cache data anggota bertag 'anggota' dan disegarkan otomatis.
 - Produk Hukum di admin: PDF maksimal 10 MB diunggah langsung dari browser ke Supabase Storage lewat alamat unggah bertanda tangan, tidak lewat Server Action (menghindari batas isi permintaan Vercel); server memeriksa ukuran dan tanda %PDF- sebelum menyimpan; alamat berkas dibangun server dari path acak; berkas hanya dihapus bila tidak dipakai baris lain; cache data produk hukum bertag 'produk-hukum' dan hanya untuk daftar tanpa kata kunci.
+- Header keamanan dipasang di next.config.ts. CSP penuh ditunda karena berisiko merusak peta, gambar Supabase, dan PDF tertanam, dan nonce bertentangan dengan PPR. Alamat situs diambil dari NEXT_PUBLIC_SITE_URL.
 
 ## 11. Catatan Teknis
 

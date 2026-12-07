@@ -29,6 +29,7 @@ export function MipaMendengar() {
               className="inline-flex min-h-11 items-center justify-center rounded-xs px-space-xs text-label text-on-sky underline decoration-on-sky/75 underline-offset-4 transition-colors duration-150 ease-clearday hover:decoration-on-sky active:text-on-sky-variant focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-on-sky sm:justify-start lg:justify-end"
             >
               Pelajari selengkapnya
+              <span className="sr-only"> tentang MIPA Mendengar</span>
             </Link>
           </div>
         </div>

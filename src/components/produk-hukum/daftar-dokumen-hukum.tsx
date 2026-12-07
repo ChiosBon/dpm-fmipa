@@ -144,6 +144,7 @@ export function DaftarDokumenHukum({
                         className="inline-flex min-h-12 items-center justify-center rounded-pill bg-primary px-5 text-button text-on-primary shadow-button-glow transition-colors duration-150 ease-clearday hover:bg-primary-hover active:bg-primary-pressed motion-reduce:transition-none"
                       >
                         Baca
+                        <span className="sr-only"> {item.judul}</span>
                       </button>
 
                       <a
@@ -152,6 +153,7 @@ export function DaftarDokumenHukum({
                         className="inline-flex min-h-12 items-center justify-center rounded-pill border border-hairline-strong bg-surface-card px-5 text-button text-on-surface transition-colors duration-150 ease-clearday hover:bg-surface-tray active:border-on-surface motion-reduce:transition-none"
                       >
                         Unduh
+                        <span className="sr-only"> {item.judul}</span>
                       </a>
                     </div>
                   ) : (

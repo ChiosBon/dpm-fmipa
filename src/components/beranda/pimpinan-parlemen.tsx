@@ -3,6 +3,7 @@ import { unstable_rethrow } from "next/navigation";
 import { connection } from "next/server";
 import { Suspense } from "react";
 import { FotoAnggota } from "@/components/foto-anggota";
+import { validasiUrlFotoAnggota } from "@/lib/berkas";
 import { ambilPimpinanBeranda } from "@/lib/data/anggota";
 import { labelJabatan } from "@/lib/label";
 import type { Anggota } from "@/lib/tipe";
@@ -118,7 +119,7 @@ async function DaftarPimpinan() {
           >
             <article className="flex h-full flex-col rounded-md border border-hairline bg-surface-card p-2.5 sm:rounded-lg sm:p-4">
               <FotoAnggota
-                fotoUrl={orang.foto_url}
+                fotoUrl={validasiUrlFotoAnggota(orang.foto_url)}
                 nama={orang.nama}
                 jabatan={jabatanTeks}
                 ukuran="standar"

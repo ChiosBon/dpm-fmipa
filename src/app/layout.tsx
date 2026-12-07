@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Figtree, Inter } from "next/font/google";
 import { URL_SITUS } from "@/lib/situs";
 import "./globals.css";
@@ -15,11 +15,18 @@ const inter = Inter({
   display: "swap",
 });
 
+export const viewport: Viewport = {
+  themeColor: "#1552c8",
+};
+
 export const metadata: Metadata = {
   metadataBase: new URL(URL_SITUS),
   title: "DPM FMIPA",
   description:
     "Website resmi Dewan Perwakilan Mahasiswa Fakultas Matematika dan Ilmu Pengetahuan Alam.",
+  twitter: {
+    card: "summary",
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

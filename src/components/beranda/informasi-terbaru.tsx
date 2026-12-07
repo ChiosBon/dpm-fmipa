@@ -124,6 +124,7 @@ async function DaftarInformasiTerbaru() {
           className="inline-flex min-h-12 items-center justify-center rounded-pill border border-hairline-strong bg-surface-card px-6 text-button text-on-surface transition-colors duration-150 ease-clearday hover:bg-surface-tray active:border-on-surface"
         >
           Lihat semua
+          <span className="sr-only"> pengumuman</span>
         </Link>
       </div>
     </>

@@ -87,6 +87,12 @@ export async function generateMetadata({
         ? { images: [{ url: gambarValid, alt: pengumuman.judul }] }
         : {}),
     },
+    twitter: {
+      card: gambarValid ? "summary_large_image" : "summary",
+      title: pengumuman.judul,
+      description: deskripsi,
+      ...(gambarValid ? { images: [gambarValid] } : {}),
+    },
   };
 }
 

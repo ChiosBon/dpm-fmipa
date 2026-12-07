@@ -336,7 +336,7 @@ export function Header() {
     <>
       <a
         href="#konten"
-        className="fixed top-3 left-3 z-[60] inline-flex min-h-11 -translate-y-24 items-center rounded-pill border border-hairline bg-surface-card px-space-lg text-button text-on-surface shadow-float transition-transform duration-150 ease-clearday focus:translate-y-0"
+        className="fixed top-3 left-3 z-[60] inline-flex min-h-11 -translate-y-24 items-center rounded-pill border border-hairline bg-surface-card px-space-lg text-button text-on-surface shadow-float transition-transform duration-150 ease-clearday focus:translate-y-0 motion-reduce:transition-none"
       >
         Lewati ke konten
       </a>
