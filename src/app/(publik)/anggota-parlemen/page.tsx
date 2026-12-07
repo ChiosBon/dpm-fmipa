@@ -13,6 +13,18 @@ export const metadata: Metadata = {
   title: "Anggota Parlemen | DPM FMIPA",
   description:
     "Susunan pimpinan dan anggota komisi Dewan Perwakilan Mahasiswa FMIPA periode berjalan.",
+  alternates: {
+    canonical: "/anggota-parlemen",
+  },
+  openGraph: {
+    type: "website",
+    locale: "id_ID",
+    siteName: "DPM FMIPA",
+    title: "Anggota Parlemen | DPM FMIPA",
+    description:
+      "Susunan pimpinan dan anggota komisi Dewan Perwakilan Mahasiswa FMIPA periode berjalan.",
+    url: "/anggota-parlemen",
+  },
 };
 
 function KerangkaAnggotaParlemen() {

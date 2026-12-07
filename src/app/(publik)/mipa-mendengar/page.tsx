@@ -10,6 +10,18 @@ export const metadata: Metadata = {
   title: "MIPA Mendengar | DPM FMIPA",
   description:
     "Saluran bagi mahasiswa FMIPA untuk menyampaikan aspirasi, kritik, saran, atau pengaduan kepada DPM FMIPA.",
+  alternates: {
+    canonical: "/mipa-mendengar",
+  },
+  openGraph: {
+    type: "website",
+    locale: "id_ID",
+    siteName: "DPM FMIPA",
+    title: "MIPA Mendengar | DPM FMIPA",
+    description:
+      "Saluran bagi mahasiswa FMIPA untuk menyampaikan aspirasi, kritik, saran, atau pengaduan kepada DPM FMIPA.",
+    url: "/mipa-mendengar",
+  },
 };
 
 function IkonJenisMasukan({ id }: { id: JenisMasukanId }) {

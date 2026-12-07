@@ -7,6 +7,18 @@ export const metadata: Metadata = {
   title: "Tentang | DPM FMIPA",
   description:
     "Profil singkat, sejarah, visi dan misi, serta tugas dan fungsi Dewan Perwakilan Mahasiswa FMIPA.",
+  alternates: {
+    canonical: "/tentang",
+  },
+  openGraph: {
+    type: "website",
+    locale: "id_ID",
+    siteName: "DPM FMIPA",
+    title: "Tentang | DPM FMIPA",
+    description:
+      "Profil singkat, sejarah, visi dan misi, serta tugas dan fungsi Dewan Perwakilan Mahasiswa FMIPA.",
+    url: "/tentang",
+  },
 };
 
 export default function TentangPage() {

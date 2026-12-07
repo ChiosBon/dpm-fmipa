@@ -77,6 +77,8 @@ export async function generateMetadata({
     },
     openGraph: {
       type: "article",
+      locale: "id_ID",
+      siteName: "DPM FMIPA",
       title: pengumuman.judul,
       description: deskripsi,
       publishedTime: tanggal.dateTime,

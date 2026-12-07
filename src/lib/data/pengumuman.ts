@@ -140,3 +140,36 @@ export async function ambilPengumumanBySlug(
 
   return (data as Pengumuman | null) ?? null;
 }
+
+export interface EntriSitemapPengumuman {
+  slug: string;
+  tanggal: string;
+  diperbarui_pada: string | null;
+}
+
+const BATAS_SITEMAP_PENGUMUMAN = 1000;
+
+export async function ambilEntriSitemapPengumuman(): Promise<
+  EntriSitemapPengumuman[]
+> {
+  "use cache";
+  cacheLife("hours");
+  cacheTag(TAG_CACHE_PENGUMUMAN);
+
+  const supabase = buatKlienSupabasePublik();
+
+  const { data, error } = await supabase
+    .from("pengumuman")
+    .select("slug, tanggal, diperbarui_pada")
+    .order("tanggal", { ascending: false })
+    .order("dibuat_pada", { ascending: false })
+    .limit(BATAS_SITEMAP_PENGUMUMAN);
+
+  if (error) {
+    throw new Error(`Gagal mengambil entri sitemap pengumuman: ${error.message}`, {
+      cause: error,
+    });
+  }
+
+  return (data ?? []) as EntriSitemapPengumuman[];
+}

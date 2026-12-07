@@ -24,6 +24,18 @@ export const metadata: Metadata = {
   title: "Produk Hukum | DPM FMIPA",
   description:
     "Kumpulan peraturan, undang-undang, ketetapan, dan keputusan Dewan Perwakilan Mahasiswa FMIPA.",
+  alternates: {
+    canonical: "/produk-hukum",
+  },
+  openGraph: {
+    type: "website",
+    locale: "id_ID",
+    siteName: "DPM FMIPA",
+    title: "Produk Hukum | DPM FMIPA",
+    description:
+      "Kumpulan peraturan, undang-undang, ketetapan, dan keputusan Dewan Perwakilan Mahasiswa FMIPA.",
+    url: "/produk-hukum",
+  },
 };
 
 type SearchParamsObj = Record<string, string | string[] | undefined>;

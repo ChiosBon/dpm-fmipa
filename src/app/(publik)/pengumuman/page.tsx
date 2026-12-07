@@ -14,6 +14,18 @@ export const metadata: Metadata = {
   title: "Pengumuman | DPM FMIPA",
   description:
     "Daftar pengumuman, berita, dan informasi resmi Dewan Perwakilan Mahasiswa FMIPA.",
+  alternates: {
+    canonical: "/pengumuman",
+  },
+  openGraph: {
+    type: "website",
+    locale: "id_ID",
+    siteName: "DPM FMIPA",
+    title: "Pengumuman | DPM FMIPA",
+    description:
+      "Daftar pengumuman, berita, dan informasi resmi Dewan Perwakilan Mahasiswa FMIPA.",
+    url: "/pengumuman",
+  },
 };
 
 const PER_HALAMAN = 9;

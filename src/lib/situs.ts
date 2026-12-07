@@ -43,6 +43,32 @@ export const DATA_SITUS: DataSitus = {
   petaEmbedUrl: "",
 };
 
+const URL_SITUS_CADANGAN = "http://localhost:3000";
+
+export function normalisasiUrlSitus(mentah: string | undefined): string {
+  const bersih = mentah?.trim();
+  if (!bersih) {
+    return URL_SITUS_CADANGAN;
+  }
+
+  try {
+    const url = new URL(bersih);
+    if (url.protocol !== "http:" && url.protocol !== "https:") {
+      return URL_SITUS_CADANGAN;
+    }
+    if (url.username || url.password || !url.hostname) {
+      return URL_SITUS_CADANGAN;
+    }
+
+    const pathTanpaGarisAkhir = url.pathname.replace(/\/+$/, "");
+    return `${url.origin}${pathTanpaGarisAkhir}`;
+  } catch {
+    return URL_SITUS_CADANGAN;
+  }
+}
+
+export const URL_SITUS = normalisasiUrlSitus(process.env.NEXT_PUBLIC_SITE_URL);
+
 export function ambilTautanFormAspirasi(): string | null {
   const mentah = process.env.NEXT_PUBLIC_GOOGLE_FORM_URL?.trim();
   if (!mentah) {

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Figtree, Inter } from "next/font/google";
+import { URL_SITUS } from "@/lib/situs";
 import "./globals.css";
 
 const figtree = Figtree({
@@ -15,6 +16,7 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(URL_SITUS),
   title: "DPM FMIPA",
   description:
     "Website resmi Dewan Perwakilan Mahasiswa Fakultas Matematika dan Ilmu Pengetahuan Alam.",
