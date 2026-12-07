@@ -1,3 +1,5 @@
+import { validasiPathBerkasBaru } from "@/lib/dokumen-unggah";
+
 const AWALAN_PATH_DOKUMEN_HUKUM = "/storage/v1/object/public/dokumen-hukum/";
 const AWALAN_PATH_GAMBAR_PENGUMUMAN =
   "/storage/v1/object/public/gambar-pengumuman/";
@@ -63,6 +65,50 @@ export function validasiUrlDokumenHukum(
   alamat: string | null | undefined,
 ): string | null {
   return validasiUrlStoragePublik(alamat, AWALAN_PATH_DOKUMEN_HUKUM);
+}
+
+export function buatUrlPublikDokumenHukum(
+  pathBerkas: string | null | undefined,
+): string | null {
+  const pathValid = validasiPathBerkasBaru(pathBerkas);
+  if (!pathValid) {
+    return null;
+  }
+
+  const hostResmi = ambilHostSupabase();
+  if (!hostResmi) {
+    return null;
+  }
+
+  return validasiUrlDokumenHukum(
+    `https://${hostResmi}${AWALAN_PATH_DOKUMEN_HUKUM}${pathValid}`,
+  );
+}
+
+export function ekstrakPathDokumenHukum(
+  alamat: string | null | undefined,
+): string | null {
+  const urlValid = validasiUrlDokumenHukum(alamat);
+  if (!urlValid) {
+    return null;
+  }
+
+  try {
+    const url = new URL(urlValid);
+    const sisaPath = url.pathname.slice(AWALAN_PATH_DOKUMEN_HUKUM.length);
+    const decoded = decodeURIComponent(sisaPath);
+    if (
+      !decoded ||
+      decoded.startsWith("/") ||
+      decoded.includes("..") ||
+      decoded.includes("\\")
+    ) {
+      return null;
+    }
+    return decoded;
+  } catch {
+    return null;
+  }
 }
 
 export function validasiUrlGambarPengumuman(

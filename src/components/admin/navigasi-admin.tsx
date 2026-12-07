@@ -8,6 +8,7 @@ const MENU_MODUL_ADMIN = [
   { label: "Ringkasan", href: "/admin" },
   { label: "Pengumuman", href: "/admin/pengumuman" },
   { label: "Anggota", href: "/admin/anggota" },
+  { label: "Produk Hukum", href: "/admin/produk-hukum" },
 ] as const;
 
 function adalahRuteAktif(pathname: string, href: string): boolean {

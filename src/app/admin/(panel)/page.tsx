@@ -30,7 +30,7 @@ const DAFTAR_MODUL = [
     id: "produk-hukum",
     nama: "Produk Hukum",
     deskripsi: "Unggah dan kelola dokumen PDF peraturan serta ketetapan DPM.",
-    href: null,
+    href: "/admin/produk-hukum",
   },
 ] as const;
 
@@ -90,56 +90,40 @@ async function IsiDashboardAdmin() {
         >
           {DAFTAR_MODUL.map((modul) => (
             <li key={modul.id} className="min-w-0">
-              {modul.href ? (
-                <Link
-                  href={modul.href}
-                  className="group flex h-full flex-col justify-between rounded-lg border border-hairline bg-surface-card p-space-lg transition-colors duration-150 ease-clearday hover:border-hairline-strong hover:bg-surface active:border-primary/40 active:bg-tint/40 motion-reduce:transition-none"
-                >
-                  <div>
-                    <span className="inline-flex h-7 items-center rounded-pill bg-tint px-3 text-caption font-medium text-primary">
-                      Tersedia
-                    </span>
-                    <h3 className="mt-space-base font-heading text-title-sm text-on-surface">
-                      {modul.nama}
-                    </h3>
-                    <p className="mt-space-sm text-body text-on-surface-variant">
-                      {modul.deskripsi}
-                    </p>
-                  </div>
-
-                  <span className="mt-space-lg inline-flex items-center gap-1.5 text-button text-primary transition-colors duration-150 ease-clearday group-hover:text-primary-hover group-hover:underline group-hover:underline-offset-4 motion-reduce:transition-none">
-                    <span>Buka daftar</span>
-                    <svg
-                      width="16"
-                      height="16"
-                      viewBox="0 0 16 16"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="1.75"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      aria-hidden="true"
-                      className="shrink-0 transition-transform duration-150 ease-clearday group-hover:translate-x-0.5 motion-reduce:transform-none motion-reduce:transition-none"
-                    >
-                      <path d="M3.5 8H12.5M8.75 4.25L12.5 8L8.75 11.75" />
-                    </svg>
+              <Link
+                href={modul.href}
+                className="group flex h-full flex-col justify-between rounded-lg border border-hairline bg-surface-card p-space-lg transition-colors duration-150 ease-clearday hover:border-hairline-strong hover:bg-surface active:border-primary/40 active:bg-tint/40 motion-reduce:transition-none"
+              >
+                <div>
+                  <span className="inline-flex h-7 items-center rounded-pill bg-tint px-3 text-caption font-medium text-primary">
+                    Tersedia
                   </span>
-                </Link>
-              ) : (
-                <article className="flex h-full flex-col justify-between rounded-lg border border-hairline bg-surface-card p-space-lg">
-                  <div>
-                    <span className="inline-flex h-7 items-center rounded-pill bg-surface-tray px-3 text-caption font-medium text-on-surface-variant">
-                      Segera tersedia
-                    </span>
-                    <h3 className="mt-space-base font-heading text-title-sm text-on-surface">
-                      {modul.nama}
-                    </h3>
-                    <p className="mt-space-sm text-body text-on-surface-variant">
-                      {modul.deskripsi}
-                    </p>
-                  </div>
-                </article>
-              )}
+                  <h3 className="mt-space-base font-heading text-title-sm text-on-surface">
+                    {modul.nama}
+                  </h3>
+                  <p className="mt-space-sm text-body text-on-surface-variant">
+                    {modul.deskripsi}
+                  </p>
+                </div>
+
+                <span className="mt-space-lg inline-flex items-center gap-1.5 text-button text-primary transition-colors duration-150 ease-clearday group-hover:text-primary-hover group-hover:underline group-hover:underline-offset-4 motion-reduce:transition-none">
+                  <span>Buka daftar</span>
+                  <svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 16 16"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.75"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                    className="shrink-0 transition-transform duration-150 ease-clearday group-hover:translate-x-0.5 motion-reduce:transform-none motion-reduce:transition-none"
+                  >
+                    <path d="M3.5 8H12.5M8.75 4.25L12.5 8L8.75 11.75" />
+                  </svg>
+                </span>
+              </Link>
             </li>
           ))}
         </ul>

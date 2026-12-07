@@ -1,9 +1,12 @@
+import { cacheLife, cacheTag } from "next/cache";
 import { adalahJenisProdukHukum } from "@/lib/label";
 import { bersihkanKataKunci, PANJANG_MAKS_PENCARIAN } from "@/lib/pencarian";
 import { buatKlienSupabasePublik } from "@/lib/supabase/publik";
 import type { JenisProdukHukum, ProdukHukum } from "@/lib/tipe";
 
 export { bersihkanKataKunci, PANJANG_MAKS_PENCARIAN };
+
+export const TAG_CACHE_PRODUK_HUKUM = "produk-hukum";
 
 const KOLOM_PRODUK_HUKUM =
   "id, judul, nomor, jenis, tahun, file_url, dibuat_pada";
@@ -53,22 +56,19 @@ export function validasiTahunProdukHukum(
   return angka >= TAHUN_MIN && angka <= TAHUN_MAKS ? angka : undefined;
 }
 
-export async function ambilProdukHukum(
-  filter: FilterProdukHukum = {},
+async function ambilProdukHukumTanpaKataKunci(
+  jenisValid?: JenisProdukHukum,
+  tahunValid?: number,
 ): Promise<HasilProdukHukum> {
+  "use cache";
+  cacheLife("hours");
+  cacheTag(TAG_CACHE_PRODUK_HUKUM);
+
   const supabase = buatKlienSupabasePublik();
-  const qBersih = bersihkanKataKunci(filter.q);
-  const jenisValid = validasiJenisProdukHukum(filter.jenis);
-  const tahunValid = validasiTahunProdukHukum(filter.tahun);
 
   let query = supabase
     .from("produk_hukum")
     .select(KOLOM_PRODUK_HUKUM, { count: "exact" });
-
-  if (qBersih) {
-    const pola = `%${qBersih}%`;
-    query = query.or(`judul.ilike.${pola},nomor.ilike.${pola}`);
-  }
 
   if (jenisValid) {
     query = query.eq("jenis", jenisValid);
@@ -96,7 +96,64 @@ export async function ambilProdukHukum(
   };
 }
 
+async function ambilProdukHukumDenganKataKunci(
+  qBersih: string,
+  jenisValid?: JenisProdukHukum,
+  tahunValid?: number,
+): Promise<HasilProdukHukum> {
+  const supabase = buatKlienSupabasePublik();
+  const pola = `%${qBersih}%`;
+
+  let query = supabase
+    .from("produk_hukum")
+    .select(KOLOM_PRODUK_HUKUM, { count: "exact" })
+    .or(`judul.ilike.${pola},nomor.ilike.${pola}`);
+
+  if (jenisValid) {
+    query = query.eq("jenis", jenisValid);
+  }
+
+  if (tahunValid !== undefined) {
+    query = query.eq("tahun", tahunValid);
+  }
+
+  const { data, count, error } = await query
+    .order("tahun", { ascending: false })
+    .order("dibuat_pada", { ascending: false })
+    .limit(BATAS_PRODUK_HUKUM);
+
+  if (error) {
+    throw new Error(`Gagal mengambil data produk hukum: ${error.message}`, {
+      cause: error,
+    });
+  }
+
+  const item = (data ?? []) as ProdukHukum[];
+  return {
+    item,
+    total: count ?? item.length,
+  };
+}
+
+export async function ambilProdukHukum(
+  filter: FilterProdukHukum = {},
+): Promise<HasilProdukHukum> {
+  const qBersih = bersihkanKataKunci(filter.q);
+  const jenisValid = validasiJenisProdukHukum(filter.jenis);
+  const tahunValid = validasiTahunProdukHukum(filter.tahun);
+
+  if (qBersih) {
+    return ambilProdukHukumDenganKataKunci(qBersih, jenisValid, tahunValid);
+  }
+
+  return ambilProdukHukumTanpaKataKunci(jenisValid, tahunValid);
+}
+
 export async function ambilTahunProdukHukum(): Promise<number[]> {
+  "use cache";
+  cacheLife("hours");
+  cacheTag(TAG_CACHE_PRODUK_HUKUM);
+
   const supabase = buatKlienSupabasePublik();
 
   const { data, error } = await supabase

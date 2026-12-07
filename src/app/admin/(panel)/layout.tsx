@@ -24,6 +24,7 @@ function KerangkaPanelAdmin() {
             <div className="h-11 w-28 rounded-pill bg-surface-tray motion-safe:animate-pulse" />
             <div className="h-11 w-32 rounded-pill bg-surface-tray motion-safe:animate-pulse" />
             <div className="h-11 w-24 rounded-pill bg-surface-tray motion-safe:animate-pulse" />
+            <div className="h-11 w-32 rounded-pill bg-surface-tray motion-safe:animate-pulse" />
           </div>
         </div>
       </div>

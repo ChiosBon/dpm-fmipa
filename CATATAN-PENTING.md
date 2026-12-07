@@ -32,6 +32,7 @@ Catatan: setelah mengubah `.env.local`, server `npm run dev` harus dihentikan la
 - Data contoh produk hukum ada di `supabase/seed/data_dummy_produk_hukum.sql` (10 baris berjudul berakhiran `"(Dummy)"`, dihapus lewat `supabase/seed/hapus_dummy.sql`).
 - Hapus data contoh tersebut menggunakan `supabase/seed/hapus_dummy.sql` di Supabase SQL Editor.
 - Data pengumuman dan anggota di-cache. Cara paling aman menghapus data dummy: tombol Hapus di admin (cache ikut disegarkan). Kalau memakai hapus_dummy.sql, halaman publik baru berubah setelah cache berakhir (maksimal sekitar 1 jam) atau setelah ada satu data disimpan, diubah, atau dihapus lewat admin.
+- Data produk hukum dummy memakai 4 PDF contoh yang sama untuk banyak baris. Cara paling aman menghapusnya: tombol Hapus di admin (berkas hanya dihapus saat baris terakhir yang memakainya dihapus, dan cache ikut disegarkan).
 
 - [ ] Data asli sudah dimasukkan lewat panel admin
 - [ ] Data dummy sudah dihapus
@@ -75,6 +76,7 @@ Catatan: setelah mengubah `.env.local`, server `npm run dev` harus dihentikan la
 - Paket Free Supabase bisa otomatis "tidur" kalau lama tidak dipakai. Cek kebijakan terbaru sebelum peluncuran.
 - Akun admin dibuat manual di dasbor Supabase (menu **Authentication**, **Users**). Pertimbangkan panjang minimum password 8 karakter.
 - Query pengecekan hak akses sudah pernah dijalankan dan hasilnya sesuai (`anon` hanya `SELECT`).
+- Keputusan: tetap memakai Supabase (database, login, penyimpanan). Hosting situs di Vercel tidak mengharuskan pindah database. Aiven sempat dipertimbangkan lalu dibatalkan.
 - [ ] Akun admin sudah dibuat di dasbor Supabase (Authentication, Users) dengan Auto Confirm; email dan password disimpan pribadi, tidak pernah ditulis di repo atau chat
 
 ## 7. Yang Belum Dikerjakan (urutan roadmap)
@@ -87,7 +89,7 @@ Catatan: setelah mengubah `.env.local`, server `npm run dev` harus dihentikan la
 - [ ] Unduhan PDF Produk Hukum memakai opsi download dari Supabase Storage (atribut `download` biasa tidak bekerja lintas domain). Di HP tampilan PDF tertanam kadang kurang mulus, sehingga tombol unduh menjadi cadangan.
 - [ ] Poles tampilan: terapkan referensi desain tambahan (animasi, tata letak) area demi area, satu commit per area. Kumpulkan bahan di folder `referensi/`
 - [ ] Daftar Produk Hukum dibatasi 100 dokumen tanpa pembagian halaman. Tambahkan pembagian halaman kalau dokumen asli melebihi itu.
-- Panel admin: [x] kerangka dan daftar pengumuman; [x] tambah dan ubah pengumuman (editor Tiptap dan unggah gambar); [x] hapus pengumuman dan penyegaran halaman publik (modul Pengumuman di admin selesai); [x] modul Anggota di admin; [ ] modul Produk Hukum.
+- Panel admin: [x] kerangka dan daftar pengumuman; [x] tambah dan ubah pengumuman (editor Tiptap dan unggah gambar); [x] hapus pengumuman dan penyegaran halaman publik (modul Pengumuman di admin selesai); [x] modul Anggota di admin; [x] modul Produk Hukum di admin; [x] panel admin 3 modul selesai.
 
 ## 8. Daftar Periksa Pengujian (tahap 7)
 
@@ -117,6 +119,9 @@ Catatan: setelah mengubah `.env.local`, server `npm run dev` harus dihentikan la
 - [ ] Uji sungguhan modul Anggota: tambah ketua komisi, anggota dengan foto JPG PNG WebP, coba berkas lebih dari 2 MB dan berkas bukan gambar (harus ditolak), coba menambah Ketua kedua (harus ditolak), ubah jabatan dan komisi, geser naik dan turun, hapus anggota berfoto dan pastikan berkas hilang dari bucket foto-anggota
 - [ ] Uji tombol Naik dan Turun dengan keyboard dan di HP sungguhan
 - [ ] Opsional: tambah migrasi 0003 berisi indeks unik parsial agar database ikut menjaga satu Ketua, Sekretaris, Bendahara, dan satu ketua per komisi (sekarang hanya dijaga aplikasi)
+- [ ] Uji sungguhan Produk Hukum: tambah dengan PDF kecil, dengan PDF 5 sampai 10 MB (harus berhasil setelah deploy di Vercel juga), berkas lebih dari 10 MB (harus ditolak), berkas teks yang diberi nama .pdf (harus ditolak dan objeknya terhapus dari bucket), ubah dengan mengganti berkas lalu cek berkas lama hilang (kecuali masih dipakai baris lain), hapus baris dan cek berkas
+- [ ] Bersihkan berkas yatim di bucket dokumen-hukum secara berkala (berkas terunggah tetapi tidak jadi disimpan)
+- [ ] Uji unggah PDF besar di HP sungguhan dengan jaringan seluler
 
 ## 9. Deploy (tahap 8)
 
@@ -139,6 +144,7 @@ Catatan: setelah mengubah `.env.local`, server `npm run dev` harus dihentikan la
 - Pengumuman di admin: slug dibuat otomatis dan tidak berubah saat diedit; tanggal bawaan hari ini menurut Asia/Jakarta; gambar JPG, PNG, WebP maksimal 2 MB diperiksa lewat isi berkas; isi dari editor Tiptap dibersihkan lewat `bersihkanHtml` sebelum disimpan.
 - Pengumuman: hapus lewat dialog konfirmasi; baris database dihapus dulu baru berkas gambar; cache data publik diberi tag `'pengumuman'` dan disegarkan otomatis setiap tambah, ubah, atau hapus. Data anggota dan produk hukum BELUM di-cache dan baru dicache setelah modul adminnya dibuat.
 - Anggota di admin: urutan hanya berlaku untuk anggota komisi dan diatur lewat tombol Naik dan Turun (tukar dengan tetangga lalu urutan dirapikan 1..n, tidak atomik); satu Ketua, Sekretaris, Bendahara, dan satu ketua per komisi dijaga aplikasi; foto JPG PNG WebP maksimal 2 MB dicek dari isi berkas; cache data anggota bertag 'anggota' dan disegarkan otomatis.
+- Produk Hukum di admin: PDF maksimal 10 MB diunggah langsung dari browser ke Supabase Storage lewat alamat unggah bertanda tangan, tidak lewat Server Action (menghindari batas isi permintaan Vercel); server memeriksa ukuran dan tanda %PDF- sebelum menyimpan; alamat berkas dibangun server dari path acak; berkas hanya dihapus bila tidak dipakai baris lain; cache data produk hukum bertag 'produk-hukum' dan hanya untuk daftar tanpa kata kunci.
 
 ## 11. Catatan Teknis
 
@@ -151,6 +157,7 @@ Catatan: setelah mengubah `.env.local`, server `npm run dev` harus dihentikan la
 - Tiptap memakai hanya paket gratis MIT dari `@tiptap/`. JANGAN memasang paket `@tiptap-pro` atau membuat akun Tiptap. Editor dimuat hanya di halaman admin (`immediatelyRender: false`). Batas ukuran Server Action dinaikkan untuk unggahan gambar (lihat `next.config.ts`).
 - Penyegaran cache memakai `updateTag("pengumuman")` dari `next/cache` di Server Action (Next.js 16), berpasangan dengan `"use cache"`, `cacheLife("hours")`, dan `cacheTag("pengumuman")` pada fungsi data publik. Jangan men-cache fungsi yang memakai cookie (klien server).
 - Fungsi urutan (src/lib/urutan.ts) murni dan sudah diuji; tie-break urutan, lalu dibuat_pada, lalu id.
+- src/lib/supabase/browser.ts hanya memakai kunci publik dan hanya dipakai untuk unggah PDF. Tidak ada kunci rahasia di browser.
 
 ---
 
