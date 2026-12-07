@@ -90,6 +90,7 @@ Catatan: setelah mengubah `.env.local`, server `npm run dev` harus dihentikan la
 - [ ] Poles tampilan: terapkan referensi desain tambahan (animasi, tata letak) area demi area, satu commit per area. Kumpulkan bahan di folder `referensi/`
 - [ ] Daftar Produk Hukum dibatasi 100 dokumen tanpa pembagian halaman. Tambahkan pembagian halaman kalau dokumen asli melebihi itu.
 - Panel admin: [x] kerangka dan daftar pengumuman; [x] tambah dan ubah pengumuman (editor Tiptap dan unggah gambar); [x] hapus pengumuman dan penyegaran halaman publik (modul Pengumuman di admin selesai); [x] modul Anggota di admin; [x] modul Produk Hukum di admin; [x] panel admin 3 modul selesai.
+- [x] Audit Tahap 7 selesai (laporan di LAPORAN-AUDIT-TAHAP7.md); perbaikan di langkah berikutnya
 
 ## 8. Daftar Periksa Pengujian (tahap 7)
 
