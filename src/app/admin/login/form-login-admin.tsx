@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useActionState, useId } from "react";
 import { masukAdmin, type StatusMasukAdmin } from "@/app/admin/login/actions";
+import { LogoDpm } from "@/components/logo-dpm";
 
 const STATUS_AWAL: StatusMasukAdmin = {};
 
@@ -58,10 +59,7 @@ export function FormLoginAdmin() {
       <div className="rounded-xl bg-surface-tray p-2">
         <div className="rounded-lg border border-hairline bg-surface-card p-space-lg sm:p-space-xl">
           <div className="flex flex-col items-center text-center">
-            <span
-              aria-hidden="true"
-              className="clearday-ring block h-9 w-9 shrink-0 rounded-pill"
-            />
+            <LogoDpm ukuran="sedang" />
             <h1 className="mt-space-base font-heading text-headline text-on-surface">
               Masuk Admin
             </h1>

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Suspense, useCallback, useEffect, useRef, useState } from "react";
+import { LogoDpm } from "@/components/logo-dpm";
 
 const NAV_ITEMS = [
   { label: "Beranda", href: "/" },
@@ -27,11 +28,7 @@ function isNavActive(pathname: string, href: string): boolean {
 function BrandMark() {
   return (
     <>
-      {/* TODO: Ganti tanda cincin sementara dengan logo resmi DPM FMIPA. */}
-      <span
-        aria-hidden="true"
-        className="clearday-ring block h-6 w-6 shrink-0 rounded-pill"
-      />
+      <LogoDpm ukuran="header" prioritas />
       <span className="font-heading text-[19px] leading-none font-semibold tracking-[-0.02em] whitespace-nowrap text-on-surface sm:text-[21px] xl:text-[23px]">
         DPM FMIPA
       </span>

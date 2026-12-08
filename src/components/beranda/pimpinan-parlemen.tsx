@@ -2,36 +2,76 @@ import Link from "next/link";
 import { unstable_rethrow } from "next/navigation";
 import { connection } from "next/server";
 import { Suspense } from "react";
-import { FotoAnggota } from "@/components/foto-anggota";
 import { validasiUrlFotoAnggota } from "@/lib/berkas";
 import { ambilPimpinanBeranda } from "@/lib/data/anggota";
-import { labelJabatan } from "@/lib/label";
-import type { Anggota } from "@/lib/tipe";
-
-const GRID_KARTU =
-  "grid grid-cols-2 gap-space-md sm:gap-space-base md:grid-cols-3 lg:grid-cols-4 lg:gap-space-lg";
+import { labelJabatan, labelKomisi } from "@/lib/label";
+import type { Anggota, NomorKomisi } from "@/lib/tipe";
+import {
+  DaftarPimpinanFlip,
+  type DataKartuPimpinan,
+} from "./kartu-pimpinan-flip";
+import { UngkapGulir } from "./ungkap-gulir";
 
 const JUMLAH_KERANGKA = 7;
+// TODO: Ganti periode dan ringkasan peran turunan ini jika kolom khusus ditambahkan di tabel anggota.
+const PERIODE_AKTIF = "2026";
 
 function KerangkaPimpinan() {
   return (
     <div role="status" aria-live="polite">
       <span className="sr-only">Memuat data pimpinan parlemen...</span>
-      <div aria-hidden="true" className={GRID_KARTU}>
+      <div aria-hidden="true" className="mb-space-base flex justify-end">
+        <div className="h-7 w-44 rounded-pill bg-surface-tray motion-safe:animate-pulse" />
+      </div>
+
+      <div
+        aria-hidden="true"
+        className="mx-auto grid w-full max-w-[292px] grid-cols-1 gap-x-6 gap-y-9 sm:max-w-[608px] sm:grid-cols-2 md:max-w-[912px] md:grid-cols-3 lg:hidden"
+      >
         {Array.from({ length: JUMLAH_KERANGKA }).map((_, indeks) => (
           <div
             key={indeks}
-            className="min-w-0 rounded-lg bg-surface-tray p-1.5 sm:rounded-xl sm:p-2"
+            className="h-[372px] rounded-2xl border border-hairline bg-surface-card p-4 sm:h-[384px]"
           >
-            <div className="flex h-full flex-col rounded-md border border-hairline bg-surface-card p-2.5 sm:rounded-lg sm:p-4">
-              <div className="aspect-[4/5] w-full rounded-md bg-surface-tray motion-safe:animate-pulse" />
+            <div className="h-[208px] w-full rounded-xl bg-surface-tray motion-safe:animate-pulse sm:h-[218px]" />
+            <div className="mt-space-md flex flex-col gap-space-sm">
+              <div className="h-5 w-4/5 rounded-xs bg-surface-tray motion-safe:animate-pulse" />
+              <div className="h-4 w-3/5 rounded-xs bg-surface-tray motion-safe:animate-pulse" />
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div aria-hidden="true" className="hidden flex-col gap-y-14 lg:flex">
+        <div className="flex justify-center gap-6 pt-[42px] xl:gap-7">
+          {Array.from({ length: 3 }).map((_, indeks) => (
+            <div
+              key={indeks}
+              className="h-[396px] w-[calc((100%-72px)/4)] rounded-2xl border border-hairline bg-surface-card p-4 xl:w-[calc((100%-84px)/4)]"
+            >
+              <div className="h-[232px] w-full rounded-xl bg-surface-tray motion-safe:animate-pulse" />
               <div className="mt-space-md flex flex-col gap-space-sm">
                 <div className="h-5 w-4/5 rounded-xs bg-surface-tray motion-safe:animate-pulse" />
                 <div className="h-4 w-3/5 rounded-xs bg-surface-tray motion-safe:animate-pulse" />
               </div>
             </div>
-          </div>
-        ))}
+          ))}
+        </div>
+
+        <div className="flex justify-center gap-6 pt-[42px] xl:gap-7">
+          {Array.from({ length: 4 }).map((_, indeks) => (
+            <div
+              key={indeks}
+              className="h-[396px] w-[calc((100%-72px)/4)] rounded-2xl border border-hairline bg-surface-card p-4 xl:w-[calc((100%-84px)/4)]"
+            >
+              <div className="h-[232px] w-full rounded-xl bg-surface-tray motion-safe:animate-pulse" />
+              <div className="mt-space-md flex flex-col gap-space-sm">
+                <div className="h-5 w-4/5 rounded-xs bg-surface-tray motion-safe:animate-pulse" />
+                <div className="h-4 w-3/5 rounded-xs bg-surface-tray motion-safe:animate-pulse" />
+              </div>
+            </div>
+          ))}
+        </div>
       </div>
     </div>
   );
@@ -91,6 +131,32 @@ function PesanKosongPimpinan() {
   );
 }
 
+const RINGKASAN_JABATAN_INTI: Record<string, string> = {
+  ketua:
+    "Memimpin koordinasi parlemen mahasiswa, menjaga arah kerja legislatif, serta mewakili lembaga di tingkat fakultas.",
+  sekretaris:
+    "Mengelola administrasi kesekretariatan, penjadwalan rapat pimpinan, dan dokumentasi risalah resmi lembaga.",
+  bendahara:
+    "Menyusun perencanaan anggaran kegiatan parlemen dan memastikan tata kelola keuangan berjalan transparan.",
+};
+
+const RINGKASAN_KOMISI: Record<NomorKomisi, string> = {
+  1: "Mengawal perumusan peraturan mahasiswa dan kajian hukum kelembagaan di lingkungan FMIPA.",
+  2: "Menghimpun aspirasi mahasiswa FMIPA serta memfasilitasi forum dengar pendapat secara berkala.",
+  3: "Melaksanakan fungsi pengawasan terhadap program kerja eksekutif dan penggunaan anggaran mahasiswa.",
+  4: "Mengembangkan komunikasi publik, dokumentasi kegiatan parlemen, dan hubungan antarlembaga.",
+};
+
+function buatRingkasanPeran(orang: Anggota): string {
+  if (orang.jabatan in RINGKASAN_JABATAN_INTI) {
+    return RINGKASAN_JABATAN_INTI[orang.jabatan];
+  }
+  if (orang.jabatan === "ketua_komisi" && orang.komisi) {
+    return RINGKASAN_KOMISI[orang.komisi];
+  }
+  return "Mengemban tugas perwakilan mahasiswa dalam menjalankan fungsi legislasi, pengawasan, dan aspirasi.";
+}
+
 async function DaftarPimpinan() {
   // Tunda pembacaan database ke waktu permintaan agar cangkang statis tetap ter-prerender.
   await connection();
@@ -107,35 +173,30 @@ async function DaftarPimpinan() {
     return <PesanKosongPimpinan />;
   }
 
-  return (
-    <div className={GRID_KARTU}>
-      {pimpinan.map((orang) => {
-        const jabatanTeks = labelJabatan(orang.jabatan, orang.komisi);
+  const daftarKartu: DataKartuPimpinan[] = pimpinan.map((orang, indeks) => ({
+    id: orang.id,
+    kode: String(indeks + 1).padStart(2, "0"),
+    nama: orang.nama,
+    jabatan: labelJabatan(orang.jabatan, orang.komisi),
+    kelompok: orang.jabatan === "ketua_komisi" ? "komisi" : "inti",
+    unit:
+      orang.jabatan === "ketua_komisi" && orang.komisi
+        ? labelKomisi(orang.komisi)
+        : "Pimpinan Inti",
+    periode: PERIODE_AKTIF,
+    ringkasan: buatRingkasanPeran(orang),
+    fotoUrl: validasiUrlFotoAnggota(orang.foto_url),
+  }));
 
-        return (
-          <div
-            key={orang.id}
-            className="min-w-0 rounded-lg bg-surface-tray p-1.5 sm:rounded-xl sm:p-2"
-          >
-            <article className="flex h-full flex-col rounded-md border border-hairline bg-surface-card p-2.5 sm:rounded-lg sm:p-4">
-              <FotoAnggota
-                fotoUrl={validasiUrlFotoAnggota(orang.foto_url)}
-                nama={orang.nama}
-                jabatan={jabatanTeks}
-                ukuran="standar"
-              />
-              <div className="mt-space-md flex flex-1 flex-col gap-space-xs text-left">
-                <h3 className="line-clamp-2 break-words font-heading text-[15px] leading-[1.3] font-semibold tracking-[-0.01em] text-on-surface sm:text-title-sm">
-                  {orang.nama}
-                </h3>
-                <p className="text-caption text-on-surface-variant sm:text-label">
-                  {jabatanTeks}
-                </p>
-              </div>
-            </article>
-          </div>
-        );
-      })}
+  return (
+    <div>
+      <div className="mb-space-base flex justify-end">
+        <span className="inline-flex items-center rounded-pill border border-[#dbe4f0] bg-surface-card px-3.5 py-1.5 text-[12px] font-semibold text-on-surface-variant shadow-xs">
+          {String(pimpinan.length).padStart(2, "0")} pimpinan aktif di daftar
+        </span>
+      </div>
+
+      <DaftarPimpinanFlip pimpinan={daftarKartu} />
     </div>
   );
 }
@@ -146,25 +207,42 @@ export function PimpinanParlemen() {
       aria-labelledby="judul-pimpinan-parlemen"
       className="mx-auto w-full max-w-container px-space-base py-space-xxxl sm:px-space-lg md:px-space-xl md:py-[80px] lg:py-space-section"
     >
-      <div className="mx-auto flex max-w-[760px] flex-col items-center gap-space-base text-center">
-        <h2
-          id="judul-pimpinan-parlemen"
-          className="font-heading text-headline text-on-surface"
-        >
-          Pimpinan <span className="whitespace-nowrap text-primary">Parlemen</span>
-        </h2>
-        <p className="max-w-[560px] text-body-lg text-on-surface-variant">
-          Susunan pimpinan inti dan ketua komisi DPM FMIPA periode berjalan.
-        </p>
-      </div>
+      <UngkapGulir>
+        <div className="grid gap-space-md md:grid-cols-12 md:items-end md:gap-space-xl">
+          <div className="md:col-span-7">
+            <h2
+              id="judul-pimpinan-parlemen"
+              className="font-heading text-headline leading-[1.1] tracking-[-0.025em] text-on-surface"
+            >
+              Pimpinan Parlemen
+              <span className="block text-[#0e3a9c]">
+                di balik DPM FMIPA.
+              </span>
+            </h2>
+          </div>
 
-      <div className="mt-space-xl md:mt-space-xxl">
+          <p className="max-w-[420px] text-body-lg text-on-surface-variant md:col-span-5 md:ml-auto md:text-right">
+            Susunan pimpinan inti dan ketua komisi DPM FMIPA periode berjalan.
+          </p>
+        </div>
+      </UngkapGulir>
+
+      <UngkapGulir delayMs={90} className="mt-space-lg md:mt-space-xl">
         <Suspense fallback={<KerangkaPimpinan />}>
           <DaftarPimpinan />
         </Suspense>
-      </div>
+      </UngkapGulir>
 
-      <div className="mt-space-xl flex justify-center md:mt-space-xxl">
+      <div className="mt-space-xl flex flex-col items-center justify-between gap-space-base pt-space-sm sm:flex-row md:mt-space-xxl">
+        <p className="text-[13px] font-medium text-on-surface-variant">
+          <span className="hidden [@media(hover:hover)_and_(pointer:fine)]:inline">
+            Arahkan kursor ke kartu untuk melihat detail peran
+          </span>
+          <span className="[@media(hover:hover)_and_(pointer:fine)]:hidden">
+            Ketuk kartu untuk melihat detail peran
+          </span>
+        </p>
+
         <Link
           href="/anggota-parlemen"
           className="group inline-flex min-h-11 items-center gap-1.5 rounded-xs px-space-sm text-button text-primary transition-colors duration-150 ease-clearday hover:text-primary-hover active:text-primary-pressed"
@@ -182,7 +260,7 @@ export function PimpinanParlemen() {
             strokeLinecap="round"
             strokeLinejoin="round"
             aria-hidden="true"
-            className="transition-transform duration-150 ease-clearday group-hover:translate-x-1"
+            className="transition-transform duration-150 ease-clearday group-hover:translate-x-1 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0"
           >
             <path d="M3.5 8H12.5M8.75 4.25L12.5 8L8.75 11.75" />
           </svg>

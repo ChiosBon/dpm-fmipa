@@ -2,6 +2,7 @@ import { connection } from "next/server";
 import { Suspense, type ReactNode } from "react";
 import { keluarAdmin } from "@/app/admin/(panel)/actions";
 import { NavigasiAdmin } from "@/components/admin/navigasi-admin";
+import { LogoDpm } from "@/components/logo-dpm";
 import { pastikanAdmin } from "@/lib/auth";
 
 function KerangkaPanelAdmin() {
@@ -49,10 +50,7 @@ async function PengawalPanelAdmin({ children }: { children: ReactNode }) {
       <header className="border-b border-hairline bg-surface-card">
         <div className="mx-auto flex min-h-16 w-full max-w-container flex-wrap items-center justify-between gap-space-sm px-space-base py-space-sm sm:px-space-lg md:px-space-xl">
           <div className="flex items-center gap-2.5">
-            <span
-              aria-hidden="true"
-              className="clearday-ring block h-6 w-6 shrink-0 rounded-pill"
-            />
+            <LogoDpm ukuran="header" />
             <span className="font-heading text-title-sm text-on-surface">
               DPM FMIPA Admin
             </span>

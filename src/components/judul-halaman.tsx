@@ -1,3 +1,5 @@
+import { LogoDpm } from "@/components/logo-dpm";
+
 interface JudulHalamanProps {
   judulAwal: string;
   judulAksen?: string;
@@ -19,15 +21,7 @@ export function JudulHalaman({
       className="mx-auto w-full max-w-container px-space-base sm:px-space-lg md:px-space-xl"
     >
       <div className="flex flex-col items-center gap-space-base border-b border-hairline pt-space-xl pb-space-xl text-center md:pt-space-xxl md:pb-space-xxl">
-        {tampilkanTanda && (
-          <>
-            {/* TODO: Ganti tanda cincin sementara dengan logo resmi DPM FMIPA. */}
-            <span
-              aria-hidden="true"
-              className="clearday-ring block h-10 w-10 shrink-0 rounded-pill md:h-11 md:w-11"
-            />
-          </>
-        )}
+        {tampilkanTanda && <LogoDpm ukuran="sedang" />}
 
         <h1
           id={id}

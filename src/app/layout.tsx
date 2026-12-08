@@ -33,6 +33,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="id"
+      data-scroll-behavior="smooth"
       className={`${figtree.variable} ${inter.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col bg-surface font-sans text-on-surface">

@@ -216,50 +216,14 @@ body:has(dialog[open]) {
     display: none;
   }
 
-  .clearday-ring {
-    background: conic-gradient(from 0deg, var(--color-tint), var(--color-primary));
-    -webkit-mask: radial-gradient(
-      farthest-side,
-      transparent calc(100% - 4px),
-      #000 calc(100% - 3.5px)
-    );
-    mask: radial-gradient(
-      farthest-side,
-      transparent calc(100% - 4px),
-      #000 calc(100% - 3.5px)
-    );
-  }
-
-  .clearday-ring-sky {
-    background: conic-gradient(
-      from 0deg,
-      rgba(255, 255, 255, 0.24),
-      rgba(255, 255, 255, 0.96)
-    );
-    -webkit-mask: radial-gradient(
-      farthest-side,
-      transparent 66%,
-      #000 67.5%
-    );
-    mask: radial-gradient(
-      farthest-side,
-      transparent 66%,
-      #000 67.5%
-    );
-  }
-
   /* Keep text zone within sky-top..sky (>= 4.99:1 contrast) and reserve sky-low for the lower arc. */
   .clearday-sky-panel {
     background: linear-gradient(
       180deg,
       var(--color-sky-top) 0%,
-      var(--color-sky) 72%,
+      var(--color-sky) 78%,
       var(--color-sky-low) 100%
     );
-  }
-
-  .clearday-spin {
-    animation: clearday-spin 12s linear infinite;
   }
 
   .hero-reveal {
@@ -290,6 +254,134 @@ body:has(dialog[open]) {
   a:hover .clearday-footer-link-label::after,
   a:focus-visible .clearday-footer-link-label::after {
     transform: scaleX(1);
+  }
+
+  .kartu-flip-panggung {
+    perspective: 1400px;
+  }
+
+  .kartu-flip-gantung {
+    transform-origin: top center;
+    transform: rotate(var(--sudut-gantung, 0deg));
+    transform-style: preserve-3d;
+    transition: transform 520ms var(--ease-clearday);
+  }
+
+  .kartu-flip-badan {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 640ms var(--ease-clearday);
+  }
+
+  .kartu-flip-panggung:hover .kartu-flip-badan,
+  .kartu-flip-panggung:focus-visible .kartu-flip-badan,
+  .kartu-flip-panggung[data-terbalik="true"] .kartu-flip-badan {
+    will-change: transform;
+  }
+
+  .kartu-flip-muka,
+  .kartu-flip-belakang {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    overflow: hidden;
+  }
+
+  .kartu-flip-muka {
+    transform: rotateY(0deg);
+  }
+
+  .kartu-flip-belakang {
+    transform: rotateY(180deg);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .kartu-flip-panggung:hover .kartu-flip-gantung {
+      transform: rotate(0deg) translateY(-4px);
+    }
+
+    .kartu-flip-panggung:hover .kartu-flip-badan {
+      transform: rotateY(180deg);
+    }
+  }
+
+  .kartu-flip-panggung[data-terbalik="true"] .kartu-flip-gantung {
+    transform: rotate(0deg) translateY(-4px);
+  }
+
+  .kartu-flip-panggung[data-terbalik="true"] .kartu-flip-badan {
+    transform: rotateY(180deg);
+  }
+
+  .hero-huruf {
+    display: inline-block;
+    animation: hero-huruf-masuk 580ms var(--ease-clearday) both;
+    animation-delay: var(--jeda-huruf, 0ms);
+  }
+
+  .hero-kotak-fmipa {
+    animation: hero-kotak-masuk 620ms var(--ease-clearday) 160ms both;
+  }
+
+  .hero-sorot-aspirasi {
+    animation: hero-sorot-masuk 560ms var(--ease-clearday) 460ms both;
+  }
+
+  .hero-sketsa-masuk {
+    animation: hero-sketsa-naik 780ms var(--ease-clearday) 180ms both;
+  }
+
+  .tab-panel-masuk {
+    animation: tab-panel-masuk 260ms var(--ease-clearday) both;
+  }
+
+  .ungkap-gulir {
+    transition:
+      opacity 640ms var(--ease-clearday),
+      transform 640ms var(--ease-clearday);
+    transition-delay: var(--jeda-ungkap, 0ms);
+  }
+
+  .ungkap-gulir[data-tampil="false"] {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+
+  .ungkap-gulir[data-tampil="true"] {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .intro-beranda-panggung {
+    perspective: 1200px;
+    perspective-origin: 50% 42vh;
+  }
+
+  .intro-beranda-lembar {
+    transform-origin: 50% 50vh;
+    will-change: transform;
+  }
+
+  body > header {
+    transition: opacity 420ms var(--ease-clearday);
+  }
+
+  body[data-intro-beranda="aktif"] {
+    overflow: hidden;
+    overscroll-behavior: none;
+  }
+
+  body[data-intro-beranda="aktif"] > header {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  body[data-intro-beranda="aktif"] .ungkap-gulir[data-tampil="false"] {
+    opacity: 1 !important;
+    transform: none !important;
   }
 
   .isi-pengumuman {
@@ -396,12 +488,6 @@ body:has(dialog[open]) {
   }
 }
 
-@keyframes clearday-spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
 @keyframes hero-reveal-in {
   from {
     opacity: 0;
@@ -424,13 +510,104 @@ body:has(dialog[open]) {
   }
 }
 
+@keyframes hero-huruf-masuk {
+  from {
+    opacity: 0;
+    transform: translateY(24px) rotate(var(--sudut-huruf, 0deg));
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) rotate(0deg);
+  }
+}
+
+@keyframes hero-kotak-masuk {
+  from {
+    opacity: 0;
+    transform: translateY(18px) rotate(-2deg) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) rotate(0deg) scale(1);
+  }
+}
+
+@keyframes hero-sorot-masuk {
+  from {
+    clip-path: inset(0 100% 0 0 round 8px);
+    opacity: 0.2;
+  }
+  to {
+    clip-path: inset(0 0 0 0 round 8px);
+    opacity: 1;
+  }
+}
+
+@keyframes hero-sketsa-naik {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes tab-panel-masuk {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .clearday-spin,
   .hero-reveal,
-  .menu-sheet-enter {
+  .menu-sheet-enter,
+  .hero-huruf,
+  .hero-kotak-fmipa,
+  .hero-sorot-aspirasi,
+  .hero-sketsa-masuk,
+  .tab-panel-masuk,
+  .ungkap-gulir {
     animation: none !important;
     opacity: 1 !important;
     transform: none !important;
+    clip-path: none !important;
+    transition: none !important;
+  }
+
+  .kartu-flip-gantung,
+  .kartu-flip-badan,
+  .kartu-flip-muka,
+  .kartu-flip-belakang {
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .kartu-flip-belakang {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .kartu-flip-panggung[data-terbalik="true"] .kartu-flip-muka {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .kartu-flip-panggung[data-terbalik="true"] .kartu-flip-belakang {
+    opacity: 1;
+    pointer-events: auto;
   }
 
   *,
@@ -440,5 +617,17 @@ body:has(dialog[open]) {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) and (hover: hover) and (pointer: fine) {
+  .kartu-flip-panggung:hover .kartu-flip-muka {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .kartu-flip-panggung:hover .kartu-flip-belakang {
+    opacity: 1;
+    pointer-events: auto;
   }
 }

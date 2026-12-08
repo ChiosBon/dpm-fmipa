@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { LogoDpm } from "@/components/logo-dpm";
 import {
   DATA_SITUS,
   validasiUrlPetaEmbed,
@@ -83,11 +84,7 @@ export function Footer() {
               href="/"
               className="inline-flex min-h-11 w-fit items-center gap-2.5 rounded-pill pr-2"
             >
-              {/* TODO: Ganti tanda cincin sementara dengan logo resmi DPM FMIPA. */}
-              <span
-                aria-hidden="true"
-                className="clearday-ring block h-6 w-6 shrink-0 rounded-pill"
-              />
+              <LogoDpm ukuran="header" />
               <span className="font-heading text-[21px] leading-none font-semibold tracking-[-0.02em] whitespace-nowrap text-on-surface">
                 {DATA_SITUS.nama}
               </span>

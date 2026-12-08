@@ -41,7 +41,7 @@ Catatan: setelah mengubah `.env.local`, server `npm run dev` harus dihentikan la
 
 ## 4. Teks dan Aset Sementara yang Harus Diganti
 
-- [ ] Logo asli (sekarang tanda cincin Clearday sementara di header, hero, dan footer; cari komentar `TODO`)
+- [x] Logo asli DPM FMIPA (terpasang lewat src/components/logo-dpm.tsx di header, hero, judul halaman, footer, login admin, panel admin, dan src/app/icon.png)
 - [ ] Deskripsi singkat DPM di Hero (teks sementara)
 - [ ] Alamat sekretariat, akun media sosial, dan tautan peta di `src/lib/situs.ts` (`petaEmbedUrl` kosong, peta baru tampil setelah diisi)
 - [ ] Tautan Google Form asli
@@ -139,7 +139,7 @@ Catatan: setelah mengubah `.env.local`, server `npm run dev` harus dihentikan la
 ## 10. Keputusan Final yang Sudah Diambil
 
 - Desain: Clearday penuh, agent bebas berkreasi dengan isi `DESIGN.md`. Hero tanpa foto (gradasi biru dan cincin). Footer tanpa kata besar dan tanpa tautan `"Kembali ke atas"`.
-- Pengumuman langsung tampil (tanpa status draf), isi memakai editor teks. Beranda menampilkan 3 pengumuman terbaru, halaman daftar menampilkan 9 per halaman.
+- Pengumuman langsung tampil (tanpa status draf), isi memakai editor teks. Beranda menampilkan 4 pengumuman terbaru, halaman daftar menampilkan 9 per halaman.
 - Tautan Google Form lewat variabel lingkungan.
 - Satu akun admin, tanpa pendaftaran umum.
 - Halaman Anggota Parlemen: komisi dalam akordeon, ada filter chip per komisi (perubahan dari rencana awal yang hanya memberi filter di Produk Hukum).
