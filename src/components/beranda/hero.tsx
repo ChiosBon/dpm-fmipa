@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { LogoDpm } from "@/components/logo-dpm";
 import { SketsaGedungHero } from "./sketsa-gedung-hero";
 import { TeksHeroInteraktif } from "./teks-hero-interaktif";
 
@@ -7,7 +6,7 @@ export function Hero() {
   return (
     <section
       aria-labelledby="judul-beranda"
-      className="clearday-sky-panel relative -mt-[76px] flex min-h-[100svh] flex-col items-center justify-center overflow-hidden pt-[108px] pb-[200px] text-on-sky md:-mt-[94px] md:pt-[118px] md:pb-[248px] lg:pt-[112px] lg:pb-[264px]"
+      className="clearday-sky-panel relative -mt-[76px] flex min-h-[100svh] flex-col items-center justify-center overflow-hidden pt-[104px] pb-[196px] text-on-sky md:-mt-[94px] md:pt-[114px] md:pb-[236px] lg:pt-[110px] lg:pb-[248px]"
     >
       <div
         aria-hidden="true"
@@ -19,27 +18,28 @@ export function Hero() {
       </div>
 
       <div className="relative z-10 mx-auto flex w-full max-w-container flex-col items-center px-space-lg text-center md:px-space-xl">
-        <div
-          aria-hidden="true"
-          className="hero-reveal mb-space-base flex items-center justify-center md:mb-space-lg"
-        >
-          <LogoDpm ukuran="hero" prioritas />
+        <div data-hero-utama="true" className="flex flex-col items-center">
+          <TeksHeroInteraktif sebagaiHeading />
         </div>
 
-        <TeksHeroInteraktif />
-
         {/* TODO: Ganti deskripsi sementara ini dengan profil singkat resmi DPM FMIPA. */}
-        <p className="hero-reveal mt-space-base max-w-[580px] text-[15.5px] leading-[1.65] font-medium text-[#eef5ff] [animation-delay:280ms] sm:mt-space-lg sm:text-body-lg">
-          Dewan Perwakilan Mahasiswa FMIPA,{" "}
-          <span className="sm:mt-1 sm:block">
-            wadah perwakilan dan penyalur{" "}
+        <p
+          data-hero-lanjutan="teks"
+          className="mt-space-base max-w-[540px] text-[15.5px] leading-[1.7] font-medium text-[#eef5ff] sm:mt-space-lg sm:text-body-lg"
+        >
+          Wadah perwakilan dan penyalur{" "}
+          <span className="mt-1 block">
             <span className="hero-sorot-aspirasi inline-block rounded-[8px] bg-white px-2.5 py-0.5 font-semibold text-[#091c47] shadow-[0_8px_20px_-6px_rgba(9,28,71,0.3)]">
               aspirasi mahasiswa
-            </span>.
+            </span>{" "}
+            di lingkungan FMIPA.
           </span>
         </p>
 
-        <div className="hero-reveal mt-space-lg flex w-full max-w-[380px] flex-col items-stretch justify-center gap-space-sm [animation-delay:380ms] sm:mt-space-xl sm:w-auto sm:max-w-none sm:flex-row sm:items-center sm:gap-space-md">
+        <div
+          data-hero-lanjutan="tombol"
+          className="mt-space-lg flex w-full max-w-[380px] flex-col items-stretch justify-center gap-space-sm sm:mt-space-xl sm:w-auto sm:max-w-none sm:flex-row sm:items-center sm:gap-space-md"
+        >
           <Link
             href="/pengumuman"
             className="group inline-flex min-h-12 items-center justify-center gap-2.5 rounded-pill bg-[#091c47] px-6 py-2.5 text-button whitespace-nowrap text-white shadow-[0_12px_26px_rgba(9,28,71,0.34)] transition-colors duration-150 ease-clearday hover:bg-[#112d6b] active:bg-[#071538] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"

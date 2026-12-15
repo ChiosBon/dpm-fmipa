@@ -13,7 +13,7 @@ import {
 import { UngkapGulir } from "./ungkap-gulir";
 
 const JUMLAH_PENGUMUMAN = 4;
-const PANJANG_CUPLIKAN = 145;
+const PANJANG_CUPLIKAN = 185;
 
 function pecahBagianTanggal(tanggalIso: string, tanggalTeks: string) {
   const bagian = tanggalTeks.trim().split(/\s+/);
@@ -30,23 +30,28 @@ function pecahBagianTanggal(tanggalIso: string, tanggalTeks: string) {
   };
 }
 
-function KerangkaEntriBuku({ fotoDiKanan }: { fotoDiKanan: boolean }) {
+function KerangkaEntriUtama() {
   return (
-    <div className="flex flex-col gap-space-base p-3 sm:grid sm:grid-cols-12 sm:items-center sm:gap-5 sm:p-4">
-      <div
-        className={`sm:col-span-5 ${fotoDiKanan ? "sm:order-2" : "sm:order-1"}`}
-      >
-        <div className="aspect-[16/10] w-full rounded-[10px] bg-surface-tray motion-safe:animate-pulse sm:aspect-[4/3]" />
+    <div className="flex flex-col gap-3.5 p-2.5 sm:p-3">
+      <div className="aspect-[16/9] w-full rounded-[6px] bg-surface-tray motion-safe:animate-pulse" />
+      <div className="h-3.5 w-36 rounded-xs bg-surface-tray motion-safe:animate-pulse" />
+      <div className="h-6 w-11/12 rounded-xs bg-surface-tray motion-safe:animate-pulse" />
+      <div className="h-4 w-full rounded-xs bg-surface-tray motion-safe:animate-pulse" />
+      <div className="h-4 w-4/5 rounded-xs bg-surface-tray motion-safe:animate-pulse" />
+    </div>
+  );
+}
+
+function KerangkaEntriRingkas() {
+  return (
+    <div className="flex flex-col gap-3 p-2.5 sm:p-3 lg:grid lg:grid-cols-12 lg:items-center lg:gap-4">
+      <div className="lg:col-span-4">
+        <div className="aspect-[16/10] w-full rounded-[5px] bg-surface-tray motion-safe:animate-pulse sm:aspect-[4/3]" />
       </div>
-      <div
-        className={`flex flex-col gap-space-sm sm:col-span-7 ${
-          fotoDiKanan ? "sm:order-1" : "sm:order-2"
-        }`}
-      >
-        <div className="h-3.5 w-28 rounded-xs bg-surface-tray motion-safe:animate-pulse" />
+      <div className="flex flex-col gap-2 lg:col-span-8">
+        <div className="h-3 w-24 rounded-xs bg-surface-tray motion-safe:animate-pulse" />
         <div className="h-5 w-11/12 rounded-xs bg-surface-tray motion-safe:animate-pulse" />
-        <div className="h-4 w-full rounded-xs bg-surface-tray motion-safe:animate-pulse" />
-        <div className="h-4 w-4/5 rounded-xs bg-surface-tray motion-safe:animate-pulse" />
+        <div className="h-3.5 w-full rounded-xs bg-surface-tray motion-safe:animate-pulse" />
       </div>
     </div>
   );
@@ -57,36 +62,45 @@ function KerangkaInformasiTerbaru() {
     <div role="status" aria-live="polite">
       <span className="sr-only">Memuat informasi terbaru...</span>
 
-      <div
-        aria-hidden="true"
-        className="rounded-[20px] bg-[linear-gradient(135deg,#0d3590_0%,#1257e3_48%,#0a2c7a_100%)] p-[7px] sm:rounded-[24px] sm:p-[9px] lg:rounded-[26px] lg:p-[11px]"
-      >
-        <div className="rounded-[14px] border border-[#cbd7ea] bg-[#e6edf8] p-[3px] lg:rounded-[16px] lg:px-[5px] lg:py-[3px]">
-          <div className="relative overflow-hidden rounded-[11px] bg-surface-card lg:rounded-[13px]">
-            <div className="divide-y divide-hairline p-4 sm:p-6 lg:hidden">
-              <KerangkaEntriBuku fotoDiKanan={true} />
-              <KerangkaEntriBuku fotoDiKanan={false} />
+      <div aria-hidden="true" className="pb-6">
+        <div className="buku-sampul-kain rounded-[10px] pt-[10px] pr-[10px] pb-[15px] pl-[16px] sm:rounded-[12px] sm:pt-[11px] sm:pr-[12px] sm:pb-[16px] sm:pl-[20px] lg:px-[14px] lg:pt-[12px] lg:pb-[18px]">
+          <div className="flex rounded-[4px] bg-[#dde6f5]">
+            <div className="buku-tepi-kertas-vertikal hidden w-[11px] shrink-0 rounded-l-[4px] lg:block" />
+
+            <div className="min-w-0 flex-1 overflow-hidden bg-surface-card">
+              <div className="p-4 sm:p-6 lg:hidden">
+                <div className="mb-4 h-5 w-full border-b-2 border-double border-[#d6e0f0]" />
+                <KerangkaEntriUtama />
+                <div className="mt-4 grid grid-cols-1 gap-3 border-t border-[#e2eaf5] pt-4 sm:grid-cols-2">
+                  <KerangkaEntriRingkas />
+                  <KerangkaEntriRingkas />
+                </div>
+              </div>
+
+              <div className="hidden lg:grid lg:grid-cols-2">
+                <div className="buku-halaman-kiri flex flex-col px-9 pt-7 pb-6 xl:px-11">
+                  <div className="mb-5 h-5 w-full border-b-2 border-double border-[#d5e0f0]" />
+                  <KerangkaEntriUtama />
+                </div>
+                <div className="buku-halaman-kanan flex flex-col px-9 pt-7 pb-6 xl:px-11">
+                  <div className="mb-4 h-5 w-full border-b-2 border-double border-[#d5e0f0]" />
+                  <div className="divide-y divide-[#e4ecf7]">
+                    <KerangkaEntriRingkas />
+                    <KerangkaEntriRingkas />
+                    <KerangkaEntriRingkas />
+                  </div>
+                </div>
+              </div>
             </div>
 
-            <div className="hidden lg:grid lg:grid-cols-2">
-              <div className="flex flex-col gap-space-lg border-r border-hairline px-10 py-7 xl:px-12">
-                <div className="h-5 w-full border-b border-hairline pb-3" />
-                <KerangkaEntriBuku fotoDiKanan={true} />
-                <KerangkaEntriBuku fotoDiKanan={false} />
-              </div>
-              <div className="flex flex-col gap-space-lg px-10 py-7 xl:px-12">
-                <div className="h-5 w-full border-b border-hairline pb-3" />
-                <KerangkaEntriBuku fotoDiKanan={false} />
-                <KerangkaEntriBuku fotoDiKanan={true} />
-              </div>
-            </div>
+            <div className="buku-tepi-kertas-vertikal w-[8px] shrink-0 rounded-r-[4px] sm:w-[9px] lg:w-[11px]" />
           </div>
         </div>
       </div>
 
       <div
         aria-hidden="true"
-        className="mt-space-xl flex justify-center md:mt-space-xxl"
+        className="mt-space-lg flex justify-center md:mt-space-xl"
       >
         <div className="h-12 w-56 rounded-pill bg-surface-tray motion-safe:animate-pulse" />
       </div>

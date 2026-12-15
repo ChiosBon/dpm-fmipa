@@ -51,7 +51,7 @@ function HeaderBar({
 
   return (
     <header className="pointer-events-none fixed inset-x-0 top-0 z-40 px-2 pt-2 md:px-6 md:pt-[14px]">
-      <div className="pointer-events-auto mx-auto flex h-[60px] w-full max-w-[1120px] items-center justify-between gap-space-md rounded-pill border border-[#0b1220]/[0.06] bg-white/88 pr-2 pl-4 shadow-[0_14px_36px_-18px_rgba(18,52,120,0.32),inset_0_1px_0_rgba(255,255,255,0.9)] backdrop-blur-md md:h-16 md:bg-white/76 md:pr-2 md:pl-6 md:backdrop-blur-[20px] md:backdrop-saturate-[1.4]">
+      <div className="header-pil-utama pointer-events-auto mx-auto flex h-[60px] w-full max-w-[1120px] items-center justify-between gap-space-md rounded-pill border border-[#0b1220]/[0.06] bg-white/88 pr-2 pl-4 shadow-[0_14px_36px_-18px_rgba(18,52,120,0.32),inset_0_1px_0_rgba(255,255,255,0.9)] backdrop-blur-md md:h-16 md:bg-white/76 md:pr-2 md:pl-6 md:backdrop-blur-[20px] md:backdrop-saturate-[1.4]">
         <Link
           href="/"
           className="inline-flex min-h-11 shrink-0 items-center gap-2.5 rounded-pill pr-2"
