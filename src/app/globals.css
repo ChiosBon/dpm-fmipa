@@ -353,6 +353,16 @@ html[data-intro-beranda="siap"]:not(:has([data-intro-buram])) body::after {
     transform: translateY(0);
   }
 
+  .bingkai-jajar-genjang {
+    clip-path: polygon(6% 0%, 100% 0%, 94% 100%, 0% 100%);
+  }
+
+  @media (min-width: 640px) {
+    .bingkai-jajar-genjang {
+      clip-path: polygon(11% 0%, 100% 0%, 89% 100%, 0% 100%);
+    }
+  }
+
   .buku-sampul-kain {
     background-image:
       repeating-linear-gradient(
