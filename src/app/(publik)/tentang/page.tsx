@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { UngkapGulir } from "@/components/beranda/ungkap-gulir";
 import { LogoDpm } from "@/components/logo-dpm";
 import { KONTEN_TENTANG } from "@/content/tentang";
 
@@ -71,7 +72,7 @@ export default function TentangPage() {
         </svg>
       </section>
 
-      <div className="mx-auto w-full max-w-[1040px] px-space-base pb-space-xxl sm:px-space-lg md:px-space-xl md:pb-space-xxxl lg:pb-[96px]">
+      <div className="mx-auto w-full max-w-container px-space-base pb-space-xxl sm:px-space-lg md:px-space-xl md:pb-space-xxxl lg:pb-[96px]">
         {/* Bagian 1: Apa Itu DPM menyatu dengan lengkung langit Clearday */}
         <section
           id="apa-itu-dpm"
@@ -149,11 +150,12 @@ export default function TentangPage() {
 
         <div className="mt-space-xxl space-y-space-xxl md:mt-[84px] md:space-y-[84px] lg:mt-space-section lg:space-y-space-section">
           {/* Bagian 2: Filosofi Parlemen (Parlemen Regenerasi) */}
-          <section
-            id="filosofi-parlemen"
-            aria-labelledby="judul-filosofi-parlemen"
-            className="scroll-mt-24 md:scroll-mt-28"
-          >
+          <UngkapGulir>
+            <section
+              id="filosofi-parlemen"
+              aria-labelledby="judul-filosofi-parlemen"
+              className="scroll-mt-24 md:scroll-mt-28"
+            >
             <div className="rounded-[28px] bg-surface-tray p-2">
               <div className="overflow-hidden rounded-[22px] border border-hairline bg-surface-card md:grid md:grid-cols-12 md:items-stretch">
                 <div className="flex flex-col items-center justify-center border-b border-[#dce8fb] bg-[radial-gradient(circle_at_50%_46%,#ffffff_0%,#eef5ff_65%,#dcebfd_100%)] px-6 py-9 text-center md:order-2 md:col-span-5 md:border-b-0 md:border-l md:px-8 md:py-10">
@@ -281,14 +283,16 @@ export default function TentangPage() {
                 </div>
               </div>
             </div>
-          </section>
+            </section>
+          </UngkapGulir>
 
           {/* Bagian 3: Visi */}
-          <section
-            id="visi"
-            aria-labelledby="judul-visi"
-            className="scroll-mt-24 md:scroll-mt-28"
-          >
+          <UngkapGulir delayMs={60}>
+            <section
+              id="visi"
+              aria-labelledby="judul-visi"
+              className="scroll-mt-24 md:scroll-mt-28"
+            >
             <div className="rounded-[28px] bg-[#eaf2fe] p-2 sm:rounded-[32px]">
               <div className="relative overflow-hidden rounded-[22px] bg-[linear-gradient(145deg,#1552c8_0%,#1b63d6_100%)] px-space-lg py-space-xxl text-center text-on-sky sm:rounded-[26px] sm:px-space-xl md:px-space-xxl md:py-[68px]">
                 <svg
@@ -343,7 +347,8 @@ export default function TentangPage() {
                 </div>
               </div>
             </div>
-          </section>
+            </section>
+          </UngkapGulir>
 
           {/* Bagian 4: Misi (nomor hanya di dalam kotak Misi) */}
           <section
@@ -351,46 +356,49 @@ export default function TentangPage() {
             aria-labelledby="judul-misi"
             className="scroll-mt-24 md:scroll-mt-28"
           >
-            <div className="text-center">
-              <h2
-                id="judul-misi"
-                className="font-heading text-headline text-on-surface"
-              >
-                Misi{" "}
-                <span className="whitespace-nowrap text-primary">
-                  DPM FMIPA
-                </span>
-              </h2>
-              <span
-                aria-hidden="true"
-                className="mx-auto mt-3.5 block h-[3px] w-12 rounded-full bg-primary"
-              />
-            </div>
+            <UngkapGulir>
+              <div className="text-center">
+                <h2
+                  id="judul-misi"
+                  className="font-heading text-headline text-on-surface"
+                >
+                  Misi{" "}
+                  <span className="whitespace-nowrap text-primary">
+                    DPM FMIPA
+                  </span>
+                </h2>
+                <span
+                  aria-hidden="true"
+                  className="mx-auto mt-3.5 block h-[3px] w-12 rounded-full bg-primary"
+                />
+              </div>
+            </UngkapGulir>
 
             <ol
               role="list"
               className="mt-space-xl grid list-none grid-cols-1 gap-space-base sm:grid-cols-2 lg:gap-space-lg"
             >
               {KONTEN_TENTANG.misi.map((butir, indeks) => (
-                <li
-                  key={indeks}
-                  className="rounded-[22px] bg-surface-tray p-1.5"
-                >
-                  <div className="flex h-full flex-col rounded-[16px] border border-hairline bg-surface-card bg-[linear-gradient(0deg,rgba(220,235,253,0.4)_0%,rgba(255,255,255,0)_48%)] p-5 sm:p-7">
-                    <div className="flex items-center gap-3.5">
-                      <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-[12px] bg-tint font-heading text-[16px] font-semibold tabular-nums text-[#0e3a9c]">
-                        {String(indeks + 1).padStart(2, "0")}
-                      </span>
-                      <span
-                        aria-hidden="true"
-                        className="h-px flex-1 bg-hairline"
-                      />
-                    </div>
+                <li key={indeks} className="h-full">
+                  <UngkapGulir delayMs={indeks * 75} className="h-full">
+                    <div className="h-full rounded-[22px] bg-surface-tray p-1.5 transition-transform duration-200 ease-clearday hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:hover:translate-y-0">
+                      <div className="flex h-full flex-col rounded-[16px] border border-hairline bg-surface-card bg-[linear-gradient(0deg,rgba(220,235,253,0.4)_0%,rgba(255,255,255,0)_48%)] p-5 sm:p-7">
+                        <div className="flex items-center gap-3.5">
+                          <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-[12px] bg-tint font-heading text-[16px] font-semibold tabular-nums text-[#0e3a9c]">
+                            {String(indeks + 1).padStart(2, "0")}
+                          </span>
+                          <span
+                            aria-hidden="true"
+                            className="h-px flex-1 bg-hairline"
+                          />
+                        </div>
 
-                    <p className="mt-4 text-body leading-[1.68] text-on-surface">
-                      {butir}
-                    </p>
-                  </div>
+                        <p className="mt-4 text-body leading-[1.68] text-on-surface">
+                          {butir}
+                        </p>
+                      </div>
+                    </div>
+                  </UngkapGulir>
                 </li>
               ))}
             </ol>

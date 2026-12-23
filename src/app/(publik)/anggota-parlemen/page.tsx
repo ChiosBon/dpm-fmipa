@@ -3,6 +3,7 @@ import { unstable_rethrow } from "next/navigation";
 import { connection } from "next/server";
 import { Suspense } from "react";
 import { DaftarAnggota } from "@/components/anggota/daftar-anggota";
+import { TombolMuatUlang } from "@/components/tombol-muat-ulang";
 import {
   ambilAnggotaParlemen,
   type StrukturAnggotaParlemen,
@@ -157,6 +158,7 @@ function PesanGagalAnggota() {
           Terjadi gangguan saat mengambil data dari server. Silakan muat ulang
           halaman beberapa saat lagi.
         </p>
+        <TombolMuatUlang />
       </div>
     </div>
   );

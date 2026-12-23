@@ -1,4 +1,4 @@
-import { ambilTautanFormAspirasi } from "@/lib/situs";
+import Link from "next/link";
 
 export type VarianTombolAspirasi = "di-latar-biru" | "biasa";
 export type UkuranTombolAspirasi = "standar" | "besar";
@@ -14,26 +14,6 @@ export function TombolFormAspirasi({
   ukuran = "standar",
   tautan,
 }: TombolFormAspirasiProps) {
-  const tautanAktif =
-    tautan !== undefined ? tautan : ambilTautanFormAspirasi();
-
-  if (!tautanAktif) {
-    return (
-      <>
-        {/* TODO: Isi tautan Google Form melalui NEXT_PUBLIC_GOOGLE_FORM_URL. */}
-        <p
-          className={
-            varian === "di-latar-biru"
-              ? "rounded-md border border-hairline-on-sky bg-sky-glass px-space-base py-space-md text-center text-label text-on-sky sm:text-left"
-              : "rounded-md border border-hairline bg-surface-tray px-space-base py-space-md text-center text-label text-on-surface-variant sm:text-left"
-          }
-        >
-          Formulir akan segera tersedia.
-        </p>
-      </>
-    );
-  }
-
   const kelasTombol =
     varian === "di-latar-biru"
       ? "bg-inverse-surface text-inverse-on-surface hover:bg-inverse-surface-hover active:bg-primary-pressed focus-visible:outline-on-sky"
@@ -51,9 +31,53 @@ export function TombolFormAspirasi({
 
   const kelasUkuranCakram = ukuran === "besar" ? "h-9 w-9" : "h-8 w-8";
 
+  if (tautan === undefined) {
+    return (
+      <Link
+        href="/mipa-mendengar#formulir-aspirasi"
+        className={`group inline-flex w-full items-center justify-center rounded-pill whitespace-nowrap transition-colors duration-150 ease-clearday focus-visible:outline-2 focus-visible:outline-offset-2 motion-reduce:transition-none sm:w-auto ${kelasUkuranTombol} ${kelasTombol}`}
+      >
+        <span>Sampaikan Aspirasi</span>
+        <span
+          aria-hidden="true"
+          className={`inline-flex shrink-0 items-center justify-center rounded-pill ${kelasUkuranCakram} ${kelasCakram}`}
+        >
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 16 16"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.75"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+            className="transition-transform duration-150 ease-clearday group-hover:translate-x-0.5 motion-reduce:transition-none"
+          >
+            <path d="M3.5 8h9M8.75 4.25 12.5 8l-3.75 3.75" />
+          </svg>
+        </span>
+      </Link>
+    );
+  }
+
+  if (!tautan) {
+    return (
+      <p
+        className={
+          varian === "di-latar-biru"
+            ? "rounded-md border border-hairline-on-sky bg-sky-glass px-space-base py-space-md text-center text-label text-on-sky sm:text-left"
+            : "rounded-md border border-hairline bg-surface-tray px-space-base py-space-md text-center text-label text-on-surface-variant sm:text-left"
+        }
+      >
+        Formulir akan segera tersedia.
+      </p>
+    );
+  }
+
   return (
     <a
-      href={tautanAktif}
+      href={tautan}
       target="_blank"
       rel="noopener noreferrer"
       className={`group inline-flex w-full items-center justify-center rounded-pill whitespace-nowrap transition-colors duration-150 ease-clearday focus-visible:outline-2 focus-visible:outline-offset-2 motion-reduce:transition-none sm:w-auto ${kelasUkuranTombol} ${kelasTombol}`}

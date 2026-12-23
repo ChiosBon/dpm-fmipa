@@ -2,6 +2,7 @@
 
 import { useRef, useState, type KeyboardEvent } from "react";
 import { PotretAnggota } from "@/components/anggota/potret-anggota";
+import { UngkapGulir } from "@/components/beranda/ungkap-gulir";
 import { namaKomisi, URUTAN_NOMOR_KOMISI } from "@/content/komisi";
 import { validasiUrlFotoAnggota } from "@/lib/berkas";
 import type { StrukturAnggotaParlemen } from "@/lib/data/anggota";
@@ -61,7 +62,7 @@ function KartuPimpinan({
 
   return (
     <div
-      className={`min-w-0 rounded-[28px] p-2 ${
+      className={`min-w-0 rounded-[28px] p-2 transition-transform duration-200 ease-clearday hover:-translate-y-1 motion-reduce:transition-none motion-reduce:hover:translate-y-0 ${
         adalahKetuaUtama
           ? "bg-[linear-gradient(155deg,#dcebfd_0%,#eef5ff_100%)] shadow-[0_24px_48px_-18px_rgba(18,87,227,0.22)]"
           : "bg-surface-tray"
@@ -461,12 +462,17 @@ export function DaftarAnggota({ data }: { data: StrukturAnggotaParlemen }) {
               }
 
               return (
-                <KartuPimpinan
+                <UngkapGulir
                   key={orang.id}
-                  anggota={orang}
-                  adalahKetuaUtama={pakaiPodiumTiga && indeks === 0}
-                  kelasPodium={kelasPodium}
-                />
+                  delayMs={indeks * 75}
+                  className={kelasPodium}
+                >
+                  <KartuPimpinan
+                    anggota={orang}
+                    adalahKetuaUtama={pakaiPodiumTiga && indeks === 0}
+                    kelasPodium="h-full"
+                  />
+                </UngkapGulir>
               );
             })}
           </div>
@@ -536,12 +542,10 @@ export function DaftarAnggota({ data }: { data: StrukturAnggotaParlemen }) {
               <div
                 key={komisi.nomor}
                 hidden={!tampil}
-                className={
-                  tampil
-                    ? "rounded-[28px] bg-surface-tray p-1.5 sm:p-2"
-                    : "hidden"
-                }
+                className={tampil ? undefined : "hidden"}
               >
+                <UngkapGulir delayMs={Math.min(komisi.nomor - 1, 3) * 55}>
+                  <div className="rounded-[28px] bg-surface-tray p-1.5 sm:p-2">
                 <div className="overflow-hidden rounded-[22px] border border-hairline bg-surface-card">
                   <h3 className="m-0">
                     <button
@@ -653,6 +657,8 @@ export function DaftarAnggota({ data }: { data: StrukturAnggotaParlemen }) {
                     </div>
                   </div>
                 </div>
+                  </div>
+                </UngkapGulir>
               </div>
             );
           })}

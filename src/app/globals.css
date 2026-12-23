@@ -336,6 +336,18 @@ html[data-intro-beranda="siap"]:not(:has([data-intro-buram])) body::after {
     animation: tab-panel-masuk 260ms var(--ease-clearday) both;
   }
 
+  .transisi-halaman-masuk {
+    animation: halaman-masuk 420ms var(--ease-clearday);
+  }
+
+  .transisi-halaman-pudar {
+    animation: halaman-pudar 360ms var(--ease-clearday);
+  }
+
+  .garis-pindah-halaman {
+    animation: garis-rute-sapu 520ms var(--ease-clearday) forwards;
+  }
+
   .ungkap-gulir {
     transition:
       opacity 640ms var(--ease-clearday),
@@ -699,6 +711,41 @@ html[data-intro-beranda="siap"]:not(:has([data-intro-buram])) body::after {
   }
 }
 
+@keyframes halaman-masuk {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes halaman-pudar {
+  from {
+    opacity: 0.72;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes garis-rute-sapu {
+  0% {
+    transform: scaleX(0);
+    opacity: 1;
+  }
+  70% {
+    transform: scaleX(0.92);
+    opacity: 1;
+  }
+  100% {
+    transform: scaleX(1);
+    opacity: 0;
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;
@@ -718,12 +765,18 @@ html[data-intro-beranda="siap"]:not(:has([data-intro-buram])) body::after {
   .hero-sorot-aspirasi,
   .hero-sketsa-masuk,
   .tab-panel-masuk,
+  .transisi-halaman-masuk,
+  .transisi-halaman-pudar,
   .ungkap-gulir {
     animation: none !important;
     opacity: 1 !important;
     transform: none !important;
     clip-path: none !important;
     transition: none !important;
+  }
+
+  .garis-pindah-halaman {
+    display: none !important;
   }
 
   .kartu-flip-gantung,

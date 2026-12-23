@@ -3,7 +3,8 @@ import Link from "next/link";
 import { notFound, unstable_rethrow } from "next/navigation";
 import { connection } from "next/server";
 import { Suspense } from "react";
-import { GambarPengumuman } from "@/components/gambar-pengumuman";
+import { VisualPengumuman } from "@/components/pengumuman/visual-pengumuman";
+import { TombolMuatUlang } from "@/components/tombol-muat-ulang";
 import { validasiUrlGambarPengumuman } from "@/lib/berkas";
 import { ambilPengumumanBySlug } from "@/lib/data/pengumuman";
 import { bersihkanHtml } from "@/lib/html-aman";
@@ -96,28 +97,35 @@ export async function generateMetadata({
   };
 }
 
-function TautanKembaliAtas() {
+function IkonPanahKiri() {
   return (
-    <Link
-      href="/pengumuman"
-      className="group inline-flex min-h-11 items-center gap-1.5 rounded-xs pr-space-sm text-button text-primary transition-colors duration-150 ease-clearday hover:text-primary-hover active:text-primary-pressed motion-reduce:transition-none"
+    <svg
+      width="16"
+      height="16"
+      viewBox="0 0 16 16"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      className="transition-transform duration-150 ease-clearday group-hover:-translate-x-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0"
     >
-      <svg
-        width="16"
-        height="16"
-        viewBox="0 0 16 16"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.75"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        aria-hidden="true"
-        className="transition-transform duration-150 ease-clearday group-hover:-translate-x-1 motion-reduce:transition-none"
-      >
-        <path d="M12.5 8H3.5M7.25 4.25L3.5 8L7.25 11.75" />
-      </svg>
-      <span className="clearday-footer-link-label">Kembali ke Pengumuman</span>
-    </Link>
+      <path d="M12.5 8H3.5M7.25 4.25 3.5 8l3.75 3.75" />
+    </svg>
+  );
+}
+
+function LengkungBawah() {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 1440 84"
+      preserveAspectRatio="none"
+      className="pointer-events-none absolute inset-x-0 -bottom-px z-10 h-[36px] w-full fill-surface md:h-[58px] lg:h-[72px]"
+    >
+      <path d="M0 0 Q720 168 1440 0 L1440 84 L0 84 Z" />
+    </svg>
   );
 }
 
@@ -125,19 +133,33 @@ function KerangkaDetailPengumuman() {
   return (
     <div role="status" aria-live="polite">
       <span className="sr-only">Memuat detail pengumuman...</span>
-      <div aria-hidden="true" className="mt-space-lg">
-        <div className="border-b border-hairline pb-space-lg md:pb-space-xl">
-          <div className="h-4 w-36 rounded-xs bg-surface-tray motion-safe:animate-pulse" />
-          <div className="mt-space-md h-9 w-11/12 rounded-xs bg-surface-tray motion-safe:animate-pulse" />
-          <div className="mt-space-sm h-9 w-3/4 rounded-xs bg-surface-tray motion-safe:animate-pulse" />
+      <div aria-hidden="true">
+        <div className="clearday-sky-panel relative -mt-[76px] overflow-hidden pt-[104px] pb-[88px] md:-mt-[94px] md:pt-[128px] md:pb-[108px]">
+          <div className="mx-auto w-full max-w-[840px] px-space-base sm:px-space-lg">
+            <div className="h-11 w-48 rounded-pill bg-white/30 motion-safe:animate-pulse" />
+            <div className="mt-space-lg flex items-center gap-2.5">
+              <div className="h-7 w-32 rounded-pill bg-white/25 motion-safe:animate-pulse" />
+              <div className="h-4 w-28 rounded-xs bg-white/20 motion-safe:animate-pulse" />
+            </div>
+            <div className="mt-4 h-10 w-11/12 rounded-xs bg-white/25 motion-safe:animate-pulse" />
+            <div className="mt-2.5 h-10 w-2/3 rounded-xs bg-white/20 motion-safe:animate-pulse" />
+          </div>
+          <LengkungBawah />
         </div>
 
-        <div className="mt-space-xl space-y-space-base">
-          <div className="h-5 w-full rounded-xs bg-surface-tray motion-safe:animate-pulse" />
-          <div className="h-5 w-full rounded-xs bg-surface-tray motion-safe:animate-pulse" />
-          <div className="h-5 w-10/12 rounded-xs bg-surface-tray motion-safe:animate-pulse" />
-          <div className="h-5 w-full rounded-xs bg-surface-tray motion-safe:animate-pulse" />
-          <div className="h-5 w-4/5 rounded-xs bg-surface-tray motion-safe:animate-pulse" />
+        <div className="mx-auto w-full max-w-[840px] px-space-base pb-space-xxxl sm:px-space-lg lg:pb-space-section">
+          <div className="relative z-20 -mt-10 rounded-[30px] bg-white/45 p-2 shadow-float ring-1 ring-white/60 backdrop-blur-md md:-mt-12">
+            <div className="rounded-[24px] border border-[#dce8fb] bg-surface-card p-6 sm:p-9 md:p-11">
+              <div className="mb-space-xl aspect-video w-full rounded-[18px] bg-tint motion-safe:animate-pulse" />
+              <div className="space-y-space-base">
+                <div className="h-5 w-full rounded-xs bg-surface-tray motion-safe:animate-pulse" />
+                <div className="h-5 w-full rounded-xs bg-surface-tray motion-safe:animate-pulse" />
+                <div className="h-5 w-10/12 rounded-xs bg-surface-tray motion-safe:animate-pulse" />
+                <div className="h-5 w-full rounded-xs bg-surface-tray motion-safe:animate-pulse" />
+                <div className="h-5 w-4/5 rounded-xs bg-surface-tray motion-safe:animate-pulse" />
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -146,45 +168,65 @@ function KerangkaDetailPengumuman() {
 
 function PesanGagalDetail() {
   return (
-    <div
-      role="alert"
-      className="mt-space-xl rounded-xl bg-surface-tray p-2"
-    >
-      <div className="flex flex-col items-center gap-space-sm rounded-lg border border-error/25 bg-error-container px-space-lg py-space-xl text-center">
-        <span
-          aria-hidden="true"
-          className="inline-flex h-10 w-10 items-center justify-center rounded-pill bg-surface-card text-error"
-        >
-          <svg
-            width="20"
-            height="20"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.75"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true"
+    <>
+      <div className="clearday-sky-panel relative -mt-[76px] overflow-hidden pt-[104px] pb-[88px] md:-mt-[94px] md:pt-[128px] md:pb-[108px]">
+        <div className="mx-auto w-full max-w-[840px] px-space-base sm:px-space-lg">
+          <Link
+            href="/pengumuman"
+            className="group inline-flex min-h-11 items-center gap-2 rounded-pill bg-white px-4 text-label font-semibold text-[#0e3a9c] shadow-xs transition-colors duration-150 ease-clearday hover:bg-[#edf4ff] motion-reduce:transition-none"
           >
-            <circle cx="12" cy="12" r="9" />
-            <path d="M12 8v4.5M12 16h.01" />
-          </svg>
-        </span>
-        <p className="font-heading text-title-sm text-error">
-          Detail pengumuman tidak dapat dimuat
-        </p>
-        <p className="max-w-[44ch] text-body text-error">
-          Terjadi gangguan saat mengambil data dari server. Silakan muat ulang
-          halaman beberapa saat lagi atau kembali ke daftar pengumuman.
-        </p>
-        <Link
-          href="/pengumuman"
-          className="mt-space-sm inline-flex min-h-12 items-center justify-center rounded-pill border border-hairline-strong bg-surface-card px-6 text-button text-on-surface transition-colors duration-150 ease-clearday hover:bg-surface-tray active:border-on-surface motion-reduce:transition-none"
-        >
-          Kembali ke Pengumuman
-        </Link>
+            <IkonPanahKiri />
+            <span>Kembali ke Pengumuman</span>
+          </Link>
+        </div>
+        <LengkungBawah />
       </div>
-    </div>
+
+      <div className="mx-auto w-full max-w-[840px] px-space-base pb-space-xxxl sm:px-space-lg lg:pb-space-section">
+        <div
+          role="alert"
+          className="relative z-20 -mt-10 rounded-[30px] bg-white/45 p-2 shadow-float ring-1 ring-white/60 backdrop-blur-md md:-mt-12"
+        >
+          <div className="flex flex-col items-center gap-space-sm rounded-[24px] border border-error/25 bg-error-container px-space-lg py-space-xl text-center">
+            <span
+              aria-hidden="true"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-pill bg-surface-card text-error"
+            >
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.75"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <circle cx="12" cy="12" r="9" />
+                <path d="M12 8v4.5M12 16h.01" />
+              </svg>
+            </span>
+            <p className="font-heading text-title-sm text-error">
+              Detail pengumuman tidak dapat dimuat
+            </p>
+            <p className="max-w-[44ch] text-body text-error">
+              Terjadi gangguan saat mengambil data dari server. Silakan muat
+              ulang halaman beberapa saat lagi atau kembali ke daftar pengumuman.
+            </p>
+            <div className="mt-space-sm flex flex-wrap items-center justify-center gap-space-sm">
+              <TombolMuatUlang className="" />
+              <Link
+                href="/pengumuman"
+                className="inline-flex min-h-11 items-center justify-center rounded-pill border border-hairline-strong bg-surface-card px-6 text-button text-on-surface transition-colors duration-150 ease-clearday hover:bg-surface-tray active:border-on-surface motion-reduce:transition-none"
+              >
+                Kembali ke Pengumuman
+              </Link>
+            </div>
+          </div>
+        </div>
+      </div>
+    </>
   );
 }
 
@@ -219,43 +261,77 @@ async function KontenDetailPengumuman({
   const isiAman = bersihkanHtml(pengumuman.isi);
 
   return (
-    <article className="mt-space-lg">
-      <header className="border-b border-hairline pb-space-lg md:pb-space-xl">
-        <time
-          dateTime={tanggal.dateTime}
-          className="block font-sans text-label font-medium text-on-surface-variant"
-        >
-          {tanggal.teks}
-        </time>
-        <h1 className="mt-space-sm break-words font-heading text-headline text-on-surface">
-          {pengumuman.judul}
-        </h1>
+    <article>
+      <header className="clearday-sky-panel relative -mt-[76px] overflow-hidden pt-[104px] pb-[88px] text-on-sky md:-mt-[94px] md:pt-[128px] md:pb-[108px]">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-[220px] bg-[radial-gradient(ellipse_at_bottom,rgba(191,224,255,0.38)_0%,rgba(191,224,255,0)_72%)]"
+        />
+
+        <div className="relative z-10 mx-auto w-full max-w-[840px] px-space-base sm:px-space-lg">
+          <Link
+            href="/pengumuman"
+            className="group inline-flex min-h-11 items-center gap-2 rounded-pill bg-white px-4 text-label font-semibold text-[#0e3a9c] shadow-xs transition-colors duration-150 ease-clearday hover:bg-[#edf4ff] motion-reduce:transition-none"
+          >
+            <IkonPanahKiri />
+            <span>Kembali ke Pengumuman</span>
+          </Link>
+
+          <div className="mt-space-lg flex flex-wrap items-center gap-2.5">
+            <time
+              dateTime={tanggal.dateTime}
+              className="inline-flex items-center rounded-pill bg-sky-glass px-3.5 py-1 text-[13px] font-medium text-on-sky"
+            >
+              {tanggal.teks}
+            </time>
+            <span className="text-[13px] font-medium text-on-sky-variant">
+              Pengumuman Resmi
+            </span>
+          </div>
+
+          <h1 className="mt-3.5 break-words font-heading text-[28px] leading-[1.18] font-semibold tracking-[-0.025em] text-on-sky sm:text-[36px] lg:text-[42px]">
+            {pengumuman.judul}
+          </h1>
+        </div>
+
+        <LengkungBawah />
       </header>
 
-      {gambarValid ? (
-        <div className="mt-space-xl">
-          <GambarPengumuman
-            gambarUrl={gambarValid}
-            judul={pengumuman.judul}
-            ukuran="detail"
-            prioritas
-          />
+      <div className="mx-auto w-full max-w-[840px] px-space-base pb-space-xxxl sm:px-space-lg lg:pb-space-section">
+        <div className="relative z-20 -mt-10 rounded-[30px] bg-white/45 p-2 shadow-float ring-1 ring-white/60 backdrop-blur-md md:-mt-12">
+          <div className="rounded-[24px] border border-[#dce8fb] bg-surface-card p-6 sm:p-9 md:p-11">
+            {gambarValid ? (
+              <div className="mb-space-xl">
+                <VisualPengumuman
+                  gambarUrl={gambarValid}
+                  judul={pengumuman.judul}
+                  varian="detail"
+                  prioritas
+                />
+              </div>
+            ) : null}
+
+            {/* Isi HTML sudah dibersihkan di server melalui bersihkanHtml() sebelum dirender. */}
+            <div
+              className="isi-pengumuman"
+              dangerouslySetInnerHTML={{ __html: isiAman }}
+            />
+
+            <footer className="mt-space-xxl flex flex-col items-start justify-between gap-space-base border-t border-hairline pt-space-xl sm:flex-row sm:items-center">
+              <p className="text-[13.5px] font-medium text-[#475569]">
+                Diterbitkan pada {tanggal.teks}
+              </p>
+
+              <Link
+                href="/pengumuman"
+                className="group inline-flex min-h-12 items-center justify-center gap-2 rounded-pill border border-[#c7d9f5] bg-surface-card px-6 text-button text-[#0e3a9c] transition-colors duration-150 ease-clearday hover:bg-[#eef5ff] active:bg-tint motion-reduce:transition-none"
+              >
+                <IkonPanahKiri />
+                <span>Kembali ke Pengumuman</span>
+              </Link>
+            </footer>
+          </div>
         </div>
-      ) : null}
-
-      {/* Isi HTML sudah dibersihkan di server melalui bersihkanHtml() sebelum dirender. */}
-      <div
-        className="isi-pengumuman mt-space-xl"
-        dangerouslySetInnerHTML={{ __html: isiAman }}
-      />
-
-      <div className="mt-space-xxl border-t border-hairline pt-space-xl">
-        <Link
-          href="/pengumuman"
-          className="inline-flex min-h-12 items-center justify-center rounded-pill border border-hairline-strong bg-surface-card px-6 text-button text-on-surface transition-colors duration-150 ease-clearday hover:bg-surface-tray active:border-on-surface motion-reduce:transition-none"
-        >
-          Kembali ke Pengumuman
-        </Link>
       </div>
     </article>
   );
@@ -267,11 +343,8 @@ export default function DetailPengumumanPage({
   params: Promise<{ slug: string }>;
 }) {
   return (
-    <div className="mx-auto w-full max-w-[780px] px-space-base pt-space-xl pb-space-xxxl sm:px-space-lg md:pt-space-xxl lg:pb-space-section">
-      <TautanKembaliAtas />
-      <Suspense fallback={<KerangkaDetailPengumuman />}>
-        <KontenDetailPengumuman params={params} />
-      </Suspense>
-    </div>
+    <Suspense fallback={<KerangkaDetailPengumuman />}>
+      <KontenDetailPengumuman params={params} />
+    </Suspense>
   );
 }

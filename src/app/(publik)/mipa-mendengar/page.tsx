@@ -1,15 +1,13 @@
 import type { Metadata } from "next";
-import { JudulHalaman } from "@/components/judul-halaman";
-import { TombolFormAspirasi } from "@/components/tombol-form-aspirasi";
-import {
-  KONTEN_MIPA_MENDENGAR,
-  type JenisMasukanId,
-} from "@/content/mipa-mendengar";
+import { UngkapGulir } from "@/components/beranda/ungkap-gulir";
+import { FormulirAspirasi } from "@/components/mipa-mendengar/formulir-aspirasi";
+import { KONTEN_MIPA_MENDENGAR } from "@/content/mipa-mendengar";
+import { ambilTautanFormAspirasi } from "@/lib/situs";
 
 export const metadata: Metadata = {
   title: "MIPA Mendengar | DPM FMIPA",
   description:
-    "Saluran bagi mahasiswa FMIPA untuk menyampaikan aspirasi, kritik, saran, atau pengaduan kepada DPM FMIPA.",
+    "Ruang Aspirasi Mahasiswa bagi HIMA dan UKM di lingkungan FMIPA Universitas Tanjungpura untuk menyampaikan aspirasi, kritik, saran, atau pengaduan kepada DPM FMIPA.",
   alternates: {
     canonical: "/mipa-mendengar",
   },
@@ -19,181 +17,151 @@ export const metadata: Metadata = {
     siteName: "DPM FMIPA",
     title: "MIPA Mendengar | DPM FMIPA",
     description:
-      "Saluran bagi mahasiswa FMIPA untuk menyampaikan aspirasi, kritik, saran, atau pengaduan kepada DPM FMIPA.",
+      "Ruang Aspirasi Mahasiswa bagi HIMA dan UKM di lingkungan FMIPA Universitas Tanjungpura untuk menyampaikan aspirasi, kritik, saran, atau pengaduan kepada DPM FMIPA.",
     url: "/mipa-mendengar",
   },
 };
 
-function IkonJenisMasukan({ id }: { id: JenisMasukanId }) {
-  if (id === "aspirasi") {
-    return (
-      <svg
-        width="20"
-        height="20"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        aria-hidden="true"
-      >
-        <path d="M20 11.5a7.5 7.5 0 0 1-11.2 6.53L4 19.5l1.47-4.53A7.5 7.5 0 1 1 20 11.5Z" />
-      </svg>
-    );
-  }
-
-  if (id === "kritik") {
-    return (
-      <svg
-        width="20"
-        height="20"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        aria-hidden="true"
-      >
-        <path d="M12 20h9" />
-        <path d="M16.5 3.75a2.12 2.12 0 1 1 3 3L7.25 19l-4 1 1-4L16.5 3.75Z" />
-      </svg>
-    );
-  }
-
-  if (id === "saran") {
-    return (
-      <svg
-        width="20"
-        height="20"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        aria-hidden="true"
-      >
-        <path d="M9 18h6" />
-        <path d="M10 21h4" />
-        <path d="M12 3a6 6 0 0 0-3.75 10.68c.63.52 1 1.29 1.07 2.1l.05.47h5.26l.05-.47c.07-.81.44-1.58 1.07-2.1A6 6 0 0 0 12 3Z" />
-      </svg>
-    );
-  }
-
-  return (
-    <svg
-      width="20"
-      height="20"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.5"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <circle cx="12" cy="12" r="9" />
-      <path d="M12 8v4.5M12 16h.01" />
-    </svg>
-  );
-}
-
 export default function MipaMendengarPage() {
+  const tautanCadanganGform = ambilTautanFormAspirasi();
+
   return (
     <>
-      <JudulHalaman
-        judulAwal="MIPA"
-        judulAksen="Mendengar"
-        pengantar={KONTEN_MIPA_MENDENGAR.pengantar}
-      />
+      {/* Kepala halaman Clearday terang dengan motif gelombang suara dan balon aspirasi */}
+      <section
+        aria-labelledby="judul-mipa-mendengar-halaman"
+        className="clearday-sky-panel relative -mt-[76px] overflow-hidden pt-[112px] pb-[96px] text-on-sky md:-mt-[94px] md:pt-[136px] md:pb-[124px]"
+      >
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-[240px] bg-[radial-gradient(ellipse_at_bottom,rgba(191,224,255,0.42)_0%,rgba(191,224,255,0)_72%)]"
+        />
 
-      <div className="mx-auto w-full max-w-container px-space-base sm:px-space-lg md:px-space-xl">
-        <section
-          aria-labelledby="judul-tentang-mipa-mendengar"
-          className="border-b border-hairline py-space-xl md:py-space-xxl"
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 360 280"
+          fill="none"
+          className="pointer-events-none absolute -top-10 -right-12 h-[230px] w-[290px] text-white/14 md:h-[280px] md:w-[340px]"
         >
-          <div className="flex flex-col gap-space-base md:gap-space-lg lg:grid lg:grid-cols-12 lg:items-start lg:gap-space-xl">
-            <h2
-              id="judul-tentang-mipa-mendengar"
-              className="font-heading text-title text-on-surface lg:col-span-4"
-            >
-              {KONTEN_MIPA_MENDENGAR.judulTentang}
-            </h2>
-            <div className="min-w-0 max-w-[68ch] space-y-space-base lg:col-span-8">
-              {KONTEN_MIPA_MENDENGAR.paragrafTentang.map((paragraf, indeks) => (
-                <p
-                  key={indeks}
-                  className="text-body leading-[1.65] text-on-surface"
-                >
-                  {paragraf}
-                </p>
-              ))}
-            </div>
-          </div>
-        </section>
+          <path
+            d="M276 138a76 76 0 0 1-114 66l-40 14 14-40a76 76 0 1 1 140-40Z"
+            stroke="currentColor"
+            strokeWidth="1.25"
+            strokeLinejoin="round"
+          />
+          <circle
+            cx="200"
+            cy="138"
+            r="112"
+            stroke="currentColor"
+            strokeWidth="1.25"
+            strokeDasharray="5 7"
+          />
+        </svg>
 
-        <section
-          aria-labelledby="judul-jenis-masukan"
-          className="border-b border-hairline py-space-xl md:py-space-xxl"
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 240 240"
+          fill="none"
+          className="pointer-events-none absolute bottom-6 -left-10 hidden h-[200px] w-[200px] text-white/14 md:block"
         >
-          <h2
-            id="judul-jenis-masukan"
-            className="font-heading text-title text-on-surface"
+          <path
+            d="M46 120c20-34 48-52 84-52M46 120c20 34 48 52 84 52M82 120c14-20 32-30 56-30M82 120c14 20 32 30 56 30"
+            stroke="currentColor"
+            strokeWidth="1.35"
+            strokeLinecap="round"
+          />
+          <circle cx="152" cy="120" r="14" stroke="currentColor" strokeWidth="1.35" />
+        </svg>
+
+        <div className="relative z-10 mx-auto flex w-full max-w-container flex-col items-center px-space-base text-center sm:px-space-lg md:px-space-xl">
+          <p className="text-[13.5px] font-medium text-on-sky-variant">
+            Kanal Aspirasi Resmi DPM FMIPA
+          </p>
+
+          <h1
+            id="judul-mipa-mendengar-halaman"
+            className="mt-2.5 max-w-[760px] font-heading text-display text-on-sky"
           >
-            {KONTEN_MIPA_MENDENGAR.judulJenis}
-          </h2>
+            MIPA Mendengar
+          </h1>
 
-          <ul
-            role="list"
-            className="mt-space-lg grid list-none grid-cols-1 gap-space-base sm:grid-cols-2 lg:grid-cols-4"
-          >
-            {KONTEN_MIPA_MENDENGAR.daftarJenis.map((item) => (
-              <li key={item.id} className="min-w-0">
-                <article className="flex h-full flex-col rounded-lg border border-hairline bg-surface-card p-space-lg">
-                  <span
-                    aria-hidden="true"
-                    className="inline-flex h-10 w-10 items-center justify-center rounded-sm bg-tint text-primary"
-                  >
-                    <IkonJenisMasukan id={item.id} />
-                  </span>
-                  <h3 className="mt-space-base font-heading text-title-sm text-on-surface">
-                    {item.nama}
-                  </h3>
-                  <p className="mt-space-sm text-body text-on-surface-variant">
-                    {item.keterangan}
-                  </p>
-                </article>
-              </li>
-            ))}
-          </ul>
-        </section>
+          <p className="mt-3.5 max-w-[600px] text-body-lg text-on-sky-variant">
+            {KONTEN_MIPA_MENDENGAR.pengantar}
+          </p>
+        </div>
 
-        <section
-          aria-labelledby="judul-formulir-aspirasi"
-          className="py-space-xl pb-space-xxxl md:py-space-xxl lg:pb-space-section"
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 1440 84"
+          preserveAspectRatio="none"
+          className="pointer-events-none absolute inset-x-0 -bottom-px z-10 h-[36px] w-full fill-surface md:h-[58px] lg:h-[72px]"
         >
-          <div className="rounded-xl bg-surface-tray p-2">
-            <div className="flex flex-col items-start gap-space-lg rounded-lg border border-hairline bg-surface-card px-space-base py-space-xl sm:px-space-xl sm:py-space-xxl lg:flex-row lg:items-center lg:justify-between lg:gap-space-xxl">
-              <div className="max-w-[54ch]">
+          <path d="M0 0 Q720 168 1440 0 L1440 84 L0 84 Z" />
+        </svg>
+      </section>
+
+      {/* Ruang kerja 2 kolom sejajar container 1200px: pengantar sticky kiri + formulir 3 langkah kanan */}
+      <div className="mx-auto w-full max-w-container px-space-base pb-space-xxxl sm:px-space-lg md:px-space-xl lg:pb-space-section">
+        <div className="relative z-20 -mt-10 grid grid-cols-1 items-start gap-space-lg md:-mt-12 lg:grid-cols-12 lg:gap-space-xl">
+          <aside
+            aria-labelledby="judul-ruang-aspirasi"
+            className="min-w-0 lg:sticky lg:top-28 lg:col-span-4"
+          >
+            <div className="rounded-[28px] bg-white/45 p-2 shadow-float ring-1 ring-white/60 backdrop-blur-md">
+              <div className="rounded-[22px] border border-[#dce8fb] bg-surface-card p-6 sm:p-7">
+                <span className="inline-flex items-center rounded-pill bg-tint px-3.5 py-1 text-[12px] font-semibold text-[#0e3a9c]">
+                  HIMA &amp; UKM FMIPA UNTAN
+                </span>
+
                 <h2
-                  id="judul-formulir-aspirasi"
-                  className="font-heading text-title text-on-surface"
+                  id="judul-ruang-aspirasi"
+                  className="mt-3.5 font-heading text-[24px] leading-[1.22] font-semibold tracking-[-0.02em] text-on-surface"
                 >
-                  {KONTEN_MIPA_MENDENGAR.judulAjakan}
+                  {KONTEN_MIPA_MENDENGAR.ruangAspirasi.judul}
                 </h2>
-                <p className="mt-space-sm text-body text-on-surface-variant">
-                  {KONTEN_MIPA_MENDENGAR.keteranganAjakan}
-                </p>
-              </div>
 
-              <div className="w-full shrink-0 sm:w-auto">
-                <TombolFormAspirasi varian="biasa" ukuran="besar" />
+                <span
+                  aria-hidden="true"
+                  className="mt-3.5 block h-[3px] w-11 rounded-full bg-primary"
+                />
+
+                <div className="mt-4 space-y-3 text-[14.5px] leading-[1.68] text-[#475569]">
+                  {KONTEN_MIPA_MENDENGAR.ruangAspirasi.paragraf.map(
+                    (paragraf, indeks) => (
+                      <p key={indeks}>{paragraf}</p>
+                    ),
+                  )}
+                </div>
+
+                <blockquote className="mt-5 rounded-[14px] border-l-[3px] border-primary bg-[#eef5ff] px-4 py-3.5 text-[14px] leading-[1.58] font-medium text-[#0e3a9c]">
+                  {KONTEN_MIPA_MENDENGAR.ruangAspirasi.kutipan}
+                </blockquote>
+
+                <div className="mt-5 flex flex-wrap items-center gap-2 border-t border-hairline pt-4">
+                  {KONTEN_MIPA_MENDENGAR.daftarJenis.map((item) => (
+                    <span
+                      key={item.id}
+                      className="inline-flex items-center rounded-pill bg-surface-tray px-3 py-1 text-[12.5px] font-medium text-[#334155]"
+                    >
+                      {item.nama}
+                    </span>
+                  ))}
+                </div>
               </div>
             </div>
-          </div>
-        </section>
+          </aside>
+
+          <section
+            id="formulir-aspirasi"
+            aria-label="Formulir Ruang Aspirasi Mahasiswa"
+            className="min-w-0 scroll-mt-24 lg:col-span-8 md:scroll-mt-28"
+          >
+            <UngkapGulir>
+              <FormulirAspirasi tautanCadanganGform={tautanCadanganGform} />
+            </UngkapGulir>
+          </section>
+        </div>
       </div>
     </>
   );
