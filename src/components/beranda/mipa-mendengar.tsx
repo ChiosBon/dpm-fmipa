@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { TombolFormAspirasi } from "@/components/tombol-form-aspirasi";
 import { KONTEN_MIPA_MENDENGAR } from "@/content/mipa-mendengar";
 import { MipaMendengarInteraktif } from "./mipa-mendengar-interaktif";
@@ -58,14 +57,8 @@ export function MipaMendengar() {
                 {KONTEN_MIPA_MENDENGAR.pengantar}
               </p>
 
-              <div className="flex w-full flex-col items-stretch gap-space-sm pt-space-xs sm:w-auto sm:flex-row sm:flex-wrap sm:items-center sm:gap-space-md">
+              <div className="flex w-full pt-space-xs sm:w-auto">
                 <TombolFormAspirasi varian="di-latar-biru" />
-                <Link
-                  href="/mipa-mendengar"
-                  className="inline-flex min-h-12 items-center justify-center rounded-pill bg-sky-glass px-5 text-button whitespace-nowrap text-on-sky transition-colors duration-150 ease-clearday hover:bg-[#0b1220]/30 active:bg-[#0b1220]/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-on-sky"
-                >
-                  Pelajari alur penyampaian
-                </Link>
               </div>
             </div>
 
