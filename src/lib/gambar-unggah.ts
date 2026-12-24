@@ -62,3 +62,20 @@ export function mimeDariTipeGambar(tipe: TipeGambarDiizinkan): string {
       return "image/webp";
   }
 }
+
+const POLA_PATH_FOTO_BARU =
+  /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\.(jpg|png|webp)$/;
+
+export function buatNamaBerkasFoto(tipe: TipeGambarDiizinkan): string {
+  return `${crypto.randomUUID().toLowerCase()}.${ekstensiDariTipeGambar(tipe)}`;
+}
+
+export function validasiPathFotoBaru(
+  path: string | null | undefined,
+): string | null {
+  if (typeof path !== "string") {
+    return null;
+  }
+
+  return POLA_PATH_FOTO_BARU.test(path) ? path : null;
+}

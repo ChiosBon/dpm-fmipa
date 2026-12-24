@@ -7,6 +7,7 @@ import {
   mintaIzinUnggahPdf,
 } from "@/app/admin/(panel)/produk-hukum/actions";
 import { FormProdukHukum } from "@/components/admin/form-produk-hukum";
+import { KepalaHalamanAdmin } from "@/components/admin/kepala-halaman-admin";
 import { pastikanAdmin } from "@/lib/auth";
 import { tanggalHariIniWib } from "@/lib/tanggal";
 
@@ -78,24 +79,23 @@ async function KontenTambahProdukHukum() {
 export default function TambahProdukHukumAdminPage() {
   return (
     <div>
-      <div className="flex flex-col gap-space-sm border-b border-hairline pb-space-lg sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <h1 className="font-heading text-headline text-on-surface">
-            Tambah Produk Hukum
-          </h1>
-          <p className="mt-space-sm max-w-[60ch] text-body-lg text-on-surface-variant">
-            Isi informasi dokumen dan unggah berkas PDF produk hukum untuk
-            ditampilkan di situs publik.
-          </p>
-        </div>
-
-        <Link
-          href="/admin/produk-hukum"
-          className="inline-flex min-h-11 shrink-0 items-center self-start rounded-xs text-button text-primary transition-colors duration-150 ease-clearday hover:text-primary-hover hover:underline hover:underline-offset-4 active:text-primary-pressed motion-reduce:transition-none sm:self-auto"
-        >
-          Kembali ke daftar
-        </Link>
-      </div>
+      <KepalaHalamanAdmin
+        judul="Tambah Produk Hukum"
+        deskripsi="Isi informasi dokumen dan unggah berkas PDF produk hukum untuk ditampilkan di situs publik."
+        jejak={[
+          { label: "Ringkasan", href: "/admin" },
+          { label: "Produk Hukum", href: "/admin/produk-hukum" },
+          { label: "Tambah" },
+        ]}
+        aksi={
+          <Link
+            href="/admin/produk-hukum"
+            className="inline-flex min-h-11 shrink-0 items-center self-start rounded-pill border border-hairline-strong bg-surface-card px-5 text-button text-on-surface transition-colors duration-150 ease-clearday hover:bg-surface-tray active:border-on-surface motion-reduce:transition-none sm:self-auto"
+          >
+            Kembali ke daftar
+          </Link>
+        }
+      />
 
       <div className="mt-space-xl">
         <Suspense fallback={<KerangkaFormTambahProdukHukum />}>

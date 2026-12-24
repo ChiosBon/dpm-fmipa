@@ -3,15 +3,14 @@ import Link from "next/link";
 import { unstable_rethrow } from "next/navigation";
 import { connection } from "next/server";
 import { Suspense } from "react";
-import {
-  geserAnggota,
-  hapusAnggota,
-} from "@/app/admin/(panel)/anggota/actions";
+import { hapusAnggota } from "@/app/admin/(panel)/anggota/actions";
 import {
   DaftarAnggotaAdmin,
   type ItemAnggotaAdmin,
 } from "@/components/admin/daftar-anggota-admin";
 import { FormCariAnggotaAdmin } from "@/components/admin/form-cari-anggota-admin";
+import { KepalaHalamanAdmin } from "@/components/admin/kepala-halaman-admin";
+import { namaKomisi } from "@/content/komisi";
 import { pastikanAdmin } from "@/lib/auth";
 import { validasiUrlFotoAnggota } from "@/lib/berkas";
 import {
@@ -20,10 +19,12 @@ import {
   type HasilDaftarAnggotaAdmin,
 } from "@/lib/data/admin-anggota";
 import { PANJANG_MAKS_PENCARIAN } from "@/lib/pencarian";
+import type { NomorKomisi } from "@/lib/tipe";
+import { skemaNomorKomisi } from "@/lib/validasi/anggota";
 
 export const metadata: Metadata = {
   title: "Anggota | Admin DPM FMIPA",
-  description: "Daftar anggota parlemen dan pengaturan urutan komisi DPM FMIPA.",
+  description: "Daftar anggota parlemen dan pengelolaan komisi DPM FMIPA.",
   robots: {
     index: false,
     follow: false,
@@ -37,7 +38,8 @@ type PesanStatusAdmin =
   | "diperbarui"
   | "dihapus"
   | "tidak-ditemukan"
-  | "dipindah";
+  | "dipindah"
+  | "komisi-diperbarui";
 type PeringatanStatusAdmin = "berkas-lama" | "berkas-hapus";
 
 function ambilSatuParam(nilai: string | string[] | undefined): string {
@@ -54,6 +56,7 @@ function parsePesanStatus(mentah: string): PesanStatusAdmin | null {
     case "dihapus":
     case "tidak-ditemukan":
     case "dipindah":
+    case "komisi-diperbarui":
       return mentah;
     default:
       return null;
@@ -64,7 +67,10 @@ function parsePeringatanStatus(
   pesan: PesanStatusAdmin | null,
   mentah: string,
 ): PeringatanStatusAdmin | null {
-  if (pesan === "diperbarui" && mentah === "berkas-lama") {
+  if (
+    (pesan === "diperbarui" || pesan === "komisi-diperbarui") &&
+    mentah === "berkas-lama"
+  ) {
     return "berkas-lama";
   }
   if (pesan === "dihapus" && mentah === "berkas-hapus") {
@@ -198,9 +204,11 @@ function PesanPencarianKosongAnggota() {
 function PesanStatusAnggotaAdmin({
   pesan,
   peringatan,
+  komisi,
 }: {
   pesan: PesanStatusAdmin;
   peringatan: PeringatanStatusAdmin | null;
+  komisi: NomorKomisi | null;
 }) {
   const teksUtama =
     pesan === "dibuat"
@@ -211,7 +219,11 @@ function PesanStatusAnggotaAdmin({
           ? "Anggota berhasil dihapus."
           : pesan === "dipindah"
             ? "Urutan anggota berhasil diperbarui."
-            : "Anggota tidak ditemukan. Mungkin sudah dihapus.";
+            : pesan === "komisi-diperbarui"
+              ? komisi
+                ? `Susunan ${namaKomisi(komisi)} berhasil diperbarui.`
+                : "Susunan komisi berhasil diperbarui."
+              : "Anggota tidak ditemukan. Mungkin sudah dihapus.";
 
   const teksPeringatan =
     peringatan === "berkas-lama"
@@ -231,9 +243,41 @@ function PesanStatusAnggotaAdmin({
       : "mt-space-xs text-caption text-success";
 
   return (
-    <div role="status" aria-live="polite" className={kelasKotak}>
-      <p>{teksUtama}</p>
-      {teksPeringatan ? <p className={kelasPeringatan}>{teksPeringatan}</p> : null}
+    <div
+      role="status"
+      aria-live="polite"
+      className={`flex items-start gap-2.5 ${kelasKotak}`}
+    >
+      <svg
+        width="18"
+        height="18"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.9"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        aria-hidden="true"
+        className="mt-0.5 shrink-0"
+      >
+        {pesan === "tidak-ditemukan" ? (
+          <>
+            <circle cx="12" cy="12" r="9" />
+            <path d="M12 8v4.5M12 16h.01" />
+          </>
+        ) : (
+          <>
+            <circle cx="12" cy="12" r="9" />
+            <path d="M8.5 12.25l2.25 2.25 4.75-4.75" />
+          </>
+        )}
+      </svg>
+      <div>
+        <p>{teksUtama}</p>
+        {teksPeringatan ? (
+          <p className={kelasPeringatan}>{teksPeringatan}</p>
+        ) : null}
+      </div>
     </div>
   );
 }
@@ -253,6 +297,10 @@ async function KontenAnggotaAdmin({
     pesanStatus,
     ambilSatuParam(params.peringatan).trim(),
   );
+  const hasilKomisi = skemaNomorKomisi.safeParse(
+    ambilSatuParam(params.komisi).trim(),
+  );
+  const komisiStatus = hasilKomisi.success ? hasilKomisi.data : null;
 
   const qInput = ambilSatuParam(params.q)
     .trim()
@@ -270,6 +318,7 @@ async function KontenAnggotaAdmin({
           <PesanStatusAnggotaAdmin
             pesan={pesanStatus}
             peringatan={peringatanStatus}
+            komisi={komisiStatus}
           />
         ) : null}
         <FormCariAnggotaAdmin q={qInput} adaPencarian={adaPencarian} />
@@ -293,11 +342,6 @@ async function KontenAnggotaAdmin({
       aksiHapus: hapusAnggota.bind(null, anggota.id),
     };
 
-    if (anggota.jabatan === "anggota_komisi" && !adaPencarian) {
-      entri.aksiNaik = geserAnggota.bind(null, anggota.id, "naik");
-      entri.aksiTurun = geserAnggota.bind(null, anggota.id, "turun");
-    }
-
     return entri;
   });
 
@@ -307,6 +351,7 @@ async function KontenAnggotaAdmin({
         <PesanStatusAnggotaAdmin
           pesan={pesanStatus}
           peringatan={peringatanStatus}
+          komisi={komisiStatus}
         />
       ) : null}
 
@@ -345,24 +390,34 @@ export default function AdminAnggotaPage({
 }) {
   return (
     <div>
-      <div className="flex flex-col gap-space-base border-b border-hairline pb-space-lg sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <h1 className="font-heading text-headline text-on-surface">
-            Anggota
-          </h1>
-          <p className="mt-space-sm max-w-[60ch] text-body-lg text-on-surface-variant">
-            Atur susunan pimpinan, komisi, foto, dan urutan anggota parlemen DPM
-            FMIPA.
-          </p>
-        </div>
-
-        <Link
-          href="/admin/anggota/baru"
-          className="inline-flex h-12 w-full shrink-0 items-center justify-center rounded-pill bg-primary px-6 text-button text-on-primary shadow-button-glow transition-colors duration-150 ease-clearday hover:bg-primary-hover active:bg-primary-pressed motion-reduce:transition-none sm:w-auto"
-        >
-          Tambah anggota
-        </Link>
-      </div>
+      <KepalaHalamanAdmin
+        judul="Anggota"
+        deskripsi="Atur susunan pimpinan, komisi, dan foto anggota parlemen DPM FMIPA."
+        jejak={[
+          { label: "Ringkasan", href: "/admin" },
+          { label: "Anggota" },
+        ]}
+        aksi={
+          <Link
+            href="/admin/anggota/baru"
+            className="inline-flex h-12 w-full shrink-0 items-center justify-center gap-2 rounded-pill bg-primary px-6 text-button text-on-primary shadow-button-glow transition-colors duration-150 ease-clearday hover:bg-primary-hover active:bg-primary-pressed motion-reduce:transition-none sm:w-auto"
+          >
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 16 16"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              aria-hidden="true"
+            >
+              <path d="M8 3.25v9.5M3.25 8h9.5" />
+            </svg>
+            <span>Tambah anggota</span>
+          </Link>
+        }
+      />
 
       <div className="mt-space-xl">
         <Suspense fallback={<KerangkaDaftarAnggotaAdmin />}>

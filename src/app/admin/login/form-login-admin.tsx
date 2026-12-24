@@ -55,11 +55,13 @@ export function FormLoginAdmin() {
       .join(" ") || undefined;
 
   return (
-    <div className="w-full max-w-[440px]">
-      <div className="rounded-xl bg-surface-tray p-2">
-        <div className="rounded-lg border border-hairline bg-surface-card p-space-lg sm:p-space-xl">
+    <div className="admin-konten-masuk w-full max-w-[440px]">
+      <div className="rounded-xl bg-white/45 p-2 shadow-float ring-1 ring-white/60 backdrop-blur-md">
+        <div className="rounded-lg border border-[#dce8fb] bg-surface-card p-space-lg sm:p-space-xl">
           <div className="flex flex-col items-center text-center">
-            <LogoDpm ukuran="sedang" />
+            <span className="inline-flex h-16 w-16 items-center justify-center rounded-full bg-surface-tray p-1.5 ring-1 ring-hairline">
+              <LogoDpm ukuran="sedang" prioritas />
+            </span>
             <h1 className="mt-space-base font-heading text-headline text-on-surface">
               Masuk Admin
             </h1>

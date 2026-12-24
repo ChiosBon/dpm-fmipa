@@ -159,3 +159,45 @@ export async function ambilKelompokKomisi(
 
   return urutkanKelompok((data ?? []) as Anggota[]);
 }
+
+export interface HasilAnggotaKomisiAdmin {
+  ketua: Anggota | null;
+  anggota: Anggota[];
+  semua: Anggota[];
+}
+
+export async function ambilAnggotaKomisiAdmin(
+  komisi: NomorKomisi,
+  klien?: KlienSupabaseServer,
+): Promise<HasilAnggotaKomisiAdmin> {
+  const supabase = klien ?? (await buatKlienSupabaseServer());
+
+  const { data, error } = await supabase
+    .from("anggota")
+    .select(KOLOM_ANGGOTA_ADMIN)
+    .eq("komisi", komisi)
+    .in("jabatan", ["ketua_komisi", "anggota_komisi"])
+    .order("urutan", { ascending: true })
+    .order("dibuat_pada", { ascending: true })
+    .order("id", { ascending: true });
+
+  if (error) {
+    throw new Error(`Gagal mengambil data komisi: ${error.message}`, {
+      cause: error,
+    });
+  }
+
+  const semua = (data ?? []) as Anggota[];
+  const daftarKetua = semua.filter((baris) => baris.jabatan === "ketua_komisi");
+  const ketua = daftarKetua[0] ?? null;
+  const ketuaTambahan = daftarKetua.slice(1);
+  const anggotaBiasa = semua.filter(
+    (baris) => baris.jabatan === "anggota_komisi",
+  );
+
+  return {
+    ketua,
+    anggota: urutkanKelompok([...anggotaBiasa, ...ketuaTambahan]),
+    semua,
+  };
+}

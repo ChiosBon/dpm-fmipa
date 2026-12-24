@@ -1,40 +1,63 @@
 import { connection } from "next/server";
 import { Suspense, type ReactNode } from "react";
 import { keluarAdmin } from "@/app/admin/(panel)/actions";
-import { NavigasiAdmin } from "@/components/admin/navigasi-admin";
-import { LogoDpm } from "@/components/logo-dpm";
+import { SidebarAdmin } from "@/components/admin/sidebar-admin";
 import { pastikanAdmin } from "@/lib/auth";
 
 function KerangkaPanelAdmin() {
   return (
-    <div role="status" aria-live="polite" className="flex flex-1 flex-col">
+    <div
+      role="status"
+      aria-live="polite"
+      className="flex min-h-[100dvh] flex-1 flex-col bg-surface lg:flex-row"
+    >
       <span className="sr-only">Memeriksa sesi admin...</span>
-      <div aria-hidden="true" className="border-b border-hairline bg-surface-card">
-        <div className="mx-auto flex h-16 w-full max-w-container items-center justify-between px-space-base sm:px-space-lg md:px-space-xl">
+
+      <div aria-hidden="true" className="px-3 pt-3 lg:hidden">
+        <div className="h-[58px] w-full rounded-pill border border-hairline bg-surface-card motion-safe:animate-pulse" />
+      </div>
+
+      <div
+        aria-hidden="true"
+        className="hidden w-[272px] shrink-0 py-4 pl-4 lg:block"
+      >
+        <div className="flex h-[calc(100dvh-32px)] w-[256px] flex-col rounded-[24px] border border-hairline bg-surface-card p-4 shadow-float">
           <div className="flex items-center gap-2.5">
-            <div className="h-6 w-6 rounded-pill bg-surface-tray motion-safe:animate-pulse" />
-            <div className="h-5 w-36 rounded-xs bg-surface-tray motion-safe:animate-pulse" />
+            <div className="h-10 w-10 rounded-[12px] bg-surface-tray motion-safe:animate-pulse" />
+            <div className="space-y-1.5">
+              <div className="h-4 w-24 rounded-xs bg-surface-tray motion-safe:animate-pulse" />
+              <div className="h-3 w-16 rounded-xs bg-surface-tray motion-safe:animate-pulse" />
+            </div>
           </div>
-          <div className="flex items-center gap-space-sm">
-            <div className="h-11 w-24 rounded-pill bg-surface-tray motion-safe:animate-pulse" />
-            <div className="h-11 w-20 rounded-pill bg-surface-tray motion-safe:animate-pulse" />
+          <div className="mt-8 space-y-2">
+            {Array.from({ length: 4 }).map((_, indeks) => (
+              <div
+                key={indeks}
+                className="h-11 w-full rounded-[12px] bg-surface-tray motion-safe:animate-pulse"
+              />
+            ))}
           </div>
-        </div>
-        <div className="border-t border-hairline">
-          <div className="mx-auto flex w-full max-w-container items-center gap-space-sm px-space-base py-space-sm sm:px-space-lg md:px-space-xl">
-            <div className="h-11 w-28 rounded-pill bg-surface-tray motion-safe:animate-pulse" />
-            <div className="h-11 w-32 rounded-pill bg-surface-tray motion-safe:animate-pulse" />
-            <div className="h-11 w-24 rounded-pill bg-surface-tray motion-safe:animate-pulse" />
-            <div className="h-11 w-32 rounded-pill bg-surface-tray motion-safe:animate-pulse" />
+          <div className="mt-auto">
+            <div className="h-12 w-full rounded-[14px] bg-surface-tray motion-safe:animate-pulse" />
           </div>
         </div>
       </div>
+
       <div
         aria-hidden="true"
-        className="mx-auto w-full max-w-container flex-1 px-space-base py-space-xl sm:px-space-lg md:px-space-xl md:py-space-xxl"
+        className="min-w-0 flex-1 px-space-base py-space-xl sm:px-space-lg md:px-space-xl lg:py-space-xxl"
       >
-        <div className="h-9 w-48 rounded-xs bg-surface-tray motion-safe:animate-pulse" />
-        <div className="mt-space-sm h-5 w-80 max-w-full rounded-xs bg-surface-tray motion-safe:animate-pulse" />
+        <div className="mx-auto w-full max-w-[1040px] space-y-space-lg">
+          <div className="h-16 w-64 rounded-xs bg-surface-tray motion-safe:animate-pulse" />
+          <div className="grid grid-cols-1 gap-space-lg md:grid-cols-3">
+            {Array.from({ length: 3 }).map((_, indeks) => (
+              <div
+                key={indeks}
+                className="h-36 rounded-xl bg-surface-tray p-1.5 motion-safe:animate-pulse"
+              />
+            ))}
+          </div>
+        </div>
       </div>
     </div>
   );
@@ -43,52 +66,23 @@ function KerangkaPanelAdmin() {
 async function PengawalPanelAdmin({ children }: { children: ReactNode }) {
   // Baca sesi di dalam Suspense agar kompatibel dengan cacheComponents dan tidak pernah ter-cache publik.
   await connection();
-  await pastikanAdmin();
+  const pengguna = await pastikanAdmin();
 
   return (
-    <>
-      <header className="border-b border-hairline bg-surface-card">
-        <div className="mx-auto flex min-h-16 w-full max-w-container flex-wrap items-center justify-between gap-space-sm px-space-base py-space-sm sm:px-space-lg md:px-space-xl">
-          <div className="flex items-center gap-2.5">
-            <LogoDpm ukuran="header" />
-            <span className="font-heading text-title-sm text-on-surface">
-              DPM FMIPA Admin
-            </span>
-          </div>
-
-          <div className="flex items-center gap-space-sm">
-            <a
-              href="/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-11 items-center justify-center rounded-pill border border-hairline-strong bg-surface-card px-4 text-label text-on-surface transition-colors duration-150 ease-clearday hover:bg-surface-tray active:border-on-surface motion-reduce:transition-none"
-            >
-              <span>Lihat situs</span>
-              <span className="sr-only"> (buka di tab baru)</span>
-            </a>
-
-            <form action={keluarAdmin}>
-              <button
-                type="submit"
-                className="inline-flex min-h-11 items-center justify-center rounded-pill bg-inverse-surface px-4 text-label text-inverse-on-surface transition-colors duration-150 ease-clearday hover:bg-inverse-surface-hover active:bg-primary-pressed motion-reduce:transition-none"
-              >
-                Keluar
-              </button>
-            </form>
-          </div>
-        </div>
-
-        <NavigasiAdmin />
-      </header>
+    <div className="flex min-h-[100dvh] flex-1 flex-col bg-surface lg:flex-row">
+      <SidebarAdmin
+        emailAdmin={pengguna.email ?? null}
+        aksiKeluar={keluarAdmin}
+      />
 
       <main
         id="konten"
         tabIndex={-1}
-        className="mx-auto w-full max-w-container flex-1 px-space-base py-space-xl sm:px-space-lg md:px-space-xl md:py-space-xxl"
+        className="min-w-0 flex-1 px-space-base py-space-xl sm:px-space-lg md:px-space-xl lg:py-space-xxl"
       >
-        {children}
+        <div className="mx-auto w-full max-w-[1040px]">{children}</div>
       </main>
-    </>
+    </div>
   );
 }
 

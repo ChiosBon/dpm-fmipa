@@ -11,7 +11,7 @@ export function FormCariProdukHukumAdmin({
   adaPencarian,
 }: FormCariProdukHukumAdminProps) {
   return (
-    <div className="rounded-xl bg-surface-tray p-1.5 sm:p-2">
+    <div className="rounded-xl bg-surface-tray p-1.5">
       <form
         key={q}
         method="get"
@@ -28,15 +28,32 @@ export function FormCariProdukHukumAdmin({
             >
               Cari judul atau nomor
             </label>
-            <input
-              id="cari-produk-hukum-admin"
-              name="q"
-              type="search"
-              maxLength={PANJANG_MAKS_PENCARIAN}
-              defaultValue={q}
-              placeholder="Contoh: peraturan atau 01/2025"
-              className="h-12 w-full rounded-md border border-outline bg-surface-card px-4 text-body text-on-surface placeholder:text-on-surface-variant transition-colors duration-150 ease-clearday hover:border-on-surface focus-visible:border-2 focus-visible:border-primary motion-reduce:transition-none"
-            />
+            <div className="relative">
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 20 20"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.75"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+                className="pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2 text-on-surface-variant"
+              >
+                <circle cx="9" cy="9" r="5.5" />
+                <path d="M13.2 13.2L17 17" />
+              </svg>
+              <input
+                id="cari-produk-hukum-admin"
+                name="q"
+                type="search"
+                maxLength={PANJANG_MAKS_PENCARIAN}
+                defaultValue={q}
+                placeholder="Contoh: peraturan atau 01/2025"
+                className="h-12 w-full rounded-md border border-outline bg-surface-card pr-4 pl-11 text-body text-on-surface placeholder:text-on-surface-variant transition-colors duration-150 ease-clearday hover:border-on-surface focus-visible:border-2 focus-visible:border-primary motion-reduce:transition-none"
+              />
+            </div>
           </div>
 
           <div className="flex flex-wrap items-center gap-space-md">

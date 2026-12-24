@@ -4,6 +4,7 @@ import { connection } from "next/server";
 import { Suspense } from "react";
 import { buatPengumuman } from "@/app/admin/(panel)/pengumuman/actions";
 import { FormPengumuman } from "@/components/admin/form-pengumuman";
+import { KepalaHalamanAdmin } from "@/components/admin/kepala-halaman-admin";
 import { pastikanAdmin } from "@/lib/auth";
 import { tanggalHariIniWib } from "@/lib/tanggal";
 
@@ -67,24 +68,23 @@ async function KontenTambahPengumuman() {
 export default function TambahPengumumanAdminPage() {
   return (
     <div>
-      <div className="flex flex-col gap-space-sm border-b border-hairline pb-space-lg sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <h1 className="font-heading text-headline text-on-surface">
-            Tambah Pengumuman
-          </h1>
-          <p className="mt-space-sm max-w-[60ch] text-body-lg text-on-surface-variant">
-            Tulis pengumuman baru yang akan langsung terbit di situs publik DPM
-            FMIPA.
-          </p>
-        </div>
-
-        <Link
-          href="/admin/pengumuman"
-          className="inline-flex min-h-11 shrink-0 items-center self-start rounded-xs text-button text-primary transition-colors duration-150 ease-clearday hover:text-primary-hover hover:underline hover:underline-offset-4 active:text-primary-pressed motion-reduce:transition-none sm:self-auto"
-        >
-          Kembali ke daftar
-        </Link>
-      </div>
+      <KepalaHalamanAdmin
+        judul="Tambah Pengumuman"
+        deskripsi="Tulis pengumuman baru yang akan langsung terbit di situs publik DPM FMIPA."
+        jejak={[
+          { label: "Ringkasan", href: "/admin" },
+          { label: "Pengumuman", href: "/admin/pengumuman" },
+          { label: "Tambah" },
+        ]}
+        aksi={
+          <Link
+            href="/admin/pengumuman"
+            className="inline-flex min-h-11 shrink-0 items-center self-start rounded-pill border border-hairline-strong bg-surface-card px-5 text-button text-on-surface transition-colors duration-150 ease-clearday hover:bg-surface-tray active:border-on-surface motion-reduce:transition-none sm:self-auto"
+          >
+            Kembali ke daftar
+          </Link>
+        }
+      />
 
       <div className="mt-space-xl">
         <Suspense fallback={<KerangkaFormPengumuman />}>

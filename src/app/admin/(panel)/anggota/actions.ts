@@ -8,6 +8,7 @@ import { namaKomisi } from "@/content/komisi";
 import { pastikanAdmin } from "@/lib/auth";
 import { ekstrakPathFotoAnggota, validasiUrlFotoAnggota } from "@/lib/berkas";
 import {
+  ambilAnggotaKomisiAdmin,
   ambilKelompokKomisi,
   cekPosisiTunggal,
 } from "@/lib/data/admin-anggota";
@@ -15,14 +16,16 @@ import { TAG_CACHE_ANGGOTA } from "@/lib/data/anggota";
 import {
   BATAS_UKURAN_GAMBAR_BYTES,
   BUCKET_FOTO_ANGGOTA,
+  buatNamaBerkasFoto,
   deteksiTipeGambar,
   ekstensiDariTipeGambar,
   mimeDariTipeGambar,
+  validasiPathFotoBaru,
   type TipeGambarDiizinkan,
 } from "@/lib/gambar-unggah";
 import { labelJabatan } from "@/lib/label";
 import { buatKlienSupabaseServer } from "@/lib/supabase/server";
-import type { JabatanAnggota, NomorKomisi } from "@/lib/tipe";
+import type { Anggota, JabatanAnggota, NomorKomisi } from "@/lib/tipe";
 import {
   geserDalamKelompok,
   normalisasiKelompok,
@@ -33,6 +36,8 @@ import {
 import {
   skemaAnggota,
   skemaArahGeser,
+  skemaNomorKomisi,
+  skemaUbahKomisi,
   skemaUuid,
 } from "@/lib/validasi/anggota";
 
@@ -40,6 +45,25 @@ const PESAN_GALAT_UMUM = "Tidak dapat menyimpan saat ini. Coba lagi nanti.";
 const PESAN_GALAT_HAPUS = "Tidak dapat menghapus saat ini. Coba lagi nanti.";
 const PESAN_GALAT_GESER =
   "Tidak dapat mengubah urutan saat ini. Coba lagi nanti.";
+const PESAN_GALAT_IZIN_FOTO =
+  "Tidak dapat menyiapkan unggahan foto. Coba lagi nanti.";
+const BATAS_WAKTU_CEK_FOTO_MS = 10_000;
+
+export type HasilIzinUnggahFoto =
+  | { status: "ok"; path: string; token: string }
+  | { status: "galat"; pesan: string };
+
+export interface ErrorBarisKomisi {
+  nama?: string;
+  foto?: string;
+  umum?: string;
+}
+
+export interface StatusFormKomisi {
+  errorUmum?: string;
+  errorBaris?: Record<string, ErrorBarisKomisi>;
+  kunciUlang?: number;
+}
 
 export interface StatusHapusAnggota {
   errorUmum?: string;
@@ -796,4 +820,599 @@ export async function geserAnggota(
     arah: hasilArah.data,
     kunciAksi: kunciBerikutnya,
   };
+}
+
+type HasilCekObjekFoto =
+  | { status: "valid" }
+  | { status: "galat"; pesan: string };
+
+function ekstrakUkuranFotoDariHeader(res: Response): number | null {
+  const contentRange = res.headers.get("content-range");
+  if (contentRange) {
+    const cocok = /^bytes\s+\d+-\d+\/(\d+)$/i.exec(contentRange.trim());
+    if (cocok) {
+      const total = Number.parseInt(cocok[1], 10);
+      if (Number.isSafeInteger(total) && total >= 0) {
+        return total;
+      }
+    }
+  }
+
+  if (res.status === 200) {
+    const contentLength = res.headers.get("content-length");
+    if (contentLength && /^\d+$/.test(contentLength.trim())) {
+      const panjang = Number.parseInt(contentLength.trim(), 10);
+      if (Number.isSafeInteger(panjang) && panjang >= 0) {
+        return panjang;
+      }
+    }
+  }
+
+  return null;
+}
+
+async function bacaDuaBelasBytePertama(res: Response): Promise<Uint8Array> {
+  if (!res.body) {
+    const buf = new Uint8Array(await res.arrayBuffer());
+    return buf.subarray(0, 12);
+  }
+
+  const reader = res.body.getReader();
+  const hasil = new Uint8Array(12);
+  let terisi = 0;
+
+  try {
+    while (terisi < 12) {
+      const { value, done } = await reader.read();
+      if (done) {
+        break;
+      }
+      if (!value || value.byteLength === 0) {
+        continue;
+      }
+
+      const perlu = Math.min(12 - terisi, value.byteLength);
+      hasil.set(value.subarray(0, perlu), terisi);
+      terisi += perlu;
+    }
+  } finally {
+    await reader.cancel().catch(() => {});
+  }
+
+  return hasil.subarray(0, terisi);
+}
+
+async function periksaMetadataObjekFoto(
+  supabase: KlienSupabaseServer,
+  pathFoto: string,
+): Promise<{ ada: boolean; ukuran: number | null }> {
+  const { data: infoData, error: infoError } = await supabase.storage
+    .from(BUCKET_FOTO_ANGGOTA)
+    .info(pathFoto);
+
+  if (!infoError && infoData) {
+    const ukuranLangsung =
+      typeof infoData.size === "number" ? infoData.size : null;
+    const ukuranMeta =
+      typeof infoData.metadata?.size === "number"
+        ? infoData.metadata.size
+        : null;
+    return { ada: true, ukuran: ukuranLangsung ?? ukuranMeta };
+  }
+
+  // Cadangan list bila endpoint info tidak tersedia atau mengembalikan galat.
+  const { data: daftar, error: listError } = await supabase.storage
+    .from(BUCKET_FOTO_ANGGOTA)
+    .list("", { limit: 10, search: pathFoto });
+
+  if (listError) {
+    throw new Error(
+      `Gagal memeriksa keberadaan berkas foto: ${listError.message}`,
+      { cause: listError },
+    );
+  }
+
+  const cocok = (daftar ?? []).find((item) => item.name === pathFoto);
+  if (!cocok || cocok.id === null) {
+    return { ada: false, ukuran: null };
+  }
+
+  const ukuran =
+    typeof cocok.metadata?.size === "number" ? cocok.metadata.size : null;
+  return { ada: true, ukuran };
+}
+
+async function periksaObjekFotoDiStorage(
+  supabase: KlienSupabaseServer,
+  pathFoto: string,
+  urlPublik: string,
+): Promise<HasilCekObjekFoto> {
+  const { ada, ukuran: ukuranMeta } = await periksaMetadataObjekFoto(
+    supabase,
+    pathFoto,
+  );
+
+  if (!ada) {
+    return {
+      status: "galat",
+      pesan: "Berkas foto tidak ditemukan. Unggah ulang fotonya.",
+    };
+  }
+
+  if (ukuranMeta !== null && ukuranMeta <= 0) {
+    await hapusBerkasFotoAman(supabase, pathFoto);
+    return {
+      status: "galat",
+      pesan: "Berkas foto kosong. Pilih berkas gambar yang valid.",
+    };
+  }
+
+  if (ukuranMeta !== null && ukuranMeta > BATAS_UKURAN_GAMBAR_BYTES) {
+    await hapusBerkasFotoAman(supabase, pathFoto);
+    return {
+      status: "galat",
+      pesan: "Ukuran foto maksimal 2 MB.",
+    };
+  }
+
+  // Ambil hanya 12 byte pertama lewat header Range untuk memeriksa tanda berkas gambar.
+  const res = await fetch(urlPublik, {
+    method: "GET",
+    headers: { Range: "bytes=0-11" },
+    cache: "no-store",
+    signal: AbortSignal.timeout(BATAS_WAKTU_CEK_FOTO_MS),
+  });
+
+  if (res.status === 404) {
+    return {
+      status: "galat",
+      pesan: "Berkas foto tidak ditemukan. Unggah ulang fotonya.",
+    };
+  }
+
+  if (res.status === 416) {
+    await hapusBerkasFotoAman(supabase, pathFoto);
+    return {
+      status: "galat",
+      pesan: "Format foto harus JPG, PNG, atau WebP.",
+    };
+  }
+
+  if (res.status !== 206 && res.status !== 200) {
+    throw new Error(
+      `Gagal membaca awal berkas foto dari Storage (HTTP ${res.status}).`,
+    );
+  }
+
+  const ukuranHeader = ekstrakUkuranFotoDariHeader(res);
+  const ukuranFinal = ukuranMeta ?? ukuranHeader;
+
+  if (ukuranFinal === null || ukuranFinal <= 0) {
+    await res.body?.cancel().catch(() => {});
+    await hapusBerkasFotoAman(supabase, pathFoto);
+    return {
+      status: "galat",
+      pesan: "Berkas foto kosong. Pilih berkas gambar yang valid.",
+    };
+  }
+
+  if (ukuranFinal > BATAS_UKURAN_GAMBAR_BYTES) {
+    await res.body?.cancel().catch(() => {});
+    await hapusBerkasFotoAman(supabase, pathFoto);
+    return {
+      status: "galat",
+      pesan: "Ukuran foto maksimal 2 MB.",
+    };
+  }
+
+  const awalByte = await bacaDuaBelasBytePertama(res);
+  if (!deteksiTipeGambar(awalByte)) {
+    await hapusBerkasFotoAman(supabase, pathFoto);
+    return {
+      status: "galat",
+      pesan: "Format foto harus JPG, PNG, atau WebP.",
+    };
+  }
+
+  return { status: "valid" };
+}
+
+export async function mintaIzinUnggahFotoAnggota(
+  tipe: TipeGambarDiizinkan,
+): Promise<HasilIzinUnggahFoto> {
+  await pastikanAdmin();
+
+  if (tipe !== "jpeg" && tipe !== "png" && tipe !== "webp") {
+    return { status: "galat", pesan: "Format foto harus JPG, PNG, atau WebP." };
+  }
+
+  try {
+    const supabase = await buatKlienSupabaseServer();
+    const pathBaru = buatNamaBerkasFoto(tipe);
+
+    const { data, error } = await supabase.storage
+      .from(BUCKET_FOTO_ANGGOTA)
+      .createSignedUploadUrl(pathBaru);
+
+    if (error || !data?.token) {
+      return { status: "galat", pesan: PESAN_GALAT_IZIN_FOTO };
+    }
+
+    const pathTervalidasi = validasiPathFotoBaru(data.path);
+    if (!pathTervalidasi) {
+      return { status: "galat", pesan: PESAN_GALAT_IZIN_FOTO };
+    }
+
+    return {
+      status: "ok",
+      path: pathTervalidasi,
+      token: data.token,
+    };
+  } catch (error) {
+    unstable_rethrow(error);
+    return { status: "galat", pesan: PESAN_GALAT_IZIN_FOTO };
+  }
+}
+
+export async function simpanKomisiAnggota(
+  nomorKomisi: NomorKomisi,
+  sebelumnya: StatusFormKomisi,
+  formData: FormData,
+): Promise<StatusFormKomisi> {
+  await pastikanAdmin();
+
+  const kunciBerikutnya = (sebelumnya.kunciUlang ?? 0) + 1;
+  const hasilNomor = skemaNomorKomisi.safeParse(nomorKomisi);
+  if (!hasilNomor.success) {
+    return {
+      errorUmum: PESAN_GALAT_UMUM,
+      kunciUlang: kunciBerikutnya,
+    };
+  }
+
+  const komisiValid = hasilNomor.data;
+  const muatanMentahTeks = ambilTeksForm(formData, "muatan");
+  let muatanJson: unknown;
+
+  try {
+    muatanJson = JSON.parse(muatanMentahTeks);
+  } catch {
+    return {
+      errorUmum: PESAN_GALAT_UMUM,
+      kunciUlang: kunciBerikutnya,
+    };
+  }
+
+  const hasilValidasi = skemaUbahKomisi.safeParse(muatanJson);
+  if (!hasilValidasi.success) {
+    const errorBaris: Record<string, ErrorBarisKomisi> = {};
+    let errorUmum: string | undefined;
+
+    const daftarAnggotaMentah =
+      muatanJson &&
+      typeof muatanJson === "object" &&
+      "anggota" in muatanJson &&
+      Array.isArray((muatanJson as { anggota?: unknown }).anggota)
+        ? (muatanJson as { anggota: unknown[] }).anggota
+        : [];
+
+    for (const isu of hasilValidasi.error.issues) {
+      if (isu.path[0] === "anggota" && typeof isu.path[1] === "number") {
+        const indeks = isu.path[1];
+        const entriMentah = daftarAnggotaMentah[indeks];
+        const kunci =
+          entriMentah &&
+          typeof entriMentah === "object" &&
+          "kunciLokal" in entriMentah &&
+          typeof (entriMentah as { kunciLokal?: unknown }).kunciLokal ===
+            "string"
+            ? (entriMentah as { kunciLokal: string }).kunciLokal.trim()
+            : "";
+
+        if (kunci) {
+          const barisGalat = errorBaris[kunci] ?? {};
+          const kolom = isu.path[2];
+          if (kolom === "nama" && !barisGalat.nama) {
+            barisGalat.nama = isu.message;
+          } else if (kolom === "fotoBaruPath" && !barisGalat.foto) {
+            barisGalat.foto = isu.message;
+          } else if (!barisGalat.umum) {
+            barisGalat.umum = isu.message;
+          }
+          errorBaris[kunci] = barisGalat;
+          continue;
+        }
+      }
+
+      if (!errorUmum) {
+        errorUmum = isu.message;
+      }
+    }
+
+    return {
+      errorUmum:
+        errorUmum ??
+        (Object.keys(errorBaris).length > 0
+          ? "Periksa kembali isian yang ditandai sebelum menyimpan."
+          : PESAN_GALAT_UMUM),
+      errorBaris: Object.keys(errorBaris).length > 0 ? errorBaris : undefined,
+      kunciUlang: kunciBerikutnya,
+    };
+  }
+
+  const daftarKirim = hasilValidasi.data.anggota;
+  const daftarIdHapus = Array.from(new Set(hasilValidasi.data.idDihapus));
+  const setIdHapus = new Set(daftarIdHapus);
+
+  const calonKetuaTetap = daftarKirim.filter(
+    (item) => item.komisiTujuan === komisiValid && item.peran === "ketua_komisi",
+  );
+  if (calonKetuaTetap.length > 1) {
+    return {
+      errorUmum: `Hanya satu orang yang dapat menjadi Ketua ${namaKomisi(komisiValid)}.`,
+      kunciUlang: kunciBerikutnya,
+    };
+  }
+
+  let gagalHapusBerkasLama = false;
+
+  try {
+    const supabase = await buatKlienSupabaseServer();
+    const dataSaatIni = await ambilAnggotaKomisiAdmin(komisiValid, supabase);
+    const petaLama = new Map<string, Anggota>();
+    for (const baris of dataSaatIni.semua) {
+      petaLama.set(baris.id, baris);
+    }
+
+    for (const item of daftarKirim) {
+      if (item.id !== null && !petaLama.has(item.id)) {
+        return {
+          errorUmum:
+            "Data komisi sudah berubah. Muat ulang halaman lalu coba lagi.",
+          kunciUlang: kunciBerikutnya,
+        };
+      }
+    }
+
+    for (const idHapus of daftarIdHapus) {
+      if (!petaLama.has(idHapus)) {
+        return {
+          errorUmum:
+            "Data komisi sudah berubah. Muat ulang halaman lalu coba lagi.",
+          kunciUlang: kunciBerikutnya,
+        };
+      }
+    }
+
+    const urlFotoBaruPerKunci = new Map<string, string>();
+    const errorFotoBaris: Record<string, ErrorBarisKomisi> = {};
+
+    for (const item of daftarKirim) {
+      if (!item.fotoBaruPath) {
+        continue;
+      }
+
+      const { data: dataPublik } = supabase.storage
+        .from(BUCKET_FOTO_ANGGOTA)
+        .getPublicUrl(item.fotoBaruPath);
+
+      const urlPublik = validasiUrlFotoAnggota(dataPublik.publicUrl);
+      if (!urlPublik) {
+        errorFotoBaris[item.kunciLokal] = {
+          foto: "Alamat publik foto hasil unggahan tidak valid.",
+        };
+        continue;
+      }
+
+      const hasilCek = await periksaObjekFotoDiStorage(
+        supabase,
+        item.fotoBaruPath,
+        urlPublik,
+      );
+      if (hasilCek.status === "galat") {
+        errorFotoBaris[item.kunciLokal] = {
+          foto: hasilCek.pesan,
+        };
+        continue;
+      }
+
+      urlFotoBaruPerKunci.set(item.kunciLokal, urlPublik);
+    }
+
+    if (Object.keys(errorFotoBaris).length > 0) {
+      return {
+        errorUmum: "Beberapa foto belum valid. Periksa baris yang ditandai.",
+        errorBaris: errorFotoBaris,
+        kunciUlang: kunciBerikutnya,
+      };
+    }
+
+    const itemKetuaTetap = calonKetuaTetap[0] ?? null;
+    const idKetuaTetap = itemKetuaTetap?.id ?? null;
+
+    // Turunkan ketua lama lebih dulu jika diganti atau dipindah agar tidak pernah ada dua ketua bersamaan.
+    for (const barisLama of dataSaatIni.semua) {
+      if (
+        barisLama.jabatan === "ketua_komisi" &&
+        barisLama.id !== idKetuaTetap &&
+        !setIdHapus.has(barisLama.id)
+      ) {
+        const { data: diturunkan, error: errorTurun } = await supabase
+          .from("anggota")
+          .update({ jabatan: "anggota_komisi" })
+          .eq("id", barisLama.id)
+          .select("id");
+
+        if (errorTurun || !diturunkan || diturunkan.length === 0) {
+          throw new Error(
+            `Gagal memperbarui jabatan ketua lama: ${errorTurun?.message ?? "tidak ada baris diperbarui"}`,
+            { cause: errorTurun },
+          );
+        }
+      }
+    }
+
+    const kandidatHapusPath = new Set<string>();
+    const pathDipakai = new Set<string>();
+
+    // Hapus anggota yang ditandai dihapus.
+    for (const idHapus of daftarIdHapus) {
+      const barisLama = petaLama.get(idHapus);
+      const { data: terhapus, error: errorHapus } = await supabase
+        .from("anggota")
+        .delete()
+        .eq("id", idHapus)
+        .select("id");
+
+      if (errorHapus || !terhapus || terhapus.length === 0) {
+        throw new Error(
+          `Gagal menghapus anggota komisi: ${errorHapus?.message ?? "tidak ada baris terhapus"}`,
+          { cause: errorHapus },
+        );
+      }
+
+      const pathLama = ekstrakPathFotoAnggota(barisLama?.foto_url);
+      if (pathLama) {
+        kandidatHapusPath.add(pathLama);
+      }
+    }
+
+    // Siapkan urutan berikutnya untuk setiap komisi tujuan yang menerima anggota pindahan.
+    const komisiTujuanLain = new Set<NomorKomisi>();
+    for (const item of daftarKirim) {
+      if (item.komisiTujuan !== komisiValid) {
+        komisiTujuanLain.add(item.komisiTujuan);
+      }
+    }
+
+    const penghitungTujuan = new Map<NomorKomisi, number>();
+    for (const tujuan of komisiTujuanLain) {
+      const kelompokTujuan = await ambilKelompokKomisi(tujuan, supabase);
+      penghitungTujuan.set(tujuan, urutanBerikutnya(kelompokTujuan));
+    }
+
+    let urutanLokal = 1;
+
+    const siapkanMuatanBaris = (
+      item: (typeof daftarKirim)[number],
+      fotoUrlLama: string | null,
+    ) => {
+      const adalahKetuaTetap =
+        item.komisiTujuan === komisiValid && item.peran === "ketua_komisi";
+      const jabatanFinal: JabatanAnggota = adalahKetuaTetap
+        ? "ketua_komisi"
+        : "anggota_komisi";
+
+      let urutanFinal = 0;
+      if (jabatanFinal === "anggota_komisi") {
+        if (item.komisiTujuan === komisiValid) {
+          urutanFinal = urutanLokal;
+          urutanLokal += 1;
+        } else {
+          const berikutnya = penghitungTujuan.get(item.komisiTujuan) ?? 1;
+          urutanFinal = berikutnya;
+          penghitungTujuan.set(item.komisiTujuan, berikutnya + 1);
+        }
+      }
+
+      let fotoUrlFinal = fotoUrlLama;
+      const urlBaru = urlFotoBaruPerKunci.get(item.kunciLokal);
+      if (urlBaru) {
+        fotoUrlFinal = urlBaru;
+        const pathLama = ekstrakPathFotoAnggota(fotoUrlLama);
+        if (pathLama) {
+          kandidatHapusPath.add(pathLama);
+        }
+      } else if (item.hapusFoto) {
+        fotoUrlFinal = null;
+        const pathLama = ekstrakPathFotoAnggota(fotoUrlLama);
+        if (pathLama) {
+          kandidatHapusPath.add(pathLama);
+        }
+      }
+
+      const pathFinal = ekstrakPathFotoAnggota(fotoUrlFinal);
+      if (pathFinal) {
+        pathDipakai.add(pathFinal);
+      }
+
+      return {
+        nama: item.nama,
+        jabatan: jabatanFinal,
+        komisi: item.komisiTujuan,
+        foto_url: fotoUrlFinal,
+        urutan: urutanFinal,
+      };
+    };
+
+    for (const item of daftarKirim) {
+      if (item.id === null) {
+        continue;
+      }
+      const barisLama = petaLama.get(item.id);
+      const fotoUrlLama =
+        typeof barisLama?.foto_url === "string" ? barisLama.foto_url : null;
+      const muatan = siapkanMuatanBaris(item, fotoUrlLama);
+
+      const { data: diperbarui, error: errorUpdate } = await supabase
+        .from("anggota")
+        .update(muatan)
+        .eq("id", item.id)
+        .select("id");
+
+      if (errorUpdate || !diperbarui || diperbarui.length === 0) {
+        throw new Error(
+          `Gagal memperbarui anggota komisi: ${errorUpdate?.message ?? "tidak ada baris diperbarui"}`,
+          { cause: errorUpdate },
+        );
+      }
+    }
+
+    for (const item of daftarKirim) {
+      if (item.id !== null) {
+        continue;
+      }
+      const muatan = siapkanMuatanBaris(item, null);
+
+      const { data: tersimpan, error: errorSimpan } = await supabase
+        .from("anggota")
+        .insert(muatan)
+        .select("id");
+
+      if (errorSimpan || !tersimpan || tersimpan.length === 0) {
+        throw new Error(
+          `Gagal menambahkan anggota komisi: ${errorSimpan?.message ?? "tidak ada baris tersimpan"}`,
+          { cause: errorSimpan },
+        );
+      }
+    }
+
+    for (const pathLama of kandidatHapusPath) {
+      if (pathDipakai.has(pathLama)) {
+        continue;
+      }
+      const terhapus = await hapusBerkasFotoAman(supabase, pathLama);
+      if (!terhapus) {
+        gagalHapusBerkasLama = true;
+      }
+    }
+
+    await rapikanKelompokKomisiAman(supabase, komisiValid);
+    for (const tujuan of komisiTujuanLain) {
+      await rapikanKelompokKomisiAman(supabase, tujuan);
+    }
+  } catch (error) {
+    unstable_rethrow(error);
+    return {
+      errorUmum: PESAN_GALAT_UMUM,
+      kunciUlang: kunciBerikutnya,
+    };
+  }
+
+  updateTag(TAG_CACHE_ANGGOTA);
+  redirect(
+    gagalHapusBerkasLama
+      ? `/admin/anggota?pesan=komisi-diperbarui&komisi=${komisiValid}&peringatan=berkas-lama`
+      : `/admin/anggota?pesan=komisi-diperbarui&komisi=${komisiValid}`,
+  );
 }

@@ -608,6 +608,20 @@ html[data-intro-beranda="siap"]:not(:has([data-intro-buram])) body::after {
     padding: 0.25rem 0 0.25rem 1.25rem;
     color: var(--color-on-surface-variant);
   }
+
+  .admin-konten-masuk {
+    animation: admin-konten-naik 320ms var(--ease-clearday) backwards;
+  }
+
+  .admin-drawer-masuk {
+    animation: admin-drawer-geser 260ms var(--ease-clearday) both;
+  }
+
+  .admin-tooltip-muncul {
+    transition:
+      opacity 160ms var(--ease-clearday),
+      transform 160ms var(--ease-clearday);
+  }
 }
 
 @keyframes menu-sheet-in {
@@ -748,6 +762,28 @@ html[data-intro-beranda="siap"]:not(:has([data-intro-buram])) body::after {
   }
 }
 
+@keyframes admin-konten-naik {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes admin-drawer-geser {
+  from {
+    opacity: 0;
+    transform: translate3d(-16px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;
@@ -769,7 +805,10 @@ html[data-intro-beranda="siap"]:not(:has([data-intro-buram])) body::after {
   .tab-panel-masuk,
   .transisi-rute-aktif .clearday-sky-panel > .relative.z-10,
   .transisi-rute-aktif .clearday-sky-panel ~ *,
-  .ungkap-gulir {
+  .ungkap-gulir,
+  .admin-konten-masuk,
+  .admin-drawer-masuk,
+  .admin-tooltip-muncul {
     animation: none !important;
     opacity: 1 !important;
     transform: none !important;

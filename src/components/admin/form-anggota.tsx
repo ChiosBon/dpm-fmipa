@@ -502,11 +502,6 @@ export function FormAnggota({ mode, action, dataAwal }: FormAnggotaProps) {
             ) : null}
           </div>
 
-          <p className="rounded-md border border-hairline bg-surface px-space-base py-space-md text-caption text-on-surface-variant">
-            Urutan anggota komisi diatur lewat tombol Naik dan Turun di halaman
-            daftar.
-          </p>
-
           <div className="flex flex-col gap-space-sm border-t border-hairline pt-space-lg sm:flex-row sm:items-center">
             <button
               type="submit"

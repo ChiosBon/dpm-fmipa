@@ -45,8 +45,11 @@ export function DaftarProdukHukumAdmin({ item }: DaftarProdukHukumAdminProps) {
         const teksJenis = labelJenis(dokumen.jenis);
 
         return (
-          <li key={dokumen.id} className="min-w-0">
-            <article className="flex flex-col gap-space-base rounded-lg border border-hairline bg-surface-card p-space-base sm:p-space-lg md:flex-row md:items-center md:justify-between md:gap-space-xl">
+          <li
+            key={dokumen.id}
+            className="group min-w-0 rounded-xl bg-surface-tray p-1.5 transition-colors duration-150 ease-clearday hover:bg-[#e6eefb] motion-reduce:transition-none"
+          >
+            <article className="flex flex-col gap-space-base rounded-lg border border-hairline bg-surface-card p-space-base transition-colors duration-150 ease-clearday group-hover:border-hairline-strong sm:p-space-lg md:flex-row md:items-center md:justify-between md:gap-space-xl motion-reduce:transition-none">
               <div className="min-w-0 flex-1">
                 <div className="flex flex-wrap items-center gap-x-space-sm gap-y-1.5">
                   <span className="inline-flex h-7 items-center rounded-pill bg-tint px-3 text-caption font-medium text-primary">
