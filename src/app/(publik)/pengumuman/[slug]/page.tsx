@@ -173,7 +173,7 @@ function PesanGagalDetail() {
         <div className="mx-auto w-full max-w-[840px] px-space-base sm:px-space-lg">
           <Link
             href="/pengumuman"
-            className="group inline-flex min-h-11 items-center gap-2 rounded-pill bg-white px-4 text-label font-semibold text-[#0e3a9c] shadow-xs transition-colors duration-150 ease-clearday hover:bg-[#edf4ff] motion-reduce:transition-none"
+            className="group inline-flex min-h-11 items-center gap-2 rounded-pill bg-white px-4 text-label font-semibold text-[#0e3a9c] shadow-xs transition-colors duration-150 ease-clearday hover:bg-[#edf4ff] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white motion-reduce:transition-none"
           >
             <IkonPanahKiri />
             <span>Kembali ke Pengumuman</span>
@@ -271,7 +271,7 @@ async function KontenDetailPengumuman({
         <div className="relative z-10 mx-auto w-full max-w-[840px] px-space-base sm:px-space-lg">
           <Link
             href="/pengumuman"
-            className="group inline-flex min-h-11 items-center gap-2 rounded-pill bg-white px-4 text-label font-semibold text-[#0e3a9c] shadow-xs transition-colors duration-150 ease-clearday hover:bg-[#edf4ff] motion-reduce:transition-none"
+            className="group inline-flex min-h-11 items-center gap-2 rounded-pill bg-white px-4 text-label font-semibold text-[#0e3a9c] shadow-xs transition-colors duration-150 ease-clearday hover:bg-[#edf4ff] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white motion-reduce:transition-none"
           >
             <IkonPanahKiri />
             <span>Kembali ke Pengumuman</span>
@@ -280,7 +280,7 @@ async function KontenDetailPengumuman({
           <div className="mt-space-lg flex flex-wrap items-center gap-2.5">
             <time
               dateTime={tanggal.dateTime}
-              className="inline-flex items-center rounded-pill bg-sky-glass px-3.5 py-1 text-[13px] font-medium text-on-sky"
+              className="inline-flex items-center rounded-pill bg-sky-glass px-3.5 py-1 text-[13px] font-medium tabular-nums lining-nums text-on-sky"
             >
               {tanggal.teks}
             </time>
@@ -318,16 +318,15 @@ async function KontenDetailPengumuman({
             />
 
             <footer className="mt-space-xxl flex flex-col items-start justify-between gap-space-base border-t border-hairline pt-space-xl sm:flex-row sm:items-center">
-              <p className="text-[13.5px] font-medium text-[#475569]">
+              <p className="text-[13.5px] font-medium tabular-nums lining-nums text-on-surface-variant">
                 Diterbitkan pada {tanggal.teks}
               </p>
 
               <Link
                 href="/pengumuman"
-                className="group inline-flex min-h-12 items-center justify-center gap-2 rounded-pill border border-[#c7d9f5] bg-surface-card px-6 text-button text-[#0e3a9c] transition-colors duration-150 ease-clearday hover:bg-[#eef5ff] active:bg-tint motion-reduce:transition-none"
+                className="inline-flex min-h-12 items-center justify-center rounded-pill border border-[#c7d9f5] bg-surface-card px-6 text-button text-[#0e3a9c] transition-colors duration-150 ease-clearday hover:bg-[#eef5ff] active:bg-tint motion-reduce:transition-none"
               >
-                <IkonPanahKiri />
-                <span>Kembali ke Pengumuman</span>
+                Kembali ke Pengumuman
               </Link>
             </footer>
           </div>

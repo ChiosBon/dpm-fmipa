@@ -53,8 +53,8 @@ function KerangkaProdukHukum() {
       <span className="sr-only">Memuat daftar produk hukum...</span>
       <div aria-hidden="true">
         <div className="relative z-20 -mt-10 mb-space-xl md:-mt-12 md:mb-space-xxl">
-          <div className="rounded-[28px] bg-white/45 p-1.5 shadow-float ring-1 ring-white/60 backdrop-blur-md">
-            <div className="rounded-[22px] border border-[#dce8fb] bg-surface-card p-4 sm:p-5 lg:p-6">
+          <div className="rounded-xl bg-white/45 p-2 shadow-float ring-1 ring-white/60 backdrop-blur-md">
+            <div className="rounded-lg border border-[#dce8fb] bg-surface-card p-4 sm:p-5 lg:p-6">
               <div className="grid grid-cols-1 gap-space-md sm:grid-cols-2 lg:grid-cols-[minmax(0,1fr)_188px_auto] lg:items-end">
                 <div className="sm:col-span-2 lg:col-span-1">
                   <div className="mb-space-sm h-4 w-36 rounded-xs bg-surface-tray motion-safe:animate-pulse" />
@@ -116,9 +116,9 @@ function PesanGagalProdukHukum() {
   return (
     <div
       role="alert"
-      className="relative z-20 mx-auto -mt-10 max-w-[560px] rounded-[28px] bg-white/45 p-2 shadow-float ring-1 ring-white/60 backdrop-blur-md md:-mt-12"
+      className="relative z-20 mx-auto -mt-10 max-w-[560px] rounded-xl bg-white/45 p-2 shadow-float ring-1 ring-white/60 backdrop-blur-md md:-mt-12"
     >
-      <div className="flex flex-col items-center gap-space-sm rounded-[22px] border border-error/25 bg-error-container px-space-lg py-space-xl text-center">
+      <div className="flex flex-col items-center gap-space-sm rounded-lg border border-error/25 bg-error-container px-space-lg py-space-xl text-center">
         <span
           aria-hidden="true"
           className="inline-flex h-10 w-10 items-center justify-center rounded-pill bg-surface-card text-error"
@@ -158,7 +158,7 @@ function PesanKosongTabel() {
         <p className="font-heading text-title-sm text-on-surface">
           Belum ada produk hukum yang dipublikasikan.
         </p>
-        <p className="mt-space-sm text-body text-[#475569]">
+        <p className="mt-space-sm text-body text-on-surface-variant">
           Dokumen peraturan, undang-undang, ketetapan, dan keputusan DPM FMIPA
           akan tampil di sini setelah ditambahkan.
         </p>
@@ -174,7 +174,7 @@ function PesanKosongFilter() {
         <p className="font-heading text-title-sm text-on-surface">
           Tidak ada dokumen yang cocok dengan pencarianmu.
         </p>
-        <p className="max-w-[42ch] text-body text-[#475569]">
+        <p className="max-w-[42ch] text-body text-on-surface-variant">
           Coba gunakan kata kunci lain, pilih semua jenis, atau atur ulang
           penyaringan untuk melihat seluruh arsip dokumen.
         </p>
@@ -270,7 +270,6 @@ export default function ProdukHukumPage({
 }) {
   return (
     <>
-      {/* Kepala halaman Clearday terang dengan motif geometris folio dan neraca legislasi */}
       <section
         aria-labelledby="judul-produk-hukum"
         className="clearday-sky-panel relative -mt-[76px] overflow-hidden pt-[112px] pb-[96px] text-on-sky md:-mt-[94px] md:pt-[136px] md:pb-[124px]"

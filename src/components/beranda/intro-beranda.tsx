@@ -230,10 +230,8 @@ export function IntroBeranda({ children }: IntroBerandaProps) {
       const p = Math.min(1, (waktuSekarang - waktuMulai) / DURASI_INTRO_MS);
 
       if (p <= 0.54) {
-        // Tahap 1: Latar Hero tetap buram sejak frame pertama di belakang sorotan DPM FMIPA.
         aturBuram(1, 18);
       } else {
-        // Tahap 2: Latar perlahan kembali jernih seiring tajuk DPM FMIPA mendarat ke Hero.
         const uJernih = easeInOutSine(Math.min(1, (p - 0.54) / 0.44));
         aturBuram(1 - uJernih, (1 - uJernih) * 18);
       }
@@ -253,7 +251,6 @@ export function IntroBeranda({ children }: IntroBerandaProps) {
           sorotan.style.transform = "translate3d(0, 0px, 0) scale(1.05)";
           garis.style.transform = `scaleX(${easeInOutCubic(uGaris).toFixed(4)})`;
         } else {
-          // Tajuk tetap utuh dan meluncur langsung ke posisi utama Hero.
           const uMendarat = easeInOutCubic(Math.min(1, (p - 0.52) / 0.44));
           sorotan.style.opacity = "1";
           sorotan.style.transform = `translate3d(${lerp(0, deltaXSorotan, uMendarat).toFixed(2)}px, ${lerp(0, deltaYSorotan, uMendarat).toFixed(2)}px, 0) scale(${lerp(1.05, 1, uMendarat).toFixed(4)})`;
@@ -323,7 +320,7 @@ export function IntroBeranda({ children }: IntroBerandaProps) {
           <button
             type="button"
             onClick={() => selesaikanIntro(true)}
-            className="fixed right-4 bottom-4 z-[60] inline-flex min-h-11 items-center gap-2.5 overflow-hidden rounded-pill bg-[#0b1220]/90 px-5 py-2.5 text-[13.5px] font-medium text-white shadow-[0_14px_32px_-12px_rgba(11,18,32,0.45)] backdrop-blur-sm transition-colors duration-150 ease-clearday hover:bg-[#1b2740] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:right-6 sm:bottom-6"
+            className="fixed right-4 bottom-4 z-[60] inline-flex min-h-11 items-center gap-2.5 overflow-hidden rounded-pill bg-[#0b1220]/90 px-5 py-2.5 text-[13.5px] font-medium text-white shadow-[0_14px_32px_-12px_rgba(11,18,32,0.45)] backdrop-blur-sm transition-colors duration-150 ease-clearday hover:bg-[#1b2740] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:right-6 sm:bottom-6"
           >
             <span>Lewati intro</span>
             <span

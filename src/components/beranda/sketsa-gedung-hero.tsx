@@ -8,7 +8,6 @@ function BaySayap({ daftarX }: { daftarX: readonly number[] }) {
     <>
       {daftarX.map((x) => (
         <g key={x}>
-          {/* Kolom tipis antar-ruang */}
           <rect
             x={x - 10}
             y="264"
@@ -18,7 +17,6 @@ function BaySayap({ daftarX }: { daftarX: readonly number[] }) {
             stroke="rgba(255,255,255,0.42)"
             strokeWidth="1.25"
           />
-          {/* Kisi atas */}
           <rect
             x={x + 6}
             y="249"
@@ -29,7 +27,6 @@ function BaySayap({ daftarX }: { daftarX: readonly number[] }) {
             stroke="rgba(255,255,255,0.3)"
             strokeWidth="1.1"
           />
-          {/* Bingkai jendela utama */}
           <rect
             x={x + 6}
             y="276"
@@ -73,7 +70,6 @@ export function SketsaGedungHero() {
       strokeLinecap="round"
       strokeLinejoin="round"
     >
-      {/* Sayap Kiri Bangunan */}
       <g>
         <polygon
           points="178,236 226,188 558,188 558,236"
@@ -118,7 +114,6 @@ export function SketsaGedungHero() {
         <BaySayap daftarX={BAY_SAYAP_KIRI} />
       </g>
 
-      {/* Sayap Kanan Bangunan */}
       <g>
         <polygon
           points="882,236 882,188 1214,188 1262,236"
@@ -163,9 +158,7 @@ export function SketsaGedungHero() {
         <BaySayap daftarX={BAY_SAYAP_KANAN} />
       </g>
 
-      {/* Pendopo / Atap Segitiga Utama Tengah */}
       <g>
-        {/* Atap luar segitiga */}
         <polygon
           points="538,224 720,74 902,224"
           fill="rgba(255,255,255,0.09)"
@@ -178,7 +171,6 @@ export function SketsaGedungHero() {
           stroke="rgba(255,255,255,0.44)"
           strokeWidth="1.3"
         />
-        {/* Segitiga rangka kaca dalam */}
         <polygon
           points="612,216 720,126 828,216"
           fill="rgba(255,255,255,0.07)"
@@ -208,7 +200,6 @@ export function SketsaGedungHero() {
           );
         })}
 
-        {/* Puncak ornamen atap */}
         <line
           x1="720"
           y1="62"
@@ -218,7 +209,6 @@ export function SketsaGedungHero() {
           strokeWidth="1.8"
         />
 
-        {/* Lisplang & kanopi teras tengah */}
         <rect
           x="552"
           y="224"
@@ -244,7 +234,6 @@ export function SketsaGedungHero() {
           strokeWidth="1.25"
         />
 
-        {/* Dinding belakang serambi */}
         <rect
           x="570"
           y="270"
@@ -255,7 +244,6 @@ export function SketsaGedungHero() {
           strokeWidth="1.35"
         />
 
-        {/* Pintu masuk utama tengah */}
         <rect
           x="690"
           y="292"
@@ -282,7 +270,6 @@ export function SketsaGedungHero() {
           strokeWidth="1.1"
         />
 
-        {/* Jendela samping pintu */}
         {[642, 782].map((jx) => (
           <rect
             key={jx}
@@ -296,7 +283,6 @@ export function SketsaGedungHero() {
           />
         ))}
 
-        {/* Kolom utama pendopo */}
         {PILAR_PENDOPO.map((px) => (
           <g key={px}>
             <rect
@@ -319,7 +305,6 @@ export function SketsaGedungHero() {
           </g>
         ))}
 
-        {/* Undakan tangga & lantai teras */}
         <rect
           x="556"
           y="372"
@@ -348,9 +333,7 @@ export function SketsaGedungHero() {
         />
       </g>
 
-      {/* Tugu Lampu / Air Mancur Landmark di Sisi Kiri-Tengah */}
       <g>
-        {/* Puncak cabang tiga */}
         <path
           d="M 382 140 Q 396 164 415 166 Q 434 164 448 140"
           stroke="rgba(255,255,255,0.62)"
@@ -386,7 +369,6 @@ export function SketsaGedungHero() {
           strokeWidth="1.2"
         />
 
-        {/* Batang obelisk vertikal */}
         <polygon
           points="411,166 419,166 423,322 407,322"
           fill="rgba(255,255,255,0.1)"
@@ -402,7 +384,6 @@ export function SketsaGedungHero() {
           strokeWidth="1.1"
         />
 
-        {/* Dudukan bertingkat */}
         <rect
           x="398"
           y="322"
@@ -435,7 +416,6 @@ export function SketsaGedungHero() {
         />
       </g>
 
-      {/* Pohon Besar Sisi Kiri */}
       <g>
         <path
           d="M 88 416 L 88 286 M 96 416 L 96 292 M 88 312 L 58 268 M 96 300 L 136 254"
@@ -455,7 +435,6 @@ export function SketsaGedungHero() {
         />
       </g>
 
-      {/* Semak Depan Kiri dekat Tugu */}
       <g>
         <path
           d="M 152 396 C 148 364 176 342 204 354 C 214 328 252 326 268 350 C 296 340 330 360 326 392 Z"
@@ -471,9 +450,7 @@ export function SketsaGedungHero() {
         />
       </g>
 
-      {/* Pepohonan & Semak Sisi Kanan */}
       <g>
-        {/* Pohon ramping tengah-kanan */}
         <path
           d="M 1296 416 L 1296 266"
           stroke="rgba(255,255,255,0.4)"
@@ -485,14 +462,12 @@ export function SketsaGedungHero() {
           stroke="rgba(255,255,255,0.52)"
           strokeWidth="1.55"
         />
-        {/* Kanopi besar tepi kanan */}
         <path
           d="M 1348 340 C 1344 294 1374 252 1412 254 C 1424 218 1456 204 1476 226 L 1476 396 L 1364 396 C 1342 380 1338 356 1348 340 Z"
           fill="rgba(255,255,255,0.07)"
           stroke="rgba(255,255,255,0.48)"
           strokeWidth="1.5"
         />
-        {/* Semak depan kanan */}
         <path
           d="M 1118 398 C 1116 372 1142 356 1166 368 C 1180 342 1220 344 1234 368 C 1258 358 1288 376 1286 402 Z"
           fill="rgba(255,255,255,0.08)"

@@ -48,7 +48,8 @@ export function LogoDpm({
       width={cfg.px}
       height={cfg.px}
       sizes={cfg.sizes}
-      priority={prioritas}
+      loading={prioritas ? "eager" : undefined}
+      fetchPriority={prioritas ? "high" : undefined}
       className={cfg.kelasGambar}
     />
   );

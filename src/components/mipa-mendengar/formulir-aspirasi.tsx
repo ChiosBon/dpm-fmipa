@@ -116,19 +116,19 @@ const KELAS_URGENSI: Record<
   { lencana: string; ringkasan: string }
 > = {
   "Sangat mendesak": {
-    lencana: "bg-[#fef3f2] text-[#b42318]",
+    lencana: "bg-error-container text-error",
     ringkasan: "Perlu ditangani segera",
   },
   Penting: {
-    lencana: "bg-[#fff7ed] text-[#9a3412]",
+    lencana: "bg-primary text-on-primary",
     ringkasan: "Prioritas pembahasan dekat",
   },
   "Cukup penting": {
-    lencana: "bg-[#dcebfd] text-[#0e3a9c]",
+    lencana: "bg-tint text-primary",
     ringkasan: "Perlu dikaji dan dijadwalkan",
   },
   "Tidak mendesak": {
-    lencana: "bg-[#eef2f8] text-[#334155]",
+    lencana: "bg-surface-tray text-on-surface-variant",
     ringkasan: "Masukan jangka menengah",
   },
 };
@@ -143,13 +143,37 @@ function formatUkuranBerkas(byte: number): string {
   return `${(byte / (1024 * 1024)).toFixed(2)} MB`;
 }
 
+function IkonGalatKecil() {
+  return (
+    <svg
+      width="16"
+      height="16"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.75"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      className="mt-0.5 shrink-0"
+    >
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 8v4.5M12 16h.01" />
+    </svg>
+  );
+}
+
 function PesanGalatField({ id, pesan }: { id: string; pesan?: string }) {
   if (!pesan) {
     return null;
   }
   return (
-    <p id={id} className="mt-1.5 text-[13.5px] font-medium text-[#c5221f]">
-      {pesan}
+    <p
+      id={id}
+      className="mt-1.5 flex items-start gap-1.5 text-caption font-medium text-error"
+    >
+      <IkonGalatKecil />
+      <span>{pesan}</span>
     </p>
   );
 }
@@ -186,24 +210,6 @@ function IkonPanahKanan() {
       aria-hidden="true"
     >
       <path d="M3.5 8h9M8.75 4.25 12.5 8l-3.75 3.75" />
-    </svg>
-  );
-}
-
-function IkonPanahKiri() {
-  return (
-    <svg
-      width="16"
-      height="16"
-      viewBox="0 0 16 16"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <path d="M12.5 8H3.5M7.25 4.25 3.5 8l3.75 3.75" />
     </svg>
   );
 }
@@ -525,13 +531,13 @@ export function FormulirAspirasi({
 
   if (sukses) {
     return (
-      <div className="rounded-[28px] bg-white/45 p-2 shadow-float ring-1 ring-white/60 backdrop-blur-md">
+      <div className="rounded-xl bg-white/45 p-2 shadow-float ring-1 ring-white/60 backdrop-blur-md">
         <div
           ref={kartuSuksesRef}
           tabIndex={-1}
           role="status"
           aria-live="polite"
-          className="rounded-[22px] border border-[#b7e4c7] bg-surface-card p-7 text-center focus:outline-none sm:p-11"
+          className="rounded-lg border border-[#b7e4c7] bg-surface-card p-7 text-center sm:p-11"
         >
           <span className="inline-flex items-center gap-2 rounded-pill bg-[#dff5e4] px-4 py-1.5 text-[13px] font-semibold text-[#176b39]">
             <IkonCentang />
@@ -542,7 +548,7 @@ export function FormulirAspirasi({
             Terima kasih atas aspirasinya
           </h2>
 
-          <p className="mx-auto mt-3 max-w-[52ch] text-body text-[#475569]">
+          <p className="mx-auto mt-3 max-w-[52ch] text-body text-on-surface-variant">
             Aspirasi dari{" "}
             <strong className="font-semibold text-on-surface">
               {sukses.namaOrganisasi}
@@ -553,7 +559,7 @@ export function FormulirAspirasi({
 
           <dl className="mx-auto mt-6 grid max-w-[520px] grid-cols-1 gap-3 rounded-[18px] border border-[#dce8fb] bg-[#f4f8ff] p-4 text-left sm:grid-cols-2">
             <div>
-              <dt className="text-[12px] font-medium text-[#475569]">
+              <dt className="text-[12px] font-medium text-on-surface-variant">
                 Kategori Aspirasi
               </dt>
               <dd className="mt-0.5 text-[14.5px] font-semibold text-on-surface">
@@ -561,7 +567,7 @@ export function FormulirAspirasi({
               </dd>
             </div>
             <div>
-              <dt className="text-[12px] font-medium text-[#475569]">
+              <dt className="text-[12px] font-medium text-on-surface-variant">
                 Periode Rekap
               </dt>
               <dd className="mt-0.5 text-[14.5px] font-semibold tabular-nums lining-nums text-[#0e3a9c]">
@@ -595,14 +601,13 @@ export function FormulirAspirasi({
   return (
     <div
       ref={wadahFormRef}
-      className="scroll-mt-28 rounded-[28px] bg-white/45 p-2 shadow-float ring-1 ring-white/60 backdrop-blur-md"
+      className="scroll-mt-28 rounded-xl bg-white/45 p-2 shadow-float ring-1 ring-white/60 backdrop-blur-md"
     >
       <form
         noValidate
         onSubmit={tanganiSubmit}
-        className="rounded-[22px] border border-[#dce8fb] bg-surface-card p-5 sm:p-8 lg:p-9"
+        className="rounded-lg border border-[#dce8fb] bg-surface-card p-5 sm:p-8 lg:p-9"
       >
-        {/* Honeypot anti-bot tersembunyi */}
         <div aria-hidden="true" className="hidden">
           <label htmlFor="situs-web-aspirasi">Jangan isi kolom ini</label>
           <input
@@ -616,7 +621,6 @@ export function FormulirAspirasi({
           />
         </div>
 
-        {/* Bilah indikator 3 langkah yang lapang */}
         <div className="mb-7">
           <nav
             aria-label="Tahapan pengisian formulir"
@@ -639,7 +643,7 @@ export function FormulirAspirasi({
                       ? "border-primary bg-[#eef5ff] text-[#0e3a9c]"
                       : selesai
                         ? "border-[#b7e4c7] bg-[#f4fbf6] text-[#176b39] hover:bg-[#eaf8ef]"
-                        : "border-hairline bg-surface text-[#475569] hover:bg-surface-tray"
+                        : "border-hairline bg-surface text-on-surface-variant hover:bg-surface-tray"
                   }`}
                 >
                   <span
@@ -648,7 +652,7 @@ export function FormulirAspirasi({
                         ? "bg-primary text-on-primary"
                         : selesai
                           ? "bg-[#dff5e4] text-[#176b39]"
-                          : "bg-surface-tray text-[#475569]"
+                          : "bg-surface-tray text-on-surface-variant"
                     }`}
                   >
                     {selesai ? <IkonCentang /> : item.nomor}
@@ -677,11 +681,11 @@ export function FormulirAspirasi({
             <h2 className="font-heading text-[23px] leading-[1.22] font-semibold tracking-[-0.02em] text-on-surface sm:text-[26px]">
               {infoLangkahAktif.judul}
             </h2>
-            <p className="mt-1 text-[14.5px] text-[#475569]">
+            <p className="mt-1 text-[14.5px] text-on-surface-variant">
               {infoLangkahAktif.keterangan}
             </p>
           </div>
-          <p className="shrink-0 text-[13px] font-medium text-[#475569]">
+          <p className="shrink-0 text-[13px] font-medium text-on-surface-variant">
             <span className="font-semibold text-[#c5221f]">*</span> Wajib diisi
           </p>
         </div>
@@ -691,9 +695,12 @@ export function FormulirAspirasi({
             ref={ringkasanGalatRef}
             tabIndex={-1}
             role="alert"
-            className="mb-7 rounded-[16px] border border-[#fecdca] bg-[#fef3f2] px-5 py-4 text-[#b42318] focus:outline-none"
+            className="mb-7 rounded-[16px] border border-error/25 bg-error-container px-5 py-4 text-error focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-error"
           >
-            <p className="text-[14.5px] font-semibold">{pesanUmum}</p>
+            <div className="flex items-start gap-2">
+              <IkonGalatKecil />
+              <p className="text-[14.5px] font-semibold">{pesanUmum}</p>
+            </div>
             {kodeUmum === "BELUM_DIKONFIGURASI" && tautanCadanganGform ? (
               <div className="mt-3">
                 <a
@@ -709,7 +716,6 @@ export function FormulirAspirasi({
           </div>
         ) : null}
 
-        {/* Langkah 1: Identitas Organisasi */}
         {langkah === 1 ? (
           <div key="langkah-1" className="tab-panel-masuk space-y-6">
             <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
@@ -739,7 +745,7 @@ export function FormulirAspirasi({
                   }
                   className={`h-12 w-full rounded-[14px] border bg-surface-card px-4 text-body text-on-surface placeholder:text-[#5a6475] transition-colors duration-150 ease-clearday focus-visible:border-2 focus-visible:border-primary motion-reduce:transition-none ${
                     galatField.namaOrganisasi
-                      ? "border-[#c5221f]"
+                      ? "border-2 border-error"
                       : "border-[#b9cae3] hover:border-on-surface"
                   }`}
                 />
@@ -776,7 +782,7 @@ export function FormulirAspirasi({
                   }
                   className={`h-12 w-full rounded-[14px] border bg-surface-card px-4 text-body text-on-surface placeholder:text-[#5a6475] transition-colors duration-150 ease-clearday focus-visible:border-2 focus-visible:border-primary motion-reduce:transition-none ${
                     galatField.namaPerwakilan
-                      ? "border-[#c5221f]"
+                      ? "border-2 border-error"
                       : "border-[#b9cae3] hover:border-on-surface"
                   }`}
                 />
@@ -804,7 +810,7 @@ export function FormulirAspirasi({
                   return (
                     <label
                       key={opsi}
-                      className={`flex min-h-14 cursor-pointer items-center gap-3 rounded-[14px] border px-4 py-3 text-[15px] font-medium transition-colors duration-150 ease-clearday motion-reduce:transition-none ${
+                      className={`flex min-h-14 cursor-pointer items-center gap-3 rounded-[14px] border px-4 py-3 text-[15px] font-medium transition-colors duration-150 ease-clearday has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-primary motion-reduce:transition-none ${
                         terpilih
                           ? "border-primary bg-[#eef5ff] text-[#0e3a9c] ring-1 ring-primary"
                           : "border-[#c7d9f5] bg-surface-card text-on-surface hover:bg-surface-tray"
@@ -831,7 +837,6 @@ export function FormulirAspirasi({
           </div>
         ) : null}
 
-        {/* Langkah 2: Isi Aspirasi & Usulan */}
         {langkah === 2 ? (
           <div key="langkah-2" className="tab-panel-masuk space-y-6">
             <fieldset
@@ -850,7 +855,7 @@ export function FormulirAspirasi({
                   return (
                     <label
                       key={opsi}
-                      className={`inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-pill border px-4 py-2 text-[14px] font-medium transition-colors duration-150 ease-clearday motion-reduce:transition-none ${
+                      className={`inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-pill border px-4 py-2 text-[14px] font-medium transition-colors duration-150 ease-clearday has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-primary motion-reduce:transition-none ${
                         terpilih
                           ? "border-primary bg-primary text-on-primary shadow-[0_8px_18px_-6px_rgba(18,87,227,0.34)]"
                           : "border-[#c7d9f5] bg-surface-card text-on-surface hover:bg-surface-tray"
@@ -899,7 +904,7 @@ export function FormulirAspirasi({
                     }
                     className={`h-12 w-full rounded-[14px] border bg-surface-card px-4 text-body text-on-surface placeholder:text-[#5a6475] transition-colors duration-150 ease-clearday focus-visible:border-2 focus-visible:border-primary motion-reduce:transition-none ${
                       galatField.kategoriLainnya
-                        ? "border-[#c5221f]"
+                        ? "border-2 border-error"
                         : "border-[#b9cae3] hover:border-on-surface"
                     }`}
                   />
@@ -941,7 +946,7 @@ export function FormulirAspirasi({
                 }
                 className={`w-full rounded-[14px] border bg-surface-card px-4 py-3 text-body leading-[1.6] text-on-surface placeholder:text-[#5a6475] transition-colors duration-150 ease-clearday focus-visible:border-2 focus-visible:border-primary motion-reduce:transition-none ${
                   galatField.isiAspirasi
-                    ? "border-[#c5221f]"
+                    ? "border-2 border-error"
                     : "border-[#b9cae3] hover:border-on-surface"
                 }`}
               />
@@ -984,7 +989,7 @@ export function FormulirAspirasi({
                   }
                   className={`w-full rounded-[14px] border bg-surface-card px-4 py-3 text-body leading-[1.6] text-on-surface placeholder:text-[#5a6475] transition-colors duration-150 ease-clearday focus-visible:border-2 focus-visible:border-primary motion-reduce:transition-none ${
                     galatField.latarBelakang
-                      ? "border-[#c5221f]"
+                      ? "border-2 border-error"
                       : "border-[#b9cae3] hover:border-on-surface"
                   }`}
                 />
@@ -1026,7 +1031,7 @@ export function FormulirAspirasi({
                   }
                   className={`w-full rounded-[14px] border bg-surface-card px-4 py-3 text-body leading-[1.6] text-on-surface placeholder:text-[#5a6475] transition-colors duration-150 ease-clearday focus-visible:border-2 focus-visible:border-primary motion-reduce:transition-none ${
                     galatField.solusiHarapan
-                      ? "border-[#c5221f]"
+                      ? "border-2 border-error"
                       : "border-[#b9cae3] hover:border-on-surface"
                   }`}
                 />
@@ -1054,7 +1059,7 @@ export function FormulirAspirasi({
                   return (
                     <label
                       key={opsi}
-                      className={`flex min-h-14 cursor-pointer items-start gap-3 rounded-[14px] border px-4 py-3 transition-colors duration-150 ease-clearday motion-reduce:transition-none ${
+                      className={`flex min-h-14 cursor-pointer items-start gap-3 rounded-[14px] border px-4 py-3 transition-colors duration-150 ease-clearday has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-primary motion-reduce:transition-none ${
                         terpilih
                           ? "border-primary bg-[#eef5ff] ring-1 ring-primary"
                           : "border-[#c7d9f5] bg-surface-card hover:bg-surface-tray"
@@ -1074,7 +1079,7 @@ export function FormulirAspirasi({
                         >
                           {opsi}
                         </span>
-                        <span className="mt-1 block text-[13px] text-[#475569]">
+                        <span className="mt-1 block text-[13px] text-on-surface-variant">
                           {gaya.ringkasan}
                         </span>
                       </span>
@@ -1090,7 +1095,6 @@ export function FormulirAspirasi({
           </div>
         ) : null}
 
-        {/* Langkah 3: Bukti Pendukung, Tindak Lanjut & Ringkasan */}
         {langkah === 3 ? (
           <div key="langkah-3" className="tab-panel-masuk space-y-6">
             <fieldset
@@ -1109,7 +1113,7 @@ export function FormulirAspirasi({
                   return (
                     <label
                       key={opsi}
-                      className={`flex min-h-12 cursor-pointer items-center gap-3 rounded-[14px] border px-4 py-3 text-[15px] font-medium transition-colors duration-150 ease-clearday motion-reduce:transition-none ${
+                      className={`flex min-h-12 cursor-pointer items-center gap-3 rounded-[14px] border px-4 py-3 text-[15px] font-medium transition-colors duration-150 ease-clearday has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-primary motion-reduce:transition-none ${
                         terpilih
                           ? "border-primary bg-[#eef5ff] text-[#0e3a9c] ring-1 ring-primary"
                           : "border-[#c7d9f5] bg-surface-card text-on-surface hover:bg-surface-tray"
@@ -1146,7 +1150,7 @@ export function FormulirAspirasi({
                   >
                     Lampirkan bukti atau dokumen pendukung
                   </label>
-                  <p className="mb-3 text-[13px] text-[#475569]">
+                  <p className="mb-3 text-[13px] text-on-surface-variant">
                     1 berkas (PDF, JPG, PNG, WebP, atau DOCX), maksimal 3 MB.
                   </p>
 
@@ -1209,13 +1213,13 @@ export function FormulirAspirasi({
                     }
                     className={`h-12 w-full rounded-[14px] border bg-surface-card px-4 text-body text-on-surface placeholder:text-[#5a6475] transition-colors duration-150 ease-clearday focus-visible:border-2 focus-visible:border-primary motion-reduce:transition-none ${
                       galatField.tautanBukti
-                        ? "border-[#c5221f]"
+                        ? "border-2 border-error"
                         : "border-[#b9cae3] hover:border-on-surface"
                     }`}
                   />
                   <p
                     id="bantuan-tautan-bukti"
-                    className="mt-1.5 text-[12.5px] text-[#475569]"
+                    className="mt-1.5 text-[12.5px] text-on-surface-variant"
                   >
                     Gunakan tautan Google Drive jika berkas lebih dari 3 MB atau
                     berjumlah lebih dari satu.
@@ -1247,7 +1251,7 @@ export function FormulirAspirasi({
                     return (
                       <label
                         key={opsi}
-                        className={`flex min-h-12 cursor-pointer items-center gap-2 rounded-[14px] border px-3.5 py-2.5 text-[14px] font-medium transition-colors duration-150 ease-clearday motion-reduce:transition-none ${
+                        className={`flex min-h-12 cursor-pointer items-center gap-2 rounded-[14px] border px-3.5 py-2.5 text-[14px] font-medium transition-colors duration-150 ease-clearday has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-primary motion-reduce:transition-none ${
                           terpilih
                             ? "border-primary bg-[#eef5ff] text-[#0e3a9c] ring-1 ring-primary"
                             : "border-[#c7d9f5] bg-surface-card text-on-surface hover:bg-surface-tray"
@@ -1290,7 +1294,7 @@ export function FormulirAspirasi({
                     return (
                       <label
                         key={opsi}
-                        className={`flex min-h-12 cursor-pointer items-center gap-2 rounded-[14px] border px-3.5 py-2.5 text-[14px] font-medium transition-colors duration-150 ease-clearday motion-reduce:transition-none ${
+                        className={`flex min-h-12 cursor-pointer items-center gap-2 rounded-[14px] border px-3.5 py-2.5 text-[14px] font-medium transition-colors duration-150 ease-clearday has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-primary motion-reduce:transition-none ${
                           terpilih
                             ? "border-primary bg-[#eef5ff] text-[#0e3a9c] ring-1 ring-primary"
                             : "border-[#c7d9f5] bg-surface-card text-on-surface hover:bg-surface-tray"
@@ -1348,7 +1352,7 @@ export function FormulirAspirasi({
                   }
                   className={`h-12 w-full rounded-[14px] border bg-surface-card px-4 text-body text-on-surface placeholder:text-[#5a6475] transition-colors duration-150 ease-clearday focus-visible:border-2 focus-visible:border-primary motion-reduce:transition-none ${
                     galatField.kontakPerwakilan
-                      ? "border-[#c5221f]"
+                      ? "border-2 border-error"
                       : "border-[#b9cae3] hover:border-on-surface"
                   }`}
                 />
@@ -1390,7 +1394,7 @@ export function FormulirAspirasi({
                 }
                 className={`w-full rounded-[14px] border bg-surface-card px-4 py-3 text-body leading-[1.6] text-on-surface placeholder:text-[#5a6475] transition-colors duration-150 ease-clearday focus-visible:border-2 focus-visible:border-primary motion-reduce:transition-none ${
                   galatField.catatanTambahan
-                    ? "border-[#c5221f]"
+                    ? "border-2 border-error"
                     : "border-[#b9cae3] hover:border-on-surface"
                 }`}
               />
@@ -1406,25 +1410,25 @@ export function FormulirAspirasi({
               </p>
               <dl className="mt-2.5 grid grid-cols-1 gap-x-4 gap-y-2 text-[13.5px] sm:grid-cols-2">
                 <div>
-                  <dt className="text-[#475569]">Organisasi</dt>
+                  <dt className="text-on-surface-variant">Organisasi</dt>
                   <dd className="truncate font-semibold text-on-surface">
                     {form.namaOrganisasi || "-"}
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-[#475569]">Perwakilan</dt>
+                  <dt className="text-on-surface-variant">Perwakilan</dt>
                   <dd className="truncate font-semibold text-on-surface">
                     {form.namaPerwakilan || "-"}
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-[#475569]">Kategori</dt>
+                  <dt className="text-on-surface-variant">Kategori</dt>
                   <dd className="truncate font-semibold text-on-surface">
                     {kategoriRingkasan}
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-[#475569]">Tingkat Urgensi</dt>
+                  <dt className="text-on-surface-variant">Tingkat Urgensi</dt>
                   <dd className="font-semibold text-on-surface">
                     {form.tingkatUrgensi || "-"}
                   </dd>
@@ -1434,7 +1438,6 @@ export function FormulirAspirasi({
           </div>
         ) : null}
 
-        {/* Navigasi bawah formulir */}
         <div className="mt-8 flex flex-col-reverse items-stretch justify-between gap-3 border-t border-hairline pt-6 sm:flex-row sm:items-center">
           <div className="flex items-center">
             {langkah > 1 ? (
@@ -1443,13 +1446,12 @@ export function FormulirAspirasi({
                 onClick={() =>
                   periksaDanPindahLangkah((langkah - 1) as NomorLangkah)
                 }
-                className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-pill border border-[#c7d9f5] bg-surface-card px-5 text-button font-medium text-[#0e3a9c] transition-colors duration-150 ease-clearday hover:bg-[#eef5ff] motion-reduce:transition-none sm:w-auto"
+                className="inline-flex min-h-12 w-full items-center justify-center rounded-pill border border-[#c7d9f5] bg-surface-card px-5 text-button font-medium text-[#0e3a9c] transition-colors duration-150 ease-clearday hover:bg-[#eef5ff] motion-reduce:transition-none sm:w-auto"
               >
-                <IkonPanahKiri />
-                <span>Kembali</span>
+                Kembali
               </button>
             ) : (
-              <p className="text-[13px] font-medium tabular-nums lining-nums text-[#475569]">
+              <p className="text-[13px] font-medium tabular-nums lining-nums text-on-surface-variant">
                 Langkah {langkah} dari 3
               </p>
             )}

@@ -336,16 +336,16 @@ html[data-intro-beranda="siap"]:not(:has([data-intro-buram])) body::after {
     animation: tab-panel-masuk 260ms var(--ease-clearday) both;
   }
 
-  .transisi-halaman-masuk {
-    animation: halaman-masuk 420ms var(--ease-clearday);
+  .transisi-rute-aktif .clearday-sky-panel > .relative.z-10 {
+    animation: rute-kepala-masuk 380ms var(--ease-clearday) backwards;
   }
 
-  .transisi-halaman-pudar {
-    animation: halaman-pudar 360ms var(--ease-clearday);
+  .transisi-rute-aktif .clearday-sky-panel ~ * {
+    animation: rute-isi-masuk 440ms var(--ease-clearday) 45ms backwards;
   }
 
   .garis-pindah-halaman {
-    animation: garis-rute-sapu 520ms var(--ease-clearday) forwards;
+    animation: garis-rute-sapu 480ms var(--ease-clearday) forwards;
   }
 
   .ungkap-gulir {
@@ -711,10 +711,10 @@ html[data-intro-beranda="siap"]:not(:has([data-intro-buram])) body::after {
   }
 }
 
-@keyframes halaman-masuk {
+@keyframes rute-kepala-masuk {
   from {
     opacity: 0;
-    transform: translate3d(0, 12px, 0);
+    transform: translate3d(0, 10px, 0);
   }
   to {
     opacity: 1;
@@ -722,12 +722,14 @@ html[data-intro-beranda="siap"]:not(:has([data-intro-buram])) body::after {
   }
 }
 
-@keyframes halaman-pudar {
+@keyframes rute-isi-masuk {
   from {
-    opacity: 0.72;
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
   }
   to {
     opacity: 1;
+    transform: translate3d(0, 0, 0);
   }
 }
 
@@ -765,8 +767,8 @@ html[data-intro-beranda="siap"]:not(:has([data-intro-buram])) body::after {
   .hero-sorot-aspirasi,
   .hero-sketsa-masuk,
   .tab-panel-masuk,
-  .transisi-halaman-masuk,
-  .transisi-halaman-pudar,
+  .transisi-rute-aktif .clearday-sky-panel > .relative.z-10,
+  .transisi-rute-aktif .clearday-sky-panel ~ *,
   .ungkap-gulir {
     animation: none !important;
     opacity: 1 !important;

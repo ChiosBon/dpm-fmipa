@@ -13,8 +13,23 @@ export default function ErrorPage({
       aria-labelledby="judul-galat-halaman"
       className="mx-auto flex w-full max-w-container flex-col items-center px-space-base py-space-xxxl text-center sm:px-space-lg md:px-space-xl lg:py-space-section"
     >
-      <span className="inline-flex h-8 items-center rounded-pill bg-error-container px-3.5 font-sans text-label font-semibold text-error">
-        Terjadi kendala
+      <span className="inline-flex h-8 items-center gap-1.5 rounded-pill bg-error-container px-3.5 font-sans text-label font-semibold text-error">
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.75"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+          className="shrink-0"
+        >
+          <circle cx="12" cy="12" r="9" />
+          <path d="M12 8v4.5M12 16h.01" />
+        </svg>
+        <span>Terjadi kendala</span>
       </span>
 
       <h1

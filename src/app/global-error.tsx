@@ -11,7 +11,7 @@ export default function GlobalError({
       <body
         style={{
           margin: 0,
-          minHeight: "100vh",
+          minHeight: "100dvh",
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
@@ -32,7 +32,9 @@ export default function GlobalError({
           <title>Terjadi Kendala | DPM FMIPA</title>
           <p
             style={{
-              display: "inline-block",
+              display: "inline-flex",
+              alignItems: "center",
+              gap: "6px",
               margin: 0,
               padding: "6px 14px",
               borderRadius: "999px",
@@ -42,7 +44,22 @@ export default function GlobalError({
               fontWeight: 600,
             }}
           >
-            Terjadi kendala
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.75"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+              style={{ flexShrink: 0 }}
+            >
+              <circle cx="12" cy="12" r="9" />
+              <path d="M12 8v4.5M12 16h.01" />
+            </svg>
+            <span>Terjadi kendala</span>
           </p>
           <h1
             style={{

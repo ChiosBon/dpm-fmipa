@@ -196,7 +196,7 @@ function KartuAnggotaKomisi({
             {jabatanTeks}
           </p>
         ) : (
-          <p className="text-[13.5px] leading-[1.45] font-medium text-[#475569]">
+          <p className="text-[13.5px] leading-[1.45] font-medium text-on-surface-variant">
             {jabatanTeks}
           </p>
         )}
@@ -221,12 +221,12 @@ export function DaftarAnggota({ data }: { data: StrukturAnggotaParlemen }) {
 
   if (semuaKosong) {
     return (
-      <div className="relative z-20 mx-auto -mt-10 max-w-[560px] rounded-[28px] bg-white/45 p-2 shadow-float ring-1 ring-white/60 backdrop-blur-md md:-mt-12">
-        <div className="rounded-[22px] border border-[#dce8fb] bg-surface-card px-space-lg py-space-xl text-center">
+      <div className="relative z-20 mx-auto -mt-10 max-w-[560px] rounded-xl bg-white/45 p-2 shadow-float ring-1 ring-white/60 backdrop-blur-md md:-mt-12">
+        <div className="rounded-lg border border-[#dce8fb] bg-surface-card px-space-lg py-space-xl text-center">
           <p className="font-heading text-title-sm text-on-surface">
             Data anggota parlemen belum tersedia
           </p>
-          <p className="mt-space-sm text-body text-[#475569]">
+          <p className="mt-space-sm text-body text-on-surface-variant">
             Susunan pimpinan dan komisi akan ditampilkan di sini setelah data
             kepengurusan ditambahkan.
           </p>
@@ -347,10 +347,9 @@ export function DaftarAnggota({ data }: { data: StrukturAnggotaParlemen }) {
 
   return (
     <div>
-      {/* Bilah filter melayang di pertemuan lengkung langit Clearday */}
       <div className="relative z-20 -mt-10 mb-space-xl md:-mt-12 md:mb-space-xxl">
-        <div className="rounded-[26px] bg-white/45 p-1.5 shadow-float ring-1 ring-white/60 backdrop-blur-md">
-          <div className="flex flex-col gap-3 rounded-[20px] border border-[#dce8fb] bg-surface-card p-2.5 sm:p-3 lg:flex-row lg:items-center lg:justify-between">
+        <div className="rounded-xl bg-white/45 p-2 shadow-float ring-1 ring-white/60 backdrop-blur-md">
+          <div className="flex flex-col gap-3 rounded-lg border border-[#dce8fb] bg-surface-card p-2.5 sm:p-3 lg:flex-row lg:items-center lg:justify-between">
             <div
               role="group"
               aria-label="Filter bagian anggota parlemen"
@@ -377,7 +376,7 @@ export function DaftarAnggota({ data }: { data: StrukturAnggotaParlemen }) {
                       className={`inline-flex items-center justify-center rounded-pill px-1.5 py-0.5 text-[11px] font-semibold tabular-nums lining-nums ${
                         terpilih
                           ? "bg-white/20 text-white"
-                          : "bg-surface-tray text-[#475569]"
+                          : "bg-surface-tray text-on-surface-variant"
                       }`}
                     >
                       {jumlah}
@@ -387,13 +386,9 @@ export function DaftarAnggota({ data }: { data: StrukturAnggotaParlemen }) {
               })}
             </div>
 
-            <div className="flex items-center gap-2 px-2 text-[13px] font-medium text-[#475569] tabular-nums lining-nums">
-              <span
-                aria-hidden="true"
-                className="h-2 w-2 rounded-full bg-primary"
-              />
-              <span>{totalDitampilkan} anggota ditampilkan</span>
-            </div>
+            <p className="px-2 text-[13px] font-medium tabular-nums lining-nums text-on-surface-variant">
+              {totalDitampilkan} anggota ditampilkan
+            </p>
           </div>
         </div>
 
@@ -407,7 +402,6 @@ export function DaftarAnggota({ data }: { data: StrukturAnggotaParlemen }) {
         </p>
       </div>
 
-      {/* Bagian 1: Pimpinan Inti dalam komposisi podium presidium */}
       <section
         aria-labelledby="judul-pimpinan"
         hidden={!tampilPimpinan}
@@ -420,13 +414,9 @@ export function DaftarAnggota({ data }: { data: StrukturAnggotaParlemen }) {
         }
       >
         <div className="mb-space-lg md:mb-space-xl">
-          <span className="inline-flex items-center rounded-pill bg-tint px-3.5 py-1 text-[12px] font-semibold text-[#0e3a9c]">
-            Pimpinan Inti
-          </span>
-
           <h2
             id="judul-pimpinan"
-            className="mt-3 font-heading text-headline text-on-surface"
+            className="font-heading text-headline text-on-surface"
           >
             Pimpinan{" "}
             <span className="whitespace-nowrap text-primary">Parlemen</span>
@@ -441,7 +431,7 @@ export function DaftarAnggota({ data }: { data: StrukturAnggotaParlemen }) {
         {data.pimpinan.length === 0 ? (
           <div className="rounded-[26px] bg-surface-tray p-2">
             <div className="rounded-[20px] border border-hairline bg-surface-card px-space-lg py-space-xl text-center">
-              <p className="text-body text-[#475569]">
+              <p className="text-body text-on-surface-variant">
                 Belum ada data pimpinan untuk periode ini.
               </p>
             </div>
@@ -479,7 +469,6 @@ export function DaftarAnggota({ data }: { data: StrukturAnggotaParlemen }) {
         )}
       </section>
 
-      {/* Bagian 2: Komisi Parlemen dengan bingkai potret jajar genjang */}
       <section
         aria-labelledby="judul-komisi"
         hidden={!tampilBagianKomisi}
@@ -487,13 +476,9 @@ export function DaftarAnggota({ data }: { data: StrukturAnggotaParlemen }) {
       >
         <div className="mb-space-lg flex flex-col gap-space-base sm:flex-row sm:items-end sm:justify-between md:mb-space-xl">
           <div>
-            <span className="inline-flex items-center rounded-pill bg-tint px-3.5 py-1 text-[12px] font-semibold text-[#0e3a9c]">
-              Alat Kelengkapan
-            </span>
-
             <h2
               id="judul-komisi"
-              className="mt-3 font-heading text-headline text-on-surface"
+              className="font-heading text-headline text-on-surface"
             >
               Komisi{" "}
               <span className="whitespace-nowrap text-primary">Parlemen</span>
@@ -545,8 +530,8 @@ export function DaftarAnggota({ data }: { data: StrukturAnggotaParlemen }) {
                 className={tampil ? undefined : "hidden"}
               >
                 <UngkapGulir delayMs={Math.min(komisi.nomor - 1, 3) * 55}>
-                  <div className="rounded-[28px] bg-surface-tray p-1.5 sm:p-2">
-                <div className="overflow-hidden rounded-[22px] border border-hairline bg-surface-card">
+                  <div className="rounded-xl bg-surface-tray p-2">
+                <div className="overflow-hidden rounded-lg border border-hairline bg-surface-card">
                   <h3 className="m-0">
                     <button
                       ref={(el) => {
@@ -584,13 +569,13 @@ export function DaftarAnggota({ data }: { data: StrukturAnggotaParlemen }) {
                               {namaKomisi(komisi.nomor)}
                             </span>
 
-                            <span className="inline-flex h-6 items-center rounded-pill bg-surface-tray px-2.5 font-sans text-[12px] font-medium tabular-nums lining-nums text-[#475569] whitespace-nowrap">
+                            <span className="inline-flex h-6 items-center rounded-pill bg-surface-tray px-2.5 font-sans text-[12px] font-medium tabular-nums lining-nums text-on-surface-variant whitespace-nowrap">
                               {totalAnggota} anggota
                             </span>
                           </span>
 
                           {komisi.ketua && (
-                            <span className="mt-0.5 block truncate text-[13px] font-normal text-[#475569] sm:text-[13.5px]">
+                            <span className="mt-0.5 block truncate text-[13px] font-normal text-on-surface-variant sm:text-[13.5px]">
                               Ketua: {komisi.ketua.nama}
                             </span>
                           )}
@@ -638,7 +623,7 @@ export function DaftarAnggota({ data }: { data: StrukturAnggotaParlemen }) {
                     <div className="overflow-hidden">
                       <div className="border-t border-hairline bg-surface-card px-5 py-7 sm:px-8 sm:py-9 lg:px-10 lg:py-11">
                         {daftarOrang.length === 0 ? (
-                          <p className="py-space-sm text-body text-[#475569]">
+                          <p className="py-space-sm text-body text-on-surface-variant">
                             Belum ada data anggota untuk komisi ini.
                           </p>
                         ) : (

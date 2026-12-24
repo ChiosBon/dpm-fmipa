@@ -27,7 +27,6 @@ export default function MipaMendengarPage() {
 
   return (
     <>
-      {/* Kepala halaman Clearday terang dengan motif gelombang suara dan balon aspirasi */}
       <section
         aria-labelledby="judul-mipa-mendengar-halaman"
         className="clearday-sky-panel relative -mt-[76px] overflow-hidden pt-[112px] pb-[96px] text-on-sky md:-mt-[94px] md:pt-[136px] md:pb-[124px]"
@@ -101,22 +100,21 @@ export default function MipaMendengarPage() {
         </svg>
       </section>
 
-      {/* Ruang kerja 2 kolom sejajar container 1200px: pengantar sticky kiri + formulir 3 langkah kanan */}
       <div className="mx-auto w-full max-w-container px-space-base pb-space-xxxl sm:px-space-lg md:px-space-xl lg:pb-space-section">
         <div className="relative z-20 -mt-10 grid grid-cols-1 items-start gap-space-lg md:-mt-12 lg:grid-cols-12 lg:gap-space-xl">
           <aside
             aria-labelledby="judul-ruang-aspirasi"
             className="min-w-0 lg:sticky lg:top-28 lg:col-span-4"
           >
-            <div className="rounded-[28px] bg-white/45 p-2 shadow-float ring-1 ring-white/60 backdrop-blur-md">
-              <div className="rounded-[22px] border border-[#dce8fb] bg-surface-card p-6 sm:p-7">
-                <span className="inline-flex items-center rounded-pill bg-tint px-3.5 py-1 text-[12px] font-semibold text-[#0e3a9c]">
+            <div className="rounded-xl bg-surface-tray p-2">
+              <div className="rounded-lg border border-hairline bg-surface-card p-6 sm:p-7">
+                <p className="text-caption font-semibold text-primary">
                   HIMA &amp; UKM FMIPA UNTAN
-                </span>
+                </p>
 
                 <h2
                   id="judul-ruang-aspirasi"
-                  className="mt-3.5 font-heading text-[24px] leading-[1.22] font-semibold tracking-[-0.02em] text-on-surface"
+                  className="mt-2 font-heading text-[24px] leading-[1.22] font-semibold tracking-[-0.02em] text-on-surface"
                 >
                   {KONTEN_MIPA_MENDENGAR.ruangAspirasi.judul}
                 </h2>
@@ -126,7 +124,7 @@ export default function MipaMendengarPage() {
                   className="mt-3.5 block h-[3px] w-11 rounded-full bg-primary"
                 />
 
-                <div className="mt-4 space-y-3 text-[14.5px] leading-[1.68] text-[#475569]">
+                <div className="mt-4 space-y-3 text-[14.5px] leading-[1.68] text-on-surface-variant">
                   {KONTEN_MIPA_MENDENGAR.ruangAspirasi.paragraf.map(
                     (paragraf, indeks) => (
                       <p key={indeks}>{paragraf}</p>
@@ -134,7 +132,7 @@ export default function MipaMendengarPage() {
                   )}
                 </div>
 
-                <blockquote className="mt-5 rounded-[14px] border-l-[3px] border-primary bg-[#eef5ff] px-4 py-3.5 text-[14px] leading-[1.58] font-medium text-[#0e3a9c]">
+                <blockquote className="mt-5 rounded-md bg-tint/65 px-4 py-3.5 text-[14px] leading-[1.58] font-medium text-[#0e3a9c]">
                   {KONTEN_MIPA_MENDENGAR.ruangAspirasi.kutipan}
                 </blockquote>
 

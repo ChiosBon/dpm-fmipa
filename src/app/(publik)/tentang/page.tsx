@@ -24,7 +24,6 @@ export const metadata: Metadata = {
 export default function TentangPage() {
   return (
     <>
-      {/* Kepala halaman Clearday terang dengan lengkung bawah */}
       <section
         aria-labelledby="judul-tentang"
         className="clearday-sky-panel relative -mt-[76px] overflow-hidden pt-[112px] pb-[112px] text-on-sky md:-mt-[94px] md:pt-[136px] md:pb-[152px]"
@@ -73,16 +72,14 @@ export default function TentangPage() {
       </section>
 
       <div className="mx-auto w-full max-w-container px-space-base pb-space-xxl sm:px-space-lg md:px-space-xl md:pb-space-xxxl lg:pb-[96px]">
-        {/* Bagian 1: Apa Itu DPM menyatu dengan lengkung langit Clearday */}
         <section
           id="apa-itu-dpm"
           aria-labelledby="judul-apa-itu-dpm"
           className="relative z-20 -mt-16 scroll-mt-24 md:-mt-24 md:scroll-mt-28"
         >
-          <div className="rounded-[28px] bg-white/38 p-2 shadow-float ring-1 ring-white/55 backdrop-blur-md">
-            <div className="overflow-hidden rounded-[22px] border border-[#dce8fb] bg-surface-card md:grid md:grid-cols-12 md:items-stretch">
+          <div className="rounded-xl bg-white/38 p-2 shadow-float ring-1 ring-white/55 backdrop-blur-md">
+            <div className="overflow-hidden rounded-lg border border-[#dce8fb] bg-surface-card md:grid md:grid-cols-12 md:items-stretch">
               <div className="relative flex flex-col items-center justify-center overflow-hidden bg-[linear-gradient(155deg,#1552c8_0%,#1b63d6_100%)] px-6 py-9 text-center text-on-sky md:col-span-5 md:px-8 md:py-10">
-                {/* Siluet garis arsitektur pilar parlemen yang halus di dasar panel */}
                 <svg
                   aria-hidden="true"
                   viewBox="0 0 360 110"
@@ -136,7 +133,7 @@ export default function TentangPage() {
                       className={
                         indeks === 0
                           ? "text-[17px] leading-[1.72] text-on-surface sm:text-[18px]"
-                          : "text-body leading-[1.7] text-[#475569]"
+                          : "text-body leading-[1.7] text-on-surface-variant"
                       }
                     >
                       {paragraf}
@@ -149,15 +146,14 @@ export default function TentangPage() {
         </section>
 
         <div className="mt-space-xxl space-y-space-xxl md:mt-[84px] md:space-y-[84px] lg:mt-space-section lg:space-y-space-section">
-          {/* Bagian 2: Filosofi Parlemen (Parlemen Regenerasi) */}
           <UngkapGulir>
             <section
               id="filosofi-parlemen"
               aria-labelledby="judul-filosofi-parlemen"
               className="scroll-mt-24 md:scroll-mt-28"
             >
-            <div className="rounded-[28px] bg-surface-tray p-2">
-              <div className="overflow-hidden rounded-[22px] border border-hairline bg-surface-card md:grid md:grid-cols-12 md:items-stretch">
+            <div className="rounded-xl bg-surface-tray p-2">
+              <div className="overflow-hidden rounded-lg border border-hairline bg-surface-card md:grid md:grid-cols-12 md:items-stretch">
                 <div className="flex flex-col items-center justify-center border-b border-[#dce8fb] bg-[radial-gradient(circle_at_50%_46%,#ffffff_0%,#eef5ff_65%,#dcebfd_100%)] px-6 py-9 text-center md:order-2 md:col-span-5 md:border-b-0 md:border-l md:px-8 md:py-10">
                   <div className="relative flex h-[184px] w-[184px] items-center justify-center">
                     <svg
@@ -236,7 +232,7 @@ export default function TentangPage() {
                       {KONTEN_TENTANG.filosofiParlemen.namaKabinet}
                     </span>
                   </p>
-                  <p className="mt-1 text-[13px] font-medium text-[#5a6475]">
+                  <p className="mt-1 text-[13px] font-medium text-on-surface-variant">
                     Kabinet Periode Berjalan
                   </p>
                 </div>
@@ -277,7 +273,7 @@ export default function TentangPage() {
                     {KONTEN_TENTANG.filosofiParlemen.deskripsi}
                   </p>
 
-                  <p className="mt-space-md text-[14px] leading-[1.6] text-[#5a6475]">
+                  <p className="mt-space-md text-[14px] leading-[1.6] text-on-surface-variant">
                     {KONTEN_TENTANG.filosofiParlemen.catatan}
                   </p>
                 </div>
@@ -286,7 +282,6 @@ export default function TentangPage() {
             </section>
           </UngkapGulir>
 
-          {/* Bagian 3: Visi */}
           <UngkapGulir delayMs={60}>
             <section
               id="visi"
@@ -350,7 +345,6 @@ export default function TentangPage() {
             </section>
           </UngkapGulir>
 
-          {/* Bagian 4: Misi (nomor hanya di dalam kotak Misi) */}
           <section
             id="misi"
             aria-labelledby="judul-misi"
@@ -384,7 +378,7 @@ export default function TentangPage() {
                     <div className="h-full rounded-[22px] bg-surface-tray p-1.5 transition-transform duration-200 ease-clearday hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:hover:translate-y-0">
                       <div className="flex h-full flex-col rounded-[16px] border border-hairline bg-surface-card bg-[linear-gradient(0deg,rgba(220,235,253,0.4)_0%,rgba(255,255,255,0)_48%)] p-5 sm:p-7">
                         <div className="flex items-center gap-3.5">
-                          <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-[12px] bg-tint font-heading text-[16px] font-semibold tabular-nums text-[#0e3a9c]">
+                          <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-[12px] bg-tint font-sans text-[16px] font-semibold tabular-nums lining-nums text-[#0e3a9c]">
                             {String(indeks + 1).padStart(2, "0")}
                           </span>
                           <span

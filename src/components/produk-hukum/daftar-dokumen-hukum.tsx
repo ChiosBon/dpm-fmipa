@@ -209,8 +209,8 @@ export function DaftarDokumenHukum({
           return (
             <li key={item.id}>
               <UngkapGulir delayMs={Math.min(indeks, 5) * 55}>
-                <div className="rounded-[24px] bg-surface-tray p-1.5 transition-all duration-200 ease-clearday hover:-translate-y-0.5 hover:bg-[#e1ecfe] hover:shadow-[0_16px_34px_-18px_rgba(18,52,120,0.16)] motion-reduce:transition-none motion-reduce:hover:translate-y-0">
-              <article className="group flex flex-col gap-space-base rounded-[18px] border border-hairline bg-surface-card p-5 transition-colors duration-200 ease-clearday sm:p-6 md:flex-row md:items-center md:justify-between md:gap-space-xl motion-reduce:transition-none">
+                <div className="group rounded-[24px] bg-surface-tray p-1.5 transition-colors duration-200 ease-clearday hover:bg-[#e6eefb] motion-reduce:transition-none">
+              <article className="flex flex-col gap-space-base rounded-[18px] border border-hairline bg-surface-card p-5 transition-colors duration-200 ease-clearday group-hover:border-hairline-strong sm:p-6 md:flex-row md:items-center md:justify-between md:gap-space-xl motion-reduce:transition-none">
                 <div className="flex min-w-0 flex-1 items-start gap-4">
                   <IkonFolioPdf />
 
@@ -231,7 +231,7 @@ export function DaftarDokumenHukum({
                       {item.judul}
                     </h3>
 
-                    <p className="mt-1.5 break-words [overflow-wrap:anywhere] text-[14px] font-medium text-[#475569]">
+                    <p className="mt-1.5 break-words [overflow-wrap:anywhere] text-[14px] font-medium text-on-surface-variant">
                       {item.nomor}
                     </p>
                   </div>
@@ -263,7 +263,7 @@ export function DaftarDokumenHukum({
                       </a>
                     </div>
                   ) : (
-                    <p className="inline-flex min-h-11 items-center rounded-pill bg-surface-tray px-4 text-label text-[#475569]">
+                    <p className="inline-flex min-h-11 items-center rounded-pill bg-surface-tray px-4 text-label text-on-surface-variant">
                       Berkas tidak tersedia
                     </p>
                   )}
@@ -300,7 +300,7 @@ export function DaftarDokumenHukum({
                   <span className="inline-flex h-6 items-center rounded-pill bg-surface-tray px-2.5 text-[11.5px] font-medium tabular-nums lining-nums text-[#334155]">
                     Tahun {dokumenAktif.tahun}
                   </span>
-                  <span className="truncate text-[12.5px] font-medium text-[#475569]">
+                  <span className="truncate text-[12.5px] font-medium text-on-surface-variant">
                     {dokumenAktif.nomor}
                   </span>
                 </div>

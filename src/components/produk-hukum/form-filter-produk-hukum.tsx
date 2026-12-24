@@ -47,7 +47,7 @@ function IkonCari() {
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"
-      className="pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2 text-[#475569]"
+      className="pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2 text-on-surface-variant"
     >
       <circle cx="9" cy="9" r="5.5" />
       <path d="M13.2 13.2L17 17" />
@@ -67,7 +67,7 @@ function IkonPanahSelect() {
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"
-      className="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 text-[#475569]"
+      className="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 text-on-surface-variant"
     >
       <path d="M5.5 7.75L10 12.25L14.5 7.75" />
     </svg>
@@ -108,8 +108,8 @@ export function FormFilterProdukHukum({
 
   return (
     <div className="relative z-20 -mt-10 mb-space-xl md:-mt-12 md:mb-space-xxl">
-      <div className="rounded-[28px] bg-white/45 p-1.5 shadow-float ring-1 ring-white/60 backdrop-blur-md">
-        <div className="rounded-[22px] border border-[#dce8fb] bg-surface-card p-4 sm:p-5 lg:p-6">
+      <div className="rounded-xl bg-white/45 p-2 shadow-float ring-1 ring-white/60 backdrop-blur-md">
+        <div className="rounded-lg border border-[#dce8fb] bg-surface-card p-4 sm:p-5 lg:p-6">
           <form
             key={kunciForm}
             method="get"
@@ -226,13 +226,9 @@ export function FormFilterProdukHukum({
         <p
           role="status"
           aria-live="polite"
-          className="flex items-center gap-2 font-sans text-label tabular-nums lining-nums text-[#475569]"
+          className="font-sans text-label tabular-nums lining-nums text-on-surface-variant"
         >
-          <span
-            aria-hidden="true"
-            className="h-2 w-2 shrink-0 rounded-full bg-primary"
-          />
-          <span>{teksJumlah}</span>
+          {teksJumlah}
         </p>
 
         {adaFilterAktif ? (

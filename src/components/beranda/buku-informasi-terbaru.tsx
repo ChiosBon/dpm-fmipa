@@ -139,7 +139,7 @@ function MediaBerita({ item, varian }: MediaBeritaProps) {
                   </span>
                 )}
               </div>
-              <span className="text-[11px] font-semibold tabular-nums text-[#334155]">
+              <span className="text-[11px] font-semibold tabular-nums lining-nums text-[#334155]">
                 #{item.nomor}
               </span>
             </div>
@@ -156,7 +156,7 @@ function MediaBerita({ item, varian }: MediaBeritaProps) {
             <div className="relative z-10 flex items-baseline justify-between gap-2 border-t border-[#0e3a9c]/12 pt-2">
               <div className="flex items-baseline gap-2">
                 <span
-                  className={`font-heading leading-none font-bold tabular-nums text-[#0e3a9c] ${
+                  className={`font-sans leading-none font-bold tabular-nums lining-nums text-[#0e3a9c] ${
                     adalahUtama ? "text-[30px] sm:text-[34px]" : "text-[22px]"
                   }`}
                 >
@@ -238,7 +238,7 @@ function EntriUtama({
             </span>
             <time
               dateTime={item.tanggalIso}
-              className="text-[12.5px] font-medium tabular-nums text-[#475569]"
+              className="text-[12.5px] font-medium tabular-nums lining-nums text-on-surface-variant"
             >
               {item.nomor} · {item.tanggalTeks}
             </time>
@@ -305,7 +305,7 @@ function EntriSekunder({
           >
             <time
               dateTime={item.tanggalIso}
-              className="block text-[12px] font-medium tabular-nums text-[#475569]"
+              className="block text-[12px] font-medium tabular-nums lining-nums text-on-surface-variant"
             >
               {item.nomor} · {item.tanggalTeks}
             </time>
@@ -344,10 +344,9 @@ function PanelArsipHalamanKanan() {
       </p>
       <Link
         href="/pengumuman"
-        className="mt-space-lg inline-flex min-h-11 items-center gap-1.5 rounded-pill border border-[#b6d1f8] bg-surface-card px-5 text-[14px] font-medium text-[#0e3a9c] transition-colors duration-150 ease-clearday hover:bg-tint active:bg-tint focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+        className="mt-space-lg inline-flex min-h-11 items-center rounded-pill border border-[#b6d1f8] bg-surface-card px-5 text-[14px] font-medium text-[#0e3a9c] transition-colors duration-150 ease-clearday hover:bg-tint active:bg-tint focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
       >
-        <span>Buka arsip pengumuman</span>
-        <IkonPanahKecil />
+        Buka arsip pengumuman
       </Link>
     </div>
   );
@@ -364,17 +363,13 @@ export function BukuInformasiTerbaru({ daftar }: BukuInformasiTerbaruProps) {
 
   return (
     <div>
-      {/* Panggung buku hardcover terbuka dengan pita pembatas buku di bawah jilid */}
       <div className="relative pb-6">
-        {/* Ujung pita pembatas buku sutra biru yang menjuntai di bawah sampul (desktop) */}
         <span
           aria-hidden="true"
           className="pointer-events-none absolute bottom-0 left-1/2 z-0 hidden h-10 w-[22px] -translate-x-1/2 bg-[linear-gradient(180deg,#092466_0%,#1257e3_52%,#0e46bd_100%)] drop-shadow-[0_6px_8px_rgba(9,24,62,0.28)] [clip-path:polygon(0_0,100%_0,100%_100%,50%_72%,0_100%)] lg:block"
         />
 
-        {/* Sampul luar hardcover kain biru-navy DPM FMIPA */}
         <div className="buku-sampul-kain relative z-10 rounded-[10px] pt-[10px] pr-[10px] pb-[15px] pl-[16px] shadow-[0_2px_4px_rgba(9,24,62,0.18),0_20px_38px_-16px_rgba(11,30,78,0.3),0_34px_64px_-28px_rgba(11,30,78,0.22)] ring-1 ring-inset ring-white/18 sm:rounded-[12px] sm:pt-[11px] sm:pr-[12px] sm:pb-[16px] sm:pl-[20px] lg:px-[14px] lg:pt-[12px] lg:pb-[18px]">
-          {/* Garis embos tipis & siku sudut buku di sepanjang tepi sampul hardcover */}
           <span
             aria-hidden="true"
             className="pointer-events-none absolute inset-[5px] rounded-[7px] border border-white/15 sm:rounded-[8px]"
@@ -396,7 +391,6 @@ export function BukuInformasiTerbaru({ daftar }: BukuInformasiTerbaruProps) {
             className="pointer-events-none absolute right-[5px] bottom-[5px] hidden h-5 w-5 rounded-br-[7px] border-r-2 border-b-2 border-[#93c5fd]/45 lg:block"
           />
 
-          {/* Punggung jilid kiri pada tampilan ponsel & tablet (< 1024px) */}
           <span
             aria-hidden="true"
             className="pointer-events-none absolute inset-y-0 left-0 w-[16px] rounded-l-[10px] bg-[linear-gradient(90deg,#07163b_0%,#0d2b70_58%,#061334_100%)] sm:w-[20px] sm:rounded-l-[12px] lg:hidden"
@@ -410,7 +404,6 @@ export function BukuInformasiTerbaru({ daftar }: BukuInformasiTerbaruProps) {
             className="pointer-events-none absolute bottom-16 left-0 h-[3px] w-[14px] bg-white/15 sm:w-[18px] lg:hidden"
           />
 
-          {/* Dudukan punggung jilid tengah di tepi atas & bawah sampul (desktop >= 1024px) */}
           <span
             aria-hidden="true"
             className="pointer-events-none absolute top-0 left-1/2 hidden h-[13px] w-20 -translate-x-1/2 rounded-b-[8px] border-x border-white/12 bg-[linear-gradient(90deg,#091e52_0%,#05112f_48%,#091e52_100%)] shadow-[inset_0_-2px_4px_rgba(0,0,0,0.35)] lg:block"
@@ -420,28 +413,21 @@ export function BukuInformasiTerbaru({ daftar }: BukuInformasiTerbaruProps) {
             className="pointer-events-none absolute bottom-0 left-1/2 hidden h-[19px] w-20 -translate-x-1/2 rounded-t-[8px] border-x border-white/12 bg-[linear-gradient(90deg,#091e52_0%,#05112f_48%,#091e52_100%)] shadow-[inset_0_2px_5px_rgba(0,0,0,0.4)] lg:block"
           />
 
-          {/* Blok tumpukan halaman (tepi kertas kiri, kanan, dan bawah) */}
           <div className="relative">
-            {/* Tepi tumpukan kertas bagian bawah */}
             <div
               aria-hidden="true"
               className="buku-tepi-kertas-horizontal pointer-events-none absolute inset-x-[4px] -bottom-[7px] h-[8px] rounded-b-[4px] border-x border-b border-[#b9c8e2] shadow-[0_3px_6px_rgba(6,17,45,0.32)] lg:inset-x-[8px] lg:-bottom-[8px] lg:h-[9px]"
             >
-              {/* Lekukan V di tengah tumpukan kertas bawah tepat di bawah jilid desktop */}
               <span className="absolute inset-y-0 left-1/2 hidden w-12 -translate-x-1/2 bg-[linear-gradient(90deg,rgba(154,175,212,0)_0%,rgba(124,148,191,0.55)_46%,rgba(88,112,158,0.8)_50%,rgba(124,148,191,0.55)_54%,rgba(154,175,212,0)_100%)] lg:block" />
             </div>
 
-            {/* Lapisan tumpukan tepi kertas kanan (semua lebar) & kiri (desktop) */}
             <div className="relative flex rounded-[4px] bg-[#dde6f5] shadow-[0_4px_12px_rgba(5,14,38,0.34)]">
-              {/* Tumpukan tepi kertas sebelah kiri (desktop) */}
               <div
                 aria-hidden="true"
                 className="buku-tepi-kertas-vertikal hidden w-[11px] shrink-0 rounded-l-[4px] border-y border-l border-[#b8c7e1] shadow-[inset_-3px_0_5px_rgba(18,52,120,0.12)] lg:block"
               />
 
-              {/* Lembar kertas terbuka utama */}
               <div className="relative min-w-0 flex-1 overflow-hidden rounded-l-[3px] border-y border-[#c7d6ec] bg-surface-card lg:rounded-none lg:border-x lg:border-[#c9d7ec]">
-                {/* Lekukan bayangan jilid tengah, garis lipatan, jahitan jilid, & pangkal pita atas (desktop) */}
                 <span
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-y-0 left-1/2 z-10 hidden w-px -translate-x-1/2 bg-[#9fb3d4]/85 lg:block"
@@ -467,16 +453,14 @@ export function BukuInformasiTerbaru({ daftar }: BukuInformasiTerbaruProps) {
                   className="pointer-events-none absolute top-0 left-1/2 z-20 hidden h-6 w-3.5 -translate-x-1/2 border-x border-white/25 bg-[linear-gradient(180deg,#0c3799_0%,#1257e3_100%)] shadow-[0_2px_4px_rgba(9,24,62,0.22)] lg:block"
                 />
 
-                {/* Tampilan buku terbuka satu halaman untuk ponsel (< 640px) & tablet (640px-1023px) */}
                 <div className="bg-[linear-gradient(90deg,#edf3fb_0%,#ffffff_5%,#ffffff_96%,#f7fafe_100%)] p-4 sm:p-6 lg:hidden">
                   <div className="mb-4 flex items-center justify-between border-b-2 border-double border-[#d6e0f0] pb-2.5 text-[12.5px] font-semibold text-[#334155]">
                     <span>Buletin Parlemen</span>
-                    <span className="font-medium tabular-nums text-[#475569]">
+                    <span className="font-medium tabular-nums lining-nums text-on-surface-variant">
                       {daftarTampil.length} kabar terbaru
                     </span>
                   </div>
 
-                  {/* Sorotan utama (#01): vertikal di ponsel, horizontal 12-kolom di tablet */}
                   <div className="sm:hidden">
                     <EntriUtama item={kabarUtama} tataLetak="vertikal" />
                   </div>
@@ -501,13 +485,11 @@ export function BukuInformasiTerbaru({ daftar }: BukuInformasiTerbaruProps) {
                   )}
                 </div>
 
-                {/* Tampilan buku terbuka dua halaman penuh untuk desktop (>= 1024px) */}
                 <div className="hidden lg:grid lg:grid-cols-2">
-                  {/* Halaman Kiri (Hal. 01): Sorotan Kabar Utama */}
                   <div className="buku-halaman-kiri flex flex-col px-9 pt-6 pb-5 xl:px-11">
                     <div className="mb-4 flex items-center justify-between border-b-2 border-double border-[#d5e0f0] pb-2 text-[12.5px] font-semibold text-[#334155]">
                       <span>Buletin Parlemen</span>
-                      <span className="font-medium tabular-nums text-[#475569]">
+                      <span className="font-medium tabular-nums lining-nums text-on-surface-variant">
                         Hal. 01
                       </span>
                     </div>
@@ -522,11 +504,10 @@ export function BukuInformasiTerbaru({ daftar }: BukuInformasiTerbaruProps) {
                     </div>
                   </div>
 
-                  {/* Halaman Kanan (Hal. 02): Daftar Kabar Terbaru Lainnya */}
                   <div className="buku-halaman-kanan flex flex-col px-9 pt-6 pb-5 xl:px-11">
                     <div className="mb-3.5 flex items-center justify-between border-b-2 border-double border-[#d5e0f0] pb-2 text-[12.5px] font-semibold text-[#334155]">
                       <span>Kabar Lainnya</span>
-                      <span className="font-medium tabular-nums text-[#475569]">
+                      <span className="font-medium tabular-nums lining-nums text-on-surface-variant">
                         Hal. 02
                       </span>
                     </div>
@@ -546,7 +527,7 @@ export function BukuInformasiTerbaru({ daftar }: BukuInformasiTerbaruProps) {
 
                         <div className="mt-4 flex items-center justify-between border-t border-[#e5ecf6] pt-2.5 text-[12px] text-[#475569]">
                           <span>Edisi Berjalan</span>
-                          <span className="tabular-nums">
+                          <span className="tabular-nums lining-nums">
                             01 - {String(daftarTampil.length).padStart(2, "0")}
                           </span>
                         </div>
@@ -558,7 +539,6 @@ export function BukuInformasiTerbaru({ daftar }: BukuInformasiTerbaruProps) {
                 </div>
               </div>
 
-              {/* Tumpukan tepi kertas sebelah kanan (semua lebar layar) */}
               <div
                 aria-hidden="true"
                 className="buku-tepi-kertas-vertikal w-[8px] shrink-0 rounded-r-[4px] border-y border-r border-[#b8c7e1] shadow-[inset_3px_0_5px_rgba(18,52,120,0.12)] sm:w-[9px] lg:w-[11px]"
@@ -568,7 +548,6 @@ export function BukuInformasiTerbaru({ daftar }: BukuInformasiTerbaruProps) {
         </div>
       </div>
 
-      {/* CTA utama di tengah bawah buku untuk membuka arsip pengumuman */}
       <div className="mt-space-lg flex justify-center md:mt-space-xl">
         <Link
           href="/pengumuman"

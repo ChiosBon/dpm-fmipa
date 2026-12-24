@@ -78,7 +78,7 @@ export function VisualPengumuman({
           height={cfg.height}
           sizes={cfg.sizes}
           loading={prioritas ? "eager" : "lazy"}
-          preload={prioritas}
+          fetchPriority={prioritas ? "high" : undefined}
           onError={() => setUrlGagal(urlBersih)}
           className={cfg.gambarKelas}
         />

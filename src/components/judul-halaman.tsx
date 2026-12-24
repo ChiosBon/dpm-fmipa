@@ -31,7 +31,7 @@ export function JudulHalaman({
           {judulAksen ? (
             <>
               {" "}
-              <span className="text-primary">{judulAksen}</span>
+              <span className="whitespace-nowrap text-primary">{judulAksen}</span>
             </>
           ) : null}
         </h1>

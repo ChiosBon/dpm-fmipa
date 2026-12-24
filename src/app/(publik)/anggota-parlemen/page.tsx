@@ -48,7 +48,6 @@ function KerangkaAnggotaParlemen() {
 
         <div className="mb-space-xxl md:mb-[84px]">
           <div className="mb-space-lg space-y-3 md:mb-space-xl">
-            <div className="h-6 w-28 rounded-pill bg-tint motion-safe:animate-pulse" />
             <div className="h-9 w-56 rounded-xs bg-surface-tray motion-safe:animate-pulse" />
           </div>
 
@@ -74,7 +73,6 @@ function KerangkaAnggotaParlemen() {
 
         <div className="space-y-space-lg">
           <div className="space-y-3">
-            <div className="h-6 w-32 rounded-pill bg-tint motion-safe:animate-pulse" />
             <div className="h-9 w-52 rounded-xs bg-surface-tray motion-safe:animate-pulse" />
           </div>
 
@@ -129,9 +127,9 @@ function PesanGagalAnggota() {
   return (
     <div
       role="alert"
-      className="relative z-20 mx-auto -mt-10 max-w-[560px] rounded-[28px] bg-white/45 p-2 shadow-float ring-1 ring-white/60 backdrop-blur-md md:-mt-12"
+      className="relative z-20 mx-auto -mt-10 max-w-[560px] rounded-xl bg-white/45 p-2 shadow-float ring-1 ring-white/60 backdrop-blur-md md:-mt-12"
     >
-      <div className="flex flex-col items-center gap-space-sm rounded-[22px] border border-error/25 bg-error-container px-space-lg py-space-xl text-center">
+      <div className="flex flex-col items-center gap-space-sm rounded-lg border border-error/25 bg-error-container px-space-lg py-space-xl text-center">
         <span
           aria-hidden="true"
           className="inline-flex h-10 w-10 items-center justify-center rounded-pill bg-surface-card text-error"
@@ -182,7 +180,6 @@ async function KontenAnggotaParlemen() {
 export default function AnggotaParlemenPage() {
   return (
     <>
-      {/* Kepala halaman Clearday terang dengan motif lengkung ruang sidang parlemen */}
       <section
         aria-labelledby="judul-anggota-parlemen"
         className="clearday-sky-panel relative -mt-[76px] overflow-hidden pt-[112px] pb-[96px] text-on-sky md:-mt-[94px] md:pt-[136px] md:pb-[124px]"

@@ -93,7 +93,6 @@ function KerangkaDaftarPengumuman() {
         </div>
 
         <div className="mt-space-xxl mb-space-lg space-y-3 md:mt-[72px] md:mb-space-xl">
-          <div className="h-6 w-28 rounded-pill bg-tint motion-safe:animate-pulse" />
           <div className="h-9 w-64 rounded-xs bg-surface-tray motion-safe:animate-pulse" />
         </div>
 
@@ -149,7 +148,7 @@ function PesanKosongPengumuman() {
         <p className="font-heading text-title-sm text-on-surface">
           Belum ada pengumuman.
         </p>
-        <p className="mt-space-sm text-body text-[#475569]">
+        <p className="mt-space-sm text-body text-on-surface-variant">
           Berita dan informasi resmi DPM FMIPA akan ditampilkan di sini setelah
           dipublikasikan.
         </p>
@@ -199,42 +198,42 @@ async function KontenDaftarPengumuman({
         : sisa;
 
     return (
-      <section aria-labelledby="judul-daftar-pengumuman">
-        <h2 id="judul-daftar-pengumuman" className="sr-only">
-          Daftar Pengumuman
-        </h2>
+      <>
+        <section aria-labelledby="judul-pengumuman-utama">
+          <h2 id="judul-pengumuman-utama" className="sr-only">
+            Pengumuman Utama
+          </h2>
 
-        {/* Berita utama mengambang di pertemuan lengkung langit Clearday */}
-        <div className="relative z-20 -mt-12 md:-mt-16">
-          <KartuPengumumanUtama pengumuman={utama} />
-        </div>
+          <div className="relative z-20 -mt-12 md:-mt-16">
+            <KartuPengumumanUtama pengumuman={utama} />
+          </div>
+        </section>
 
         {sisa.length > 0 ? (
-          <div className="mt-space-xxl md:mt-[72px]">
+          <section
+            aria-labelledby="judul-pengumuman-lainnya"
+            className="mt-space-xxl md:mt-[72px]"
+          >
             <UngkapGulir>
               <div className="mb-space-lg flex flex-wrap items-end justify-between gap-space-base md:mb-space-xl">
                 <div>
-                  <span className="inline-flex items-center rounded-pill bg-tint px-3.5 py-1 text-[12px] font-semibold text-[#0e3a9c]">
-                    Arsip Berita
-                  </span>
-                  <h3 className="mt-3 font-heading text-headline text-on-surface">
+                  <h2
+                    id="judul-pengumuman-lainnya"
+                    className="font-heading text-headline text-on-surface"
+                  >
                     Pengumuman{" "}
                     <span className="whitespace-nowrap text-primary">
                       Lainnya
                     </span>
-                  </h3>
+                  </h2>
                   <span
                     aria-hidden="true"
                     className="mt-3.5 block h-[3px] w-12 rounded-full bg-primary"
                   />
                 </div>
 
-                <span className="inline-flex items-center gap-2 rounded-pill bg-surface-tray px-4 py-2 text-[13px] font-medium tabular-nums lining-nums text-[#475569]">
-                  <span
-                    aria-hidden="true"
-                    className="h-2 w-2 rounded-full bg-primary"
-                  />
-                  <span>{hasil.total} publikasi resmi</span>
+                <span className="inline-flex items-center rounded-pill bg-surface-tray px-4 py-2 text-[13px] font-medium tabular-nums lining-nums text-on-surface-variant">
+                  {hasil.total} publikasi resmi
                 </span>
               </div>
             </UngkapGulir>
@@ -272,7 +271,7 @@ async function KontenDaftarPengumuman({
                 ))}
               </div>
             ) : null}
-          </div>
+          </section>
         ) : null}
 
         <NavigasiHalaman
@@ -280,7 +279,7 @@ async function KontenDaftarPengumuman({
           totalHalaman={totalHalaman}
           dasarPath="/pengumuman"
         />
-      </section>
+      </>
     );
   }
 
@@ -290,10 +289,9 @@ async function KontenDaftarPengumuman({
         Daftar Pengumuman
       </h2>
 
-      {/* Bilah status arsip untuk halaman 2 dan seterusnya */}
       <div className="relative z-20 -mt-10 mb-space-xl md:-mt-12 md:mb-space-xxl">
-        <div className="rounded-[26px] bg-white/45 p-1.5 shadow-float ring-1 ring-white/60 backdrop-blur-md">
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-[20px] border border-[#dce8fb] bg-surface-card px-5 py-4 sm:px-6">
+        <div className="rounded-xl bg-white/45 p-2 shadow-float ring-1 ring-white/60 backdrop-blur-md">
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[#dce8fb] bg-surface-card px-5 py-4 sm:px-6">
             <div className="flex flex-wrap items-center gap-2.5">
               <span className="inline-flex items-center rounded-pill bg-tint px-3 py-1 text-[12px] font-semibold text-[#0e3a9c]">
                 Arsip Pengumuman
@@ -303,12 +301,8 @@ async function KontenDaftarPengumuman({
               </span>
             </div>
 
-            <span className="inline-flex items-center gap-2 text-[13px] font-medium tabular-nums lining-nums text-[#475569]">
-              <span
-                aria-hidden="true"
-                className="h-2 w-2 rounded-full bg-primary"
-              />
-              <span>{hasil.total} publikasi resmi</span>
+            <span className="text-[13px] font-medium tabular-nums lining-nums text-on-surface-variant">
+              {hasil.total} publikasi resmi
             </span>
           </div>
         </div>
@@ -342,7 +336,6 @@ export default function PengumumanPage({
 }) {
   return (
     <>
-      {/* Kepala halaman Clearday terang dengan motif lembar warta dan gelombang informasi */}
       <section
         aria-labelledby="judul-pengumuman"
         className="clearday-sky-panel relative -mt-[76px] overflow-hidden pt-[112px] pb-[104px] text-on-sky md:-mt-[94px] md:pt-[136px] md:pb-[132px]"

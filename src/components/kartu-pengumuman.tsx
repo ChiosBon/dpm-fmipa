@@ -61,7 +61,7 @@ export function KartuPengumumanUtama({
               </span>
               <time
                 dateTime={tanggal.dateTime}
-                className="text-[13.5px] font-medium text-[#475569]"
+                className="text-[13.5px] font-medium tabular-nums lining-nums text-on-surface-variant"
               >
                 {tanggal.teks}
               </time>
@@ -77,7 +77,7 @@ export function KartuPengumumanUtama({
             />
 
             {cuplikan ? (
-              <p className="mt-4 line-clamp-4 break-words text-body leading-[1.68] text-[#475569]">
+              <p className="mt-4 line-clamp-4 break-words text-body leading-[1.68] text-on-surface-variant">
                 {cuplikan}
               </p>
             ) : null}
@@ -109,9 +109,9 @@ export function KartuPengumuman({
     <article className="h-full min-w-0">
       <Link
         href={`/pengumuman/${pengumuman.slug}`}
-        className="group block h-full rounded-[26px] bg-surface-tray p-1.5 transition-all duration-200 ease-clearday hover:-translate-y-0.5 hover:bg-[#e1ecfe] hover:shadow-[0_18px_36px_-20px_rgba(18,52,120,0.18)] active:bg-tint focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+        className="group block h-full rounded-[26px] bg-surface-tray p-1.5 transition-colors duration-200 ease-clearday hover:bg-[#e6eefb] active:bg-tint focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary motion-reduce:transition-none"
       >
-        <div className="flex h-full flex-col overflow-hidden rounded-[20px] border border-hairline bg-surface-card">
+        <div className="flex h-full flex-col overflow-hidden rounded-[20px] border border-hairline bg-surface-card transition-colors duration-200 ease-clearday group-hover:border-hairline-strong motion-reduce:transition-none">
           <VisualPengumuman
             gambarUrl={validasiUrlGambarPengumuman(pengumuman.gambar_url)}
             judul={pengumuman.judul}
@@ -120,13 +120,12 @@ export function KartuPengumuman({
           />
 
           <div className="flex flex-1 flex-col p-5 text-left sm:p-6">
-            <div className="flex items-center gap-2 text-[13px] font-medium text-[#475569]">
-              <span
-                aria-hidden="true"
-                className="h-1.5 w-1.5 shrink-0 rounded-full bg-primary"
-              />
-              <time dateTime={tanggal.dateTime}>{tanggal.teks}</time>
-            </div>
+            <time
+              dateTime={tanggal.dateTime}
+              className="block text-[13px] font-medium tabular-nums lining-nums text-on-surface-variant"
+            >
+              {tanggal.teks}
+            </time>
 
             <h3
               className={`mt-2.5 line-clamp-2 break-words font-heading font-semibold tracking-[-0.015em] text-on-surface transition-colors duration-150 ease-clearday group-hover:text-primary motion-reduce:transition-none ${
@@ -139,7 +138,7 @@ export function KartuPengumuman({
             </h3>
 
             {cuplikan ? (
-              <p className="mt-2.5 line-clamp-3 break-words text-[15px] leading-[1.6] text-[#475569]">
+              <p className="mt-2.5 line-clamp-3 break-words text-[15px] leading-[1.6] text-on-surface-variant">
                 {cuplikan}
               </p>
             ) : null}

@@ -184,7 +184,7 @@ export function Footer() {
         </div>
 
         <div className="mt-space-xxl border-t border-hairline pt-space-lg text-center text-caption text-on-surface-variant sm:text-left">
-          <p>© 2026 {DATA_SITUS.nama}</p>
+          <p className="tabular-nums lining-nums">© 2026 {DATA_SITUS.nama}</p>
         </div>
       </div>
     </footer>

@@ -153,7 +153,6 @@ function KartuPimpinanFlip({
           <PenjepitKertas />
 
           <span className="kartu-flip-badan block">
-            {/* Sisi Depan */}
             <span className="kartu-flip-muka flex h-full w-full flex-col rounded-2xl border border-[#dbe4f0] bg-surface-card shadow-[0_14px_30px_-14px_rgba(11,18,32,0.14),0_4px_10px_-4px_rgba(11,18,32,0.06)]">
               <span className="flex flex-col items-center pt-2.5">
                 <span
@@ -163,10 +162,10 @@ function KartuPimpinanFlip({
               </span>
 
               <span className="flex items-center justify-between px-4 pt-2 pb-2">
-                <span className="text-[10px] font-semibold tracking-[0.14em] text-on-surface-variant uppercase">
+                <span className="text-[11px] font-semibold text-on-surface-variant">
                   DPM FMIPA
                 </span>
-                <span className="font-mono text-[11px] font-semibold tracking-[0.08em] text-on-surface-variant">
+                <span className="font-sans text-[11px] font-semibold tabular-nums lining-nums text-on-surface-variant">
                   {item.kode}
                 </span>
               </span>
@@ -193,13 +192,13 @@ function KartuPimpinanFlip({
                   <span className="block line-clamp-2 font-heading text-[16px] leading-[1.24] font-bold tracking-[-0.015em] text-on-surface">
                     {item.nama}
                   </span>
-                  <span className="mt-0.5 block line-clamp-1 text-[13px] font-medium text-[#475569]">
+                  <span className="mt-0.5 block line-clamp-1 text-[13px] font-medium text-on-surface-variant">
                     {item.jabatan}
                   </span>
                 </span>
 
                 <span className="mt-auto flex items-center justify-between border-t border-[#eef2f8] pt-2">
-                  <span className="text-[10px] font-semibold tracking-[0.12em] text-[#0e3a9c] uppercase">
+                  <span className="text-[12px] font-semibold text-primary">
                     Lihat profil
                   </span>
                   <svg
@@ -220,7 +219,6 @@ function KartuPimpinanFlip({
               </span>
             </span>
 
-            {/* Sisi Belakang */}
             <span className="kartu-flip-belakang flex h-full w-full flex-col rounded-2xl border border-[#b9d4fa] bg-[linear-gradient(160deg,#eef5ff_0%,#dcebfd_52%,#cfe3fc_100%)] shadow-[0_14px_30px_-14px_rgba(14,58,156,0.2),0_4px_10px_-4px_rgba(11,18,32,0.06)]">
               <span className="flex flex-col items-center pt-2.5">
                 <span
@@ -255,7 +253,7 @@ function KartuPimpinanFlip({
                   </span>
                 </span>
 
-                <span className="shrink-0 font-mono text-[11px] font-semibold text-[#475569]">
+                <span className="shrink-0 font-sans text-[11px] font-semibold tabular-nums lining-nums text-on-surface-variant">
                   {item.kode}
                 </span>
               </span>
@@ -266,7 +264,7 @@ function KartuPimpinanFlip({
               />
 
               <span className="flex-1 px-4">
-                <span className="block text-[10px] font-semibold tracking-[0.12em] text-[#475569] uppercase">
+                <span className="block text-[11.5px] font-semibold text-on-surface-variant">
                   Peran utama
                 </span>
                 <span className="mt-1.5 block line-clamp-5 text-[12.5px] leading-[1.52] text-[#334155]">
@@ -282,7 +280,7 @@ function KartuPimpinanFlip({
               <span className="flex items-end justify-between gap-2 px-4 pb-3.5">
                 <span className="grid min-w-0 flex-1 grid-cols-2 gap-x-2">
                   <span className="min-w-0">
-                    <span className="block text-[10px] font-semibold tracking-[0.1em] text-[#475569] uppercase">
+                    <span className="block text-[11.5px] font-semibold text-on-surface-variant">
                       Unit
                     </span>
                     <span className="mt-0.5 block truncate text-[12px] font-semibold text-on-surface">
@@ -290,10 +288,10 @@ function KartuPimpinanFlip({
                     </span>
                   </span>
                   <span className="min-w-0">
-                    <span className="block text-[10px] font-semibold tracking-[0.1em] text-[#475569] uppercase">
+                    <span className="block text-[11.5px] font-semibold text-on-surface-variant">
                       Periode
                     </span>
-                    <span className="mt-0.5 block truncate text-[12px] font-semibold text-on-surface">
+                    <span className="mt-0.5 block truncate text-[12px] font-semibold tabular-nums lining-nums text-on-surface">
                       {item.periode}
                     </span>
                   </span>
@@ -330,7 +328,6 @@ export function DaftarPimpinanFlip({ pimpinan }: DaftarPimpinanFlipProps) {
 
   return (
     <>
-      {/* Tata letak ponsel dan tablet (< 1024px) */}
       <div className="mx-auto grid w-full max-w-[292px] grid-cols-1 gap-x-6 gap-y-9 sm:max-w-[608px] sm:grid-cols-2 md:max-w-[912px] md:grid-cols-3 lg:hidden">
         {pimpinan.map((item, indeks) => {
           const sudut = SUDUT_GANTUNG[indeks % SUDUT_GANTUNG.length];
@@ -350,7 +347,6 @@ export function DaftarPimpinanFlip({ pimpinan }: DaftarPimpinanFlipProps) {
         })}
       </div>
 
-      {/* Tata letak desktop dengan tali lengkung (>= 1024px) */}
       <div className="hidden flex-col gap-y-14 lg:flex">
         {daftarBarisDesktop.map(({ baris, awalIndeks }, indeksBaris) => (
           <div key={indeksBaris} className="relative pt-[42px]">

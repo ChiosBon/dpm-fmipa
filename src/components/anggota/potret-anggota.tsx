@@ -59,6 +59,8 @@ export function PotretAnggota({
             width={480}
             height={576}
             sizes="(max-width: 767px) 82vw, (max-width: 1023px) 42vw, 320px"
+            loading={adalahUtama ? "eager" : undefined}
+            fetchPriority={adalahUtama ? "high" : undefined}
             onError={() => setUrlGagal(urlBersih)}
             className="h-full w-full object-cover object-top transition-transform duration-300 ease-clearday group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
           />
@@ -67,7 +69,6 @@ export function PotretAnggota({
             aria-hidden="true"
             className="relative flex h-full w-full items-center justify-center"
           >
-            {/* Lengkung garis arsitektur halus di dalam jendela potret */}
             <svg
               viewBox="0 0 240 288"
               fill="none"

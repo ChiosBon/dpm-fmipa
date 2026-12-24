@@ -118,7 +118,7 @@ export function MipaMendengarInteraktif() {
 
   return (
     <div className="rounded-[20px] border border-white/25 bg-surface-card p-5 text-on-surface shadow-[0_20px_44px_-18px_rgba(9,28,71,0.32)] sm:p-6">
-      <p className="text-[13px] font-medium text-[#475569]">
+      <p className="text-[13px] font-medium text-on-surface-variant">
         Jenis masukan yang diterima
       </p>
 
@@ -146,7 +146,7 @@ export function MipaMendengarInteraktif() {
               className={`min-h-11 rounded-[10px] px-3 text-[13.5px] transition-colors duration-150 ease-clearday ${
                 aktif
                   ? "bg-surface-card font-semibold text-[#0e3a9c] shadow-xs ring-1 ring-hairline"
-                  : "font-medium text-[#475569] hover:bg-surface-card/60 hover:text-on-surface"
+                  : "font-medium text-on-surface-variant hover:bg-surface-card/60 hover:text-on-surface"
               }`}
             >
               {item.nama}
@@ -175,7 +175,7 @@ export function MipaMendengarInteraktif() {
             <h3 className="font-heading text-title-sm text-on-surface">
               {itemAktif.nama}
             </h3>
-            <p className="mt-1 text-[14.5px] leading-[1.6] text-[#475569]">
+            <p className="mt-1 text-[14.5px] leading-[1.6] text-on-surface-variant">
               {itemAktif.keterangan}
             </p>
           </div>

@@ -191,7 +191,7 @@ async function DaftarPimpinan() {
   return (
     <div>
       <div className="mb-space-base flex justify-end">
-        <span className="inline-flex items-center rounded-pill border border-[#dbe4f0] bg-surface-card px-3.5 py-1.5 text-[12px] font-semibold text-on-surface-variant shadow-xs">
+        <span className="inline-flex items-center rounded-pill border border-[#dbe4f0] bg-surface-card px-3.5 py-1.5 text-[12px] font-semibold tabular-nums lining-nums text-on-surface-variant shadow-xs">
           {String(pimpinan.length).padStart(2, "0")} pimpinan aktif di daftar
         </span>
       </div>
@@ -215,7 +215,7 @@ export function PimpinanParlemen() {
               className="font-heading text-headline leading-[1.1] tracking-[-0.025em] text-on-surface"
             >
               Pimpinan Parlemen
-              <span className="block text-[#0e3a9c]">
+              <span className="block text-primary">
                 di balik DPM FMIPA.
               </span>
             </h2>

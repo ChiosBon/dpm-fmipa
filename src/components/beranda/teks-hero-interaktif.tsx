@@ -52,7 +52,7 @@ export function TeksHeroInteraktif({
         <LogoDpm ukuran="hero" prioritas />
       </div>
 
-      <p className="mt-4 text-[12px] leading-[1.35] font-semibold tracking-[0.16em] text-[#edf4ff] uppercase sm:mt-5 sm:text-[13px]">
+      <p className="mt-4 text-label font-medium text-on-sky-variant sm:mt-5">
         Dewan Perwakilan Mahasiswa
       </p>
 
