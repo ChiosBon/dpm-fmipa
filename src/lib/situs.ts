@@ -39,8 +39,9 @@ export const DATA_SITUS: DataSitus = {
       label: "X DPM FMIPA",
     },
   ],
-  // TODO: Isi alamat src dari Google Maps (buka lokasi > Bagikan > Sematkan peta > salin nilai src iframe).
-  petaEmbedUrl: "",
+  // TODO: Ganti titik peta sementara ini dengan lokasi resmi Sekretariat DPM FMIPA sebelum publikasi.
+  petaEmbedUrl:
+    "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d8171143.394364369!2d99.59521822500001!3d-0.06030299999999844!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e1d590076c9f4cb%3A0xa33e84706b2dff47!2sKos%20Putra%20Chris!5e0!3m2!1sid!2sid!4v1798268246639!5m2!1sid!2sid",
 };
 
 const URL_SITUS_CADANGAN = "http://localhost:3000";
