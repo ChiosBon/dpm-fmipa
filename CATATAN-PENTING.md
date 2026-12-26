@@ -12,6 +12,7 @@ Pengingat untuk pemilik proyek, dibaca sebelum deploy.
 - Password database Supabase disimpan secara pribadi, tidak pernah ditulis di repo atau di chat.
 - File `.env.local` tidak ikut ke GitHub (diabaikan lewat `.gitignore` baris `.env*`). Yang ikut ke repo hanya `.env.example`.
 - Hak akses tabel: `anon` hanya punya `SELECT`, sedangkan `authenticated` punya `SELECT`, `INSERT`, `UPDATE`, dan `DELETE`. Aturan ini dicatat di `supabase/migrations/0002_hak_akses_tabel.sql`.
+- Aturan tulis database dan Storage hanya untuk akun yang terdaftar di `public.admin_pengguna` (fungsi `public.adalah_admin()`), bukan semua pengguna yang login (migrasi `0003`). Setiap akun admin baru WAJIB ditambahkan ke tabel itu lewat SQL Editor. Pendaftaran umum dan login anonim harus tetap mati.
 - Pendaftaran pengguna umum di Supabase Auth sudah dimatikan. Saklar **"Enable email provider"** harus tetap hidup supaya login admin bisa berjalan.
 - Semua halaman dan Server Action admin WAJIB memanggil `pastikanAdmin()` (`src/lib/auth.ts`), yang memakai `getUser()`, bukan `getSession()`. Proxy (`src/proxy.ts`) hanya lapisan pertama.
 - Jangan pernah menyalakan kembali pendaftaran umum.
@@ -71,7 +72,8 @@ Catatan: setelah mengubah `.env.local`, server `npm run dev` harus dihentikan la
 
 ## 6. Database dan Supabase
 
-- Urutan migrasi: jalankan `supabase/migrations/0001_skema_awal.sql` (hanya aman sekali pada database kosong), lalu `supabase/migrations/0002_hak_akses_tabel.sql` (aman dijalankan ulang). Jangan jalankan ulang `0001_skema_awal.sql` pada database yang sudah berisi.
+- Urutan migrasi: jalankan `0001_skema_awal.sql` (hanya aman sekali pada database kosong), lalu `0002_hak_akses_tabel.sql`, lalu `0003_batasi_tulis_ke_admin.sql` (aman dijalankan ulang). Setelah `0003`, jalankan perintah insert ke `public.admin_pengguna` (lihat komentar akhir file). Saat serah terima ke client, ubah email pada pengguna admin yang sama di Authentication (jangan membuat pengguna baru); kalau tetap membuat pengguna baru, tambahkan ke `public.admin_pengguna`.
+- Temuan `SEC-03` (indeks unik parsial jabatan tunggal di tabel `anggota` dan batasan `CHECK` panjang teks pada ketiga tabel) masih tertunda dan direncanakan sebagai migrasi `0004`.
 - Region proyek Supabase: Sydney (`ap-southeast-2`), tidak bisa diubah. Saat deploy, atur lokasi server Vercel yang dekat dengan database.
 - Paket Free Supabase bisa otomatis "tidur" kalau lama tidak dipakai. Cek kebijakan terbaru sebelum peluncuran.
 - Akun admin dibuat manual di dasbor Supabase (menu **Authentication**, **Users**). Pertimbangkan panjang minimum password 8 karakter.
@@ -128,6 +130,9 @@ Catatan: setelah mengubah `.env.local`, server `npm run dev` harus dihentikan la
 - [ ] Setelah deploy, cek header dengan curl -I serta /robots.txt dan /sitemap.xml di domain produksi
 - [ ] Pastikan pendaftaran pengguna Supabase dimatikan (SEC-02)
 - [ ] Pertimbangkan CSP penuh dan pembatasan aturan tulis RLS ke identitas admin sebagai langkah terpisah
+- [ ] Jalankan `supabase/tests/uji_rls_admin.sql` di SQL Editor dan pastikan hasilnya sesuai harapan
+- [ ] Pastikan login anonim dan semua provider selain Email mati di Authentication
+- [ ] Setelah migrasi 0003, uji unggah di `/admin/anggota/komisi/[nomor]`, pengumuman, dan produk hukum
 
 ## 9. Deploy (tahap 8)
 
